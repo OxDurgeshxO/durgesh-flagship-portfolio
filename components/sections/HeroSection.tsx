@@ -1,137 +1,260 @@
-"use client"
-import { useState, useRef, useEffect } from 'react'
+'use client'
+
+import React, { useRef, useEffect } from 'react'
+import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Sparkles } from 'lucide-react'
+import { FileText, Download, Sparkles, ArrowRight, Github, Mail, Zap } from 'lucide-react'
 import { TypeAnimation } from 'react-type-animation'
 import { OWNER } from '@/lib/data'
 import { trackEvent } from '@/lib/analytics'
+import { getSavedPerformanceMode, savePerformanceMode, PerformanceMode } from '@/lib/performance'
+import { useSwissStudio } from '@/components/3d/swiss-hero/SwissUniversalBackground'
+import { SwissTypography } from '@/components/3d/swiss-hero/SwissTypography'
+import { SwissTelemetryHUD } from '@/components/3d/swiss-hero/SwissTelemetryHUD'
+import { SwissStudioControls } from '@/components/3d/swiss-hero/SwissStudioControls'
+import { TimelineScrubber } from '@/components/3d/swiss-hero/TimelineScrubber'
+import { ProjectedCallouts } from '@/components/3d/swiss-hero/ProjectedCallouts'
+import { useExplodedChoreography } from '@/components/3d/swiss-hero/useExplodedChoreography'
 
-const AICoreScene = dynamic(() => import('@/components/3d/AICoreScene'), {
-  ssr: false,
-  loading: () => null,
-})
+// Dynamic load of Three.js canvas for WebGL hydration safety
+const SwissStudioCanvas = dynamic(
+  () => import('@/components/3d/swiss-hero/SwissStudioCanvas'),
+  {
+    ssr: false,
+    loading: () => null,
+  }
+)
 
 export default function HeroSection() {
-  const [showResumeTooltip, setShowResumeTooltip] = useState(false)
-  const resumeTimerRef = useRef<NodeJS.Timeout | null>(null)
+  const heroRef = useRef<HTMLElement>(null)
+  const [perfMode, setPerfMode] = React.useState<PerformanceMode>('immersive')
+  const {
+    studioTheme,
+    setStudioTheme,
+    isXRay,
+    setIsXRay,
+    setExplodeProgress: setGlobalExplodeProgress,
+  } = useSwissStudio()
+
+  const { progress, onScrubChange } = useExplodedChoreography(heroRef)
+
+  // Synchronize local inertial scroll progress with global studio context
+  useEffect(() => {
+    setGlobalExplodeProgress(progress)
+  }, [progress, setGlobalExplodeProgress])
 
   useEffect(() => {
+    setPerfMode(getSavedPerformanceMode())
+    const handleModeChange = (e: Event) => {
+      const customEvent = e as CustomEvent<PerformanceMode>
+      if (customEvent.detail) {
+        setPerfMode(customEvent.detail)
+      }
+    }
+    window.addEventListener('performance-mode-change', handleModeChange)
     return () => {
-      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
+      window.removeEventListener('performance-mode-change', handleModeChange)
     }
   }, [])
 
+  const isLowBandwidth = perfMode === 'low-bandwidth'
+
+  const togglePerformanceMode = () => {
+    const nextMode: PerformanceMode = isLowBandwidth ? 'immersive' : 'low-bandwidth'
+    setPerfMode(nextMode)
+    savePerformanceMode(nextMode)
+    trackEvent('theme_toggle', { action: 'toggle_perf_mode_hero', mode: nextMode })
+  }
+
+  const isCream = studioTheme === 'cream'
+
+  // Crisp high-contrast color tokens
+  const bgColor = isCream ? 'bg-[#F4F0E8]' : 'bg-[#0D0E11]'
+  const textColor = isCream ? 'text-[#111215]' : 'text-[#F4F0E8]'
+  const subtextColor = isCream ? 'text-[#374151]' : 'text-[#9CA3AF]'
+  const cardBg = isCream
+    ? 'bg-white/80 border-black/10 shadow-sm text-[#111215]'
+    : 'bg-[#14161D]/80 border-white/10 shadow-xl text-[#EDEDED]'
+  const badgeBg = isCream
+    ? 'bg-white/85 border-black/10 text-[#111215]'
+    : 'bg-white/10 border-white/15 text-[#EDEDED]'
+
   return (
-    <section id="hero" className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* 3D Holographic AI Neural Core Scene */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <AICoreScene />
+    <section
+      ref={heroRef}
+      id="hero"
+      data-surface="hero"
+      className={`relative min-h-screen w-full flex flex-col justify-between overflow-hidden pt-16 pb-12 select-none transition-colors duration-500 ${bgColor}`}
+    >
+      {/* 3D WebGL Studio Cyclorama & Centerpiece Sculpture */}
+      <div className="absolute inset-0 z-0 pointer-events-auto">
+        <SwissStudioCanvas
+          explodeProgress={progress}
+          isXRay={isXRay}
+          studioTheme={studioTheme}
+        />
       </div>
 
-      {/* Gradient overlays with pointer-events-none */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[var(--hero-fade)] to-[var(--bg-primary)] z-10" />
-      <div className="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#a855f7]/15 rounded-full blur-[120px] z-10" />
-      <div className="pointer-events-none absolute top-1/2 left-1/4 w-[300px] h-[300px] bg-[#f43f5e]/15 rounded-full blur-[100px] z-10" />
+      {/* Swiss Editorial Vertical Typography (DURGESH / PORTFOLIO) */}
+      <SwissTypography explodeProgress={progress} studioTheme={studioTheme} />
 
-      {/* Interactive Content */}
-      <div className="relative z-20 text-center px-6 max-w-4xl mx-auto pointer-events-auto">
-        <div className="inline-block px-4 py-1.5 rounded-full border border-purple-500/40 text-purple-300 text-sm mb-6 glass">
-          👋 Welcome to my portfolio
+      {/* 2D Projected SVG Leader Lines & Component Spec Cards */}
+      <ProjectedCallouts explodeProgress={progress} studioTheme={studioTheme} />
+
+      {/* Micro-Monospace Corner Telemetry HUD */}
+      <SwissTelemetryHUD
+        explodeProgress={progress}
+        studioTheme={studioTheme}
+        isXRay={isXRay}
+      />
+
+      {/* Swiss Studio Controls Pill Bar (Floats cleanly below navbar) */}
+      <SwissStudioControls
+        studioTheme={studioTheme}
+        onThemeChange={setStudioTheme}
+        isXRay={isXRay}
+        onXRayToggle={setIsXRay}
+      />
+
+      {/* Center Hero Information Layer (Fades gracefully on exploded view) */}
+      <div
+        className="relative z-10 text-center px-4 max-w-2xl mx-auto my-auto pointer-events-auto transition-all duration-300"
+        style={{
+          opacity: Math.max(0, 1 - progress * 2.2),
+          transform: `translate3d(0, ${progress * -50}px, 0)`,
+          pointerEvents: progress > 0.35 ? 'none' : 'auto',
+        }}
+      >
+        {/* Top Badges */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-3 mt-14 sm:mt-10">
+          <div
+            className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-mono tracking-wider backdrop-blur-md ${badgeBg}`}
+          >
+            <Sparkles className="size-3 text-amber-500" />
+            <span className={textColor}>AI/ML Engineer &middot; Production AI Systems</span>
+          </div>
+          <button
+            type="button"
+            onClick={togglePerformanceMode}
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-mono tracking-wider backdrop-blur-md transition-all cursor-pointer ${badgeBg}`}
+            title={isLowBandwidth ? 'Switch to Full 3D Visual Mode' : 'Switch to Lite Performance Mode'}
+            aria-label={isLowBandwidth ? 'Enable 3D visual mode' : 'Enable lite performance mode'}
+          >
+            <Zap className={`size-3 ${isLowBandwidth ? 'text-neutral-400' : 'text-amber-500'}`} />
+            <span className={subtextColor}>Visual: {isLowBandwidth ? 'Lite' : '3D Active'}</span>
+          </button>
         </div>
-        <h1 className="text-5xl md:text-7xl font-bold mb-4 leading-tight">
-          <span className="gradient-text">{OWNER.name}</span>
+
+        {/* Central Display Title */}
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-2 tracking-tight font-display">
+          <span className={textColor}>{OWNER.name}</span>
         </h1>
-        <div className="text-xl md:text-2xl text-slate-300 mb-8 h-10">
+
+        {/* Dynamic Typewriter Sequence */}
+        <div className="text-sm sm:text-lg font-medium mb-3 h-7 flex items-center justify-center font-mono">
           <TypeAnimation
             sequence={[
-              'AIML Engineer 🤖', 2000,
-              'Full-Stack Developer 💻', 2000,
-              'AI Automation Builder ⚡', 2000,
-              'Prompt Engineer 🧠', 2000,
-              'Autonomous Systems Dev 🚀', 2000,
+              'Building useful AI products & intelligent interfaces', 2500,
+              'Designing resilient full-stack architectures', 2500,
+              'Engineering realtime voice & vision pipelines', 2500,
+              'Training deep learning classification models', 2500,
             ]}
             repeat={Infinity}
             wrapper="span"
+            className={subtextColor}
           />
         </div>
-        <p className="text-slate-400 text-lg max-w-2xl mx-auto mb-10 leading-relaxed">{OWNER.bio}</p>
-        <div className="flex flex-wrap gap-4 justify-center">
+
+        <p className={`text-xs sm:text-sm max-w-lg mx-auto mb-5 leading-relaxed font-sans ${subtextColor}`}>
+          Minimalist Swiss-Editorial aesthetic with interactive 3D PBR kinetic sculpture.
+          I build fast, accessible web applications and production-grade AI prototypes.
+        </p>
+
+        {/* 10-Second Recruiter Proof Strip */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-xl mx-auto mb-5 text-left">
+          <div className={`rounded-lg p-2 border backdrop-blur-md ${cardBg}`}>
+            <div className="text-[9px] font-mono uppercase tracking-wider text-amber-500 font-bold mb-0.5">Architecture</div>
+            <div className={`text-xs font-semibold ${textColor}`}>Next.js &amp; TypeScript</div>
+            <div className={`text-[10px] ${subtextColor} mt-0.5 leading-tight`}>100% typed App Router, static export, 0 WebGL on ATS routes.</div>
+          </div>
+          <div className={`rounded-lg p-2 border backdrop-blur-md ${cardBg}`}>
+            <div className="text-[9px] font-mono uppercase tracking-wider text-amber-500 font-bold mb-0.5">Intelligence</div>
+            <div className={`text-xs font-semibold ${textColor}`}>Applied AI &amp; ML</div>
+            <div className={`text-[10px] ${subtextColor} mt-0.5 leading-tight`}>Realtime voice/vision agents, PyTorch models, structured prompt chains.</div>
+          </div>
+          <div className={`rounded-lg p-2 border backdrop-blur-md ${cardBg}`}>
+            <div className="text-[9px] font-mono uppercase tracking-wider text-amber-500 font-bold mb-0.5">Reliability</div>
+            <div className={`text-xs font-semibold ${textColor}`}>Cloudflare Edge &amp; A11y</div>
+            <div className={`text-[10px] ${subtextColor} mt-0.5 leading-tight`}>WCAG AA compliance across 10 routes, hardened security headers.</div>
+          </div>
+        </div>
+
+        {/* Action CTAs */}
+        <div className="flex flex-wrap gap-2 justify-center items-center">
           <a
             href="#projects"
             onClick={() => trackEvent('contact_click', { button: 'view_projects_hero' })}
-            className="px-8 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-rose-500 text-white font-semibold hover:opacity-90 transition-all glow-purple cursor-pointer focus-visible:ring-2 focus-visible:ring-purple-400 shadow-lg shadow-purple-500/20"
+            className={`px-4 py-2 rounded-lg font-semibold transition-all shadow-md text-xs sm:text-sm inline-flex items-center gap-1.5 ${
+              isCream
+                ? 'bg-[#111215] text-[#F4F0E8] hover:bg-[#202227]'
+                : 'bg-[#EDEDED] text-[#111215] hover:bg-white'
+            }`}
           >
-            View Projects
+            <span>View Selected Work</span>
+            <ArrowRight className="size-3.5" />
           </a>
-          {/* Disabled Resume CTA - Marked as Upcoming Feature */}
-          <div className="relative inline-block">
-            <button
-              type="button"
-              onClick={() => {
-                setShowResumeTooltip(true)
-                trackEvent('theme_toggle', { status: 'resume_upcoming_feature' })
-                if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current)
-                resumeTimerRef.current = setTimeout(() => setShowResumeTooltip(false), 3200)
-              }}
-              onMouseEnter={() => setShowResumeTooltip(true)}
-              onMouseLeave={() => setShowResumeTooltip(false)}
-              className="px-6 sm:px-8 py-3 rounded-xl glass border border-rose-500/30 text-rose-300/80 font-semibold transition-all inline-flex items-center gap-2 shadow-lg shadow-rose-500/10 cursor-not-allowed opacity-85 hover:border-rose-400/50"
-              title="Interactive Resume Viewer is an upcoming feature"
-            >
-              <span>Resume</span>
-              <span className="text-[10px] font-mono bg-purple-500/20 text-rose-300 px-2 py-0.5 rounded-full border border-purple-500/30 flex items-center gap-1 uppercase tracking-wider font-bold">
-                <Sparkles className="size-2.5 text-rose-400 animate-pulse" />
-                Upcoming
-              </span>
-            </button>
 
-            <AnimatePresence>
-              {showResumeTooltip && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6, scale: 0.95 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.95 }}
-                  transition={{ duration: 0.18 }}
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 z-50 w-64 p-2.5 rounded-xl glass border border-purple-500/40 bg-slate-950/95 shadow-xl shadow-purple-500/25 text-center pointer-events-none"
-                >
-                  <div className="flex items-center justify-center gap-1.5 mb-1">
-                    <Sparkles className="size-3 text-rose-400" />
-                    <span className="text-[10px] font-mono font-bold tracking-wider text-rose-300 uppercase">
-                      Upcoming Feature
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-200 leading-tight">
-                    Interactive 3D Resume Viewer &amp; live ATS matrix coming in v2.0!
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {/* Active Direct PDF Download */}
+          <a
+            href="/resume.pdf"
+            download="Durgesh_Dutt_Sinha_Resume.pdf"
+            onClick={() => trackEvent('theme_toggle', { action: 'download_pdf_hero' })}
+            className={`px-3.5 py-2 rounded-lg border backdrop-blur-md font-semibold transition-all inline-flex items-center gap-1.5 text-xs sm:text-sm hover:opacity-85 ${cardBg}`}
+            title="Download Official Verified PDF Resume"
+          >
+            <Download className="size-3.5 text-amber-500" />
+            <span>Download Resume</span>
+          </a>
+
+          {/* Active Primary Resume CTA */}
+          <Link
+            href="/resume"
+            onClick={() => trackEvent('theme_toggle', { action: 'view_resume_hero' })}
+            className={`px-3.5 py-2 rounded-lg border backdrop-blur-md font-semibold transition-all inline-flex items-center gap-1.5 text-xs sm:text-sm hover:opacity-85 ${cardBg}`}
+            title="View Official HTML Resume (ATS-friendly, 0 WebGL)"
+          >
+            <FileText className="size-3.5 text-amber-500" />
+            <span>ATS HTML View</span>
+          </Link>
+
           <a
             href="#contact"
             onClick={() => trackEvent('contact_click', { button: 'contact_me_hero' })}
-            className="px-8 py-3 rounded-xl glass border border-purple-500/40 text-purple-300 font-semibold hover:bg-purple-500/10 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-purple-400"
+            className={`px-3 py-2 rounded-lg border backdrop-blur-md font-medium transition-all text-xs sm:text-sm hover:opacity-85 inline-flex items-center gap-1.5 ${cardBg}`}
           >
-            Contact Me
+            <Mail className="size-3.5 opacity-60" />
+            <span>Contact</span>
           </a>
+
           <a
             href={OWNER.github}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('github_click', { source: 'hero_cta' })}
-            className="px-8 py-3 rounded-xl glass border border-slate-500/40 text-slate-300 font-semibold hover:border-purple-400/50 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-slate-300"
+            className={`px-3 py-2 rounded-lg border backdrop-blur-md font-medium transition-all text-xs sm:text-sm hover:opacity-85 inline-flex items-center gap-1.5 ${cardBg}`}
           >
-            GitHub ↗
+            <Github className="size-3.5 opacity-60" />
+            <span>GitHub</span>
           </a>
         </div>
-
-        {/* Scroll indicator */}
-        <div className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500">
-          <span className="text-xs">Scroll to explore</span>
-          <div className="w-px h-12 bg-gradient-to-b from-purple-500 to-transparent animate-pulse" />
-        </div>
       </div>
+
+      {/* Fallback Synced Timeline Scrubber */}
+      <TimelineScrubber
+        progress={progress}
+        onScrubChange={onScrubChange}
+        studioTheme={studioTheme}
+      />
     </section>
   )
 }

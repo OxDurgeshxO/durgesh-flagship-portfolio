@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ExternalLink,
@@ -9,12 +10,15 @@ import {
   Trophy,
   Activity,
   ShoppingBag,
-  ArrowUpRight,
+  Mic,
+  Eye,
   BookOpen,
   X,
   CheckCircle2,
   Cpu,
   Layers,
+  AlertTriangle,
+  UserCheck,
 } from "lucide-react";
 import CardTilt3D from "@/components/3d/CardTilt3D";
 import { trackEvent } from "@/lib/analytics";
@@ -24,34 +28,38 @@ interface FeaturedProject {
   title: string;
   category: string;
   badge: string;
+  role: string;
   description: string;
+  challenge: string;
   metrics: string;
   tags: string[];
   accent: string;
   icon: typeof Sparkles;
   githubUrl: string;
   demoUrl?: string;
-  challenge: string;
   architecture: string[];
   impact: string[];
+  limitation: string;
 }
 
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "roleradar",
     title: "RoleRadar — Resume to Role Matching",
-    category: "Full Stack & Career Tech",
+    category: "Full Stack",
     badge: "Live Demo",
+    role: "Solo Developer",
     description:
       "RoleRadar checks a resume against 16 tech roles or a job description you paste. It reads PDF, DOCX or plain text, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.",
-    metrics: "16 Role Profiles • 8 ATS Checks • In-Memory Fallback",
-    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "Turbopack"],
+    challenge:
+      "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
+    metrics: "16 Role Profiles · 8 ATS Checks · In-Memory Fallback",
+    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "pdf-parse"],
     accent: "#a78bfa",
     icon: Trophy,
     githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
     demoUrl: "https://rolefit-2.vercel.app",
-    challenge:
-      "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
+    limitation: "Scanned image resumes require external OCR preprocessing before evaluation.",
     architecture: [
       "Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.",
       "A rule-based scorer extracts skills, compares them with 16 role profiles or a pasted job description, and builds a learning roadmap.",
@@ -64,64 +72,127 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
   },
   {
-    id: "fitness-platform",
-    title: "AI Fitness & Computer Vision Ecosystem",
-    category: "Computer Vision & Wearable IoT",
-    badge: "9-Page Architecture",
+    id: "jarvis-realtime-assistant",
+    title: "jarvis-realtime-assistant — Realtime Voice AI & Iron Man HUD",
+    category: "Realtime AI",
+    badge: "Sub-350ms Latency",
+    role: "Creator & Realtime Systems Engineer",
     description:
-      "Production-grade 9-page fitness platform with real-time pose estimation, exercise repetition counting, dietary intelligence, AI coach agent, wearable sensor telemetry, and workout analytics.",
-    metrics: "9 Core Modules • Sub-50ms Pose Inference • Multi-Agent AI Coach",
-    tags: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "MediaPipe Pose", "WebSockets"],
-    accent: "#fb7185",
-    icon: Activity,
-    githubUrl: "https://github.com/OxDurgeshxO/fitness-platform-architecture",
+      "Full-stack conversational voice AI system with a futuristic Iron Man HUD. Orchestrates browser Web Audio chunking, Whisper STT, Gemini 2.0 Flash streaming, and edge-synthesized speech with sub-350ms response latency.",
     challenge:
-      "Executing real-time machine learning pose estimation inside browser runtimes often blocks the main JavaScript UI thread, causing dropped video frames, sluggish rep counting, and device battery drain.",
+      "Standard REST HTTP cycles introduce 2-4 second pauses that break natural human conversational cadence and destroy voice interactivity.",
+    metrics: "< 350ms Roundtrip · Full-Duplex WebSockets · Gemini 2.0 Flash",
+    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 2.0 Flash", "Whisper STT", "Edge-TTS", "React"],
+    accent: "#38bdf8",
+    icon: Mic,
+    githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",
+    demoUrl: "https://oxdurgeshxo.github.io/jarvis-realtime-assistant/",
+    limitation: "High ambient background noise can occasionally trigger premature Voice Activity Detection interrupts.",
     architecture: [
-      "Web Worker Offloading: Shifted Google MediaPipe 33-point body landmark inference into background web workers to keep UI rendering at 60 FPS.",
-      "Joint Angle Kinematics Engine: Implemented trigonometric dot-product vector tracking across hip-knee-ankle joint angles for form validation and rep detection.",
-      "WebSocket Telemetry Hub: Real-time bi-directional streaming between client sensors, wearable feeds, and autonomous AI coaching agents.",
+      "Browser Audio Worklet: Captures 16kHz 16-bit PCM audio chunks continuously off the main UI rendering thread.",
+      "FastAPI WebSocket Hub: Handles bi-directional streaming, heartbeat signals, and automatic client reconnection.",
+      "Sentence-Level Audio Streaming: Parallelizes Edge-TTS audio synthesis as Gemini streams token sentences.",
     ],
     impact: [
-      "Sub-50ms Pose Inference latency achieved across standard laptop webcams.",
-      "9 Comprehensive Architecture Pages spanning workouts, analytics, nutrition, and telemetry.",
-      "Multi-Agent AI coaching with contextual posture feedback and form correction tips.",
+      "Sub-350ms end-to-end voice loop latency achieved in production tests.",
+      "Interactive visual HUD responding to dynamic audio frequencies in real-time.",
+      "Published open-source repository with full architecture documentation.",
     ],
   },
   {
     id: "marketmatch-ai",
-    title: "MarketMatch AI — Customer Segmentation & Recommender",
-    category: "Machine Learning & Advanced Analytics",
+    title: "MarketMatch-AI — Customer Segmentation & Recommender",
+    category: "Machine Learning",
     badge: "Unsupervised ML",
+    role: "Lead ML Engineer",
     description:
-      "End-to-end machine learning pipeline clustering retail consumer behaviors using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted marketing campaigns.",
-    metrics: "High Silhouette Clustering • PCA Visualization • Instant Inference",
-    tags: ["Python", "Scikit-Learn", "K-Means", "DBSCAN", "Streamlit", "Pandas"],
+      "End-to-end machine learning pipeline clustering retail consumer behaviors using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.",
+    challenge:
+      "Retail customer transaction datasets contain high-dimensional noise and outliers; blasting generic promotions burns ad budget with low conversion.",
+    metrics: "High Silhouette Clustering · 2D/3D PCA Visuals · Instant CSV Inference",
+    tags: ["Python 3.10", "Scikit-Learn", "K-Means", "DBSCAN", "Streamlit", "Pandas", "Plotly"],
     accent: "#f43f5e",
     icon: ShoppingBag,
     githubUrl: "https://github.com/OxDurgeshxO/MarketMatch-AI",
-    challenge:
-      "Retail customer transaction datasets contain high-dimensional noise, non-linear purchase patterns, and outliers that distort conventional customer persona segmentation.",
+    demoUrl: "https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/",
+    limitation: "Very large datasets (>100,000 rows) can experience memory slowdowns on free cloud tiers.",
     architecture: [
-      "Dual Unsupervised Pipeline: Employs K-Means with Elbow & Silhouette optimization for cluster density alongside DBSCAN for outlier anomaly removal.",
-      "PCA Dimensionality Projection: Compresses multi-variable transaction records down to 2D/3D visual coordinates for real-time exploratory scatter plots.",
-      "Nearest Neighbors Recommendation Engine: High-speed cosine distance similarity queries recommending targeted promotional campaigns per customer cluster.",
+      "Dual Unsupervised Pipeline: Employs K-Means with Silhouette scoring alongside DBSCAN for noise anomaly removal.",
+      "PCA Dimensionality Projection: Compresses multi-variable transaction records down to 2D/3D visual coordinates.",
+      "Nearest Neighbors Engine: Instant cosine distance similarity queries recommending targeted promotional campaigns.",
     ],
     impact: [
-      "High Silhouette Score validation confirming distinct, actionable customer personas.",
-      "End-to-end interactive Streamlit dashboard supporting on-the-fly CSV ingestion.",
-      "Instant recommendation inference per segmented customer profile.",
+      "Validated 4 distinct high-converting customer personas on retail benchmark data.",
+      "Interactive cloud dashboard live with zero infrastructure hosting cost on Streamlit Cloud.",
+      "Real-time ingestion and instant clustering upon CSV file upload.",
+    ],
+  },
+  {
+    id: "cnn-streamlit",
+    title: "CNN-STREAMLIT — Deep Learning Computer Vision Classifier",
+    category: "Computer Vision",
+    badge: "89.3% Test Accuracy",
+    role: "Deep Learning Engineer",
+    description:
+      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.",
+    challenge:
+      "Traditional machine learning classifiers fail on visual pixel data due to lack of spatial invariance; vision models often remain locked in notebooks without accessible test tools.",
+    metrics: "89.3% Test Accuracy · 10 Classes · < 45ms CPU Inference",
+    tags: ["PyTorch", "Python", "Torchvision", "Streamlit", "PIL", "Computer Vision"],
+    accent: "#ec4899",
+    icon: Eye,
+    githubUrl: "https://github.com/OxDurgeshxO/CNN-STREAMLIT",
+    demoUrl: undefined,
+    limitation: "Input images must be tightly cropped to garment to match Fashion-MNIST distribution.",
+    architecture: [
+      "Conv2D Feature Extractor: 2 convolutional blocks (32 & 64 filters) with BatchNorm and ReLU activations.",
+      "Regularization Layer: Dropout (0.25 and 0.5) prevents overfitting across 60,000 training images.",
+      "Interactive Canvas: Allows real-time drawing and upload with automatic 28x28 grayscale normalization.",
+    ],
+    impact: [
+      "89.3% test accuracy on test set of 10,000 unseen apparel images.",
+      "Interactive UI enabling real-time verification of custom user images.",
+      "Lightweight deployment executing forward passes in < 45ms on CPU.",
+    ],
+  },
+  {
+    id: "fittrack",
+    title: "FitTrack AI — Computer Vision Fitness Platform",
+    category: "Computer Vision",
+    badge: "9-Page Architecture",
+    role: "Lead Full-Stack & Computer Vision Engineer",
+    description:
+      "Production-grade 9-page fitness engineering platform featuring real-time MediaPipe pose estimation, kinematic joint angle tracking, exercise rep counting, wearable sensor telemetry, and workout analytics.",
+    challenge:
+      "Executing computer vision pose estimation inside browser runtimes blocks the main JavaScript thread, causing dropped video frames and erratic rep counting.",
+    metrics: "Sub-50ms Pose Inference · 60 FPS UI Thread · 9 Core Platform Modules",
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "MediaPipe Pose", "Web Workers", "WebSockets"],
+    accent: "#fb7185",
+    icon: Activity,
+    githubUrl: "https://github.com/OxDurgeshxO/fitness-platform-architecture",
+    demoUrl: undefined,
+    limitation: "Loose or baggy clothing can occasionally distort precise knee angle kinematics.",
+    architecture: [
+      "Web Worker Offloading: MediaPipe 33-point body landmark inference executes in background workers to keep UI at 60 FPS.",
+      "Kinematics Math Engine: Calculates hip-knee-ankle vector dot products for exercise form scoring.",
+      "WebSocket Telemetry Hub: Real-time bi-directional streaming between wearable sensors and coaching UI.",
+    ],
+    impact: [
+      "Sub-50ms pose inference latency achieved across standard laptop webcams.",
+      "9 Comprehensive Architecture Pages spanning workouts, analytics, nutrition, and telemetry.",
+      "Multi-Agent coaching with contextual posture feedback and form correction tips.",
     ],
   },
 ];
 
-const CATEGORIES = ["All", "Full Stack AI", "Computer Vision", "Machine Learning"];
+const CATEGORIES = ["All", "Full Stack", "Realtime AI", "Computer Vision", "Machine Learning"];
 
 export default function FeaturedProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
 
-  // Close modal on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedProject(null);
@@ -130,9 +201,40 @@ export default function FeaturedProjectsSection() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const filteredProjects = activeCategory === "All"
-    ? FEATURED_PROJECTS
-    : FEATURED_PROJECTS.filter(p => p.category.toLowerCase().includes(activeCategory.toLowerCase()));
+  useEffect(() => {
+    if (selectedProject) {
+      previousFocusRef.current = document.activeElement as HTMLElement;
+      setTimeout(() => {
+        const closeBtn = modalRef.current?.querySelector<HTMLElement>('button');
+        closeBtn?.focus();
+      }, 50);
+    } else if (previousFocusRef.current) {
+      previousFocusRef.current.focus?.();
+      previousFocusRef.current = null;
+    }
+  }, [selectedProject]);
+
+  const handleKeyDownTrap = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab" || !modalRef.current) return;
+    const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    );
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? FEATURED_PROJECTS
+      : FEATURED_PROJECTS.filter((p) => p.category.toLowerCase().includes(activeCategory.toLowerCase()));
 
   return (
     <section id="projects" className="section-padding max-w-7xl mx-auto relative z-10">
@@ -144,15 +246,15 @@ export default function FeaturedProjectsSection() {
         transition={{ duration: 0.5 }}
         className="text-center mb-10"
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-xs font-mono text-rose-300 uppercase tracking-widest mb-4">
-          <Sparkles className="size-3.5 text-rose-400" /> Flagship Creations
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-xs font-mono text-secondary uppercase tracking-widest mb-4">
+          <Sparkles className="size-3.5 text-secondary" /> Flagship Creations
         </div>
         <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-          Featured <span className="gradient-text">Platforms</span>
+          5 Featured <span className="gradient-text">Platforms</span>
         </h2>
-        <div className="w-20 h-1 bg-gradient-to-r from-purple-500 to-rose-500 rounded mx-auto mb-4" />
-        <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-          Production-tested full-stack platforms and machine learning systems engineered with modern architecture, real-time streaming, and high visual standards.
+        <div className="w-20 h-1 bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] rounded mx-auto mb-4" />
+        <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+          Curated full-stack AI applications, realtime voice systems, and machine learning pipelines engineered with verified architecture, observable metrics, and production discipline.
         </p>
       </motion.div>
 
@@ -169,11 +271,11 @@ export default function FeaturedProjectsSection() {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? "bg-gradient-to-r from-purple-600 to-rose-500 text-white shadow-lg shadow-purple-500/25 border border-purple-400/50 scale-105"
-                  : "glass text-slate-300 hover:text-white hover:border-purple-500/40 border border-white/5"
+                  ? "bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-lg shadow-purple-500/25 border border-purple-400/50 scale-105"
+                  : "glass text-body hover:text-ink hover:border-primary/40 border border-border/60"
               }`}
             >
-              {cat === "All" ? "✨ All Platforms" : cat}
+              {cat === "All" ? "All Flagship Platforms" : cat}
             </button>
           );
         })}
@@ -193,7 +295,7 @@ export default function FeaturedProjectsSection() {
                 transition={{ duration: 0.35, delay: idx * 0.05 }}
               >
                 <CardTilt3D accentColor={proj.accent}>
-                  <div className="glass rounded-2xl p-7 md:p-9 border border-white/10 hover:border-purple-500/50 transition-all duration-300 relative overflow-hidden group shadow-xl shadow-purple-500/5">
+                  <div className="glass rounded-2xl p-7 md:p-9 border border-border hover:border-primary/50 transition-all duration-300 relative overflow-hidden group shadow-xl shadow-purple-500/5">
                     {/* Top ambient glow line */}
                     <div
                       className="absolute top-0 left-0 right-0 h-1 opacity-70 group-hover:opacity-100 transition-opacity"
@@ -210,26 +312,47 @@ export default function FeaturedProjectsSection() {
                             <Icon className="size-3" />
                             {proj.badge}
                           </span>
-                          <span className="text-xs font-mono text-slate-400">{proj.category}</span>
+                          <span className="text-xs font-mono text-muted-foreground">{proj.category}</span>
                         </div>
 
-                        <h3 className="text-2xl md:text-3xl font-bold text-white mb-3 group-hover:text-rose-300 transition-colors">
+                        <h3 className="text-2xl md:text-3xl font-bold text-ink mb-2 group-hover:text-secondary transition-colors">
                           {proj.title}
                         </h3>
 
-                        <p className="text-slate-300 text-sm md:text-[14.5px] leading-relaxed mb-5">
+                        <div className="flex items-center gap-2 text-xs font-mono text-primary mb-4">
+                          <UserCheck className="size-3.5 text-primary shrink-0" />
+                          <span>Role: {proj.role}</span>
+                        </div>
+
+                        <p className="text-body text-sm md:text-[14.5px] leading-relaxed mb-4">
                           {proj.description}
                         </p>
 
-                        <div className="rounded-xl border border-white/5 bg-white/[0.02] px-4 py-2.5 mb-6 inline-block font-mono text-xs text-slate-300">
-                          <span className="text-rose-300 font-semibold">Key Metrics:</span> {proj.metrics}
+                        {/* Problem Solved */}
+                        <div className="p-3 rounded-xl bg-white/[0.03] border border-border/60 text-xs text-body mb-3 leading-relaxed">
+                          <span className="font-semibold text-secondary font-mono uppercase text-[11px]">Problem Solved: </span>
+                          {proj.challenge}
+                        </div>
+
+                        {/* Measurable Metric */}
+                        <div className="rounded-xl border border-border/60 bg-muted/60 px-4 py-2.5 mb-3 inline-block font-mono text-xs text-body">
+                          <span className="text-[var(--accent-lab)] font-semibold">Measurable Result:</span> {proj.metrics}
+                        </div>
+
+                        {/* Known Limitation Callout */}
+                        <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs mb-5">
+                          <AlertTriangle className="size-3.5 text-[var(--accent-warm)] shrink-0 mt-0.5" />
+                          <div>
+                            <span className="font-semibold font-mono uppercase text-[11px]">Known Limitation: </span>
+                            <span>{proj.limitation}</span>
+                          </div>
                         </div>
 
                         <div className="flex flex-wrap gap-2">
                           {proj.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-mono text-slate-300"
+                              className="rounded-lg border border-border bg-white/[0.04] px-3 py-1 text-xs font-mono text-body"
                             >
                               {tag}
                             </span>
@@ -238,19 +361,23 @@ export default function FeaturedProjectsSection() {
                       </div>
 
                       <div className="flex flex-col sm:flex-row lg:flex-col gap-3 justify-center lg:items-end">
-                        {/* Case Study Deep Dive Trigger */}
-                        <button
-                          onClick={() => {
-                            setSelectedProject(proj);
-                            trackEvent("case_study_open", { project_id: proj.id, title: proj.title });
-                          }}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 px-5 py-3 text-sm font-semibold text-purple-200 hover:text-white transition-all w-full sm:w-auto shadow-lg shadow-purple-500/10 cursor-pointer group/btn focus-visible:ring-2 focus-visible:ring-purple-400"
+                        <Link
+                          href={`/work/${proj.id}`}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-primary/40 px-4 py-3 text-xs md:text-sm font-semibold text-primary transition-all cursor-pointer w-full sm:w-auto shadow-md shadow-black/10"
                         >
-                          <BookOpen className="size-4 text-purple-400 group-hover/btn:scale-110 transition-transform" />
-                          View Case Study
-                          <span className="text-xs font-mono bg-purple-500/30 px-1.5 py-0.5 rounded text-purple-200 ml-1">
-                            Architecture
+                          <BookOpen className="size-4 text-primary" />
+                          Architecture Deep Dive
+                          <span className="text-[11px] font-mono bg-purple-500/30 px-1.5 py-0.5 rounded text-primary ml-1">
+                            /work
                           </span>
+                        </Link>
+
+                        <button
+                          onClick={() => setSelectedProject(proj)}
+                          className="inline-flex items-center justify-center gap-2 rounded-xl glass hover:bg-accent border border-white/15 px-4 py-3 text-xs md:text-sm font-semibold text-ink transition-all cursor-pointer w-full sm:w-auto"
+                        >
+                          <Sparkles className="size-4 text-secondary" />
+                          Quick Architecture Spec
                         </button>
 
                         <a
@@ -258,11 +385,10 @@ export default function FeaturedProjectsSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackEvent("github_click", { project_id: proj.id, url: proj.githubUrl })}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 px-5 py-3 text-sm font-semibold text-white transition-all w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-white/50"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-white/20 border border-border px-5 py-3 text-xs md:text-sm font-semibold text-ink transition-all w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-white/50"
                         >
                           <Github className="size-4" />
-                          View Repository
-                          <ArrowUpRight className="size-4" />
+                          Source Code
                         </a>
 
                         {proj.demoUrl && (
@@ -270,10 +396,11 @@ export default function FeaturedProjectsSection() {
                             href={proj.demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-rose-500 hover:opacity-90 px-5 py-3 text-sm font-semibold text-white transition-all shadow-[0_10px_25px_-10px_rgba(168,85,247,0.6)] w-full sm:w-auto"
+                            onClick={() => trackEvent("project_view", { project_id: proj.id, url: proj.demoUrl })}
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] px-5 py-3 text-xs md:text-sm font-semibold text-white shadow-lg shadow-black/20 hover:opacity-90 transition-all w-full sm:w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
                           >
                             <ExternalLink className="size-4" />
-                            Live Demo Preview
+                            Live Demo
                           </a>
                         )}
                       </div>
@@ -289,109 +416,122 @@ export default function FeaturedProjectsSection() {
       {/* Case Study Detailed Modal */}
       <AnimatePresence>
         {selectedProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-            {/* Backdrop blur overlay */}
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-md"
+              className="fixed inset-0 bg-[var(--overlay-scrim)] backdrop-blur-md"
             />
 
-            {/* Modal Dialog Card */}
             <motion.div
+              ref={modalRef}
+              onKeyDown={handleKeyDownTrap}
               initial={{ opacity: 0, scale: 0.92, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative w-full max-w-3xl glass border border-purple-500/30 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-purple-500/20 max-h-[90vh] overflow-y-auto z-10 bg-[#0c0c14]/95"
+              className="relative w-full max-w-3xl glass border border-primary/40 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/20 max-h-[90vh] overflow-y-auto z-10 bg-[#0c0c14]/95"
             >
-              {/* Top ambient color bar */}
               <div
                 className="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl"
                 style={{ background: `linear-gradient(90deg, transparent, ${selectedProject.accent}, transparent)` }}
               />
 
-              {/* Close Button */}
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close Case Study Modal"
-                className="absolute top-5 right-5 w-10 h-10 rounded-full glass border border-white/10 flex items-center justify-center text-slate-400 hover:text-white hover:border-white/30 transition-all cursor-pointer"
+                className="absolute top-5 right-5 w-10 h-10 rounded-full glass border border-border flex items-center justify-center text-muted-foreground hover:text-ink hover:border-border-strong transition-all cursor-pointer"
               >
                 <X className="size-5" />
               </button>
 
-              {/* Modal Header */}
               <div className="mb-8 pr-12">
                 <div
                   className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider mb-3"
                   style={{ backgroundColor: `${selectedProject.accent}20`, color: selectedProject.accent, border: `1px solid ${selectedProject.accent}40` }}
                 >
                   <Sparkles className="size-3.5" />
-                  Engineering Case Study
+                  Flagship Overview
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                <h3 id="modal-title" className="text-2xl sm:text-3xl font-extrabold text-ink mb-2">
                   {selectedProject.title}
                 </h3>
-                <p className="text-slate-400 text-sm font-mono">
+                <p className="text-primary text-xs font-mono mb-1">
+                  Role: {selectedProject.role}
+                </p>
+                <p className="text-muted-foreground text-xs font-mono">
                   Category: {selectedProject.category}
                 </p>
               </div>
 
-              {/* Section 1: The Challenge */}
-              <div className="mb-6 p-5 rounded-2xl bg-white/[0.03] border border-white/5">
-                <div className="flex items-center gap-2 text-purple-300 text-xs font-mono font-semibold uppercase tracking-wider mb-2">
-                  <Cpu className="size-4 text-purple-400" />
-                  The Problem & Engineering Challenge
+              {/* Problem Solved */}
+              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
+                <div className="flex items-center gap-2 text-secondary text-xs font-mono font-semibold uppercase tracking-wider mb-2">
+                  <Cpu className="size-4 text-secondary" />
+                  Problem Solved
                 </div>
-                <p className="text-slate-300 text-sm leading-relaxed">
+                <p className="text-body text-sm leading-relaxed">
                   {selectedProject.challenge}
                 </p>
               </div>
 
-              {/* Section 2: Architecture Decisions */}
-              <div className="mb-6 p-5 rounded-2xl bg-white/[0.03] border border-white/5">
-                <div className="flex items-center gap-2 text-rose-300 text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-                  <Layers className="size-4 text-rose-400" />
-                  System Architecture & Technical Approach
+              {/* Architecture Decisions */}
+              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
+                <div className="flex items-center gap-2 text-primary text-xs font-mono font-semibold uppercase tracking-wider mb-3">
+                  <Layers className="size-4 text-primary" />
+                  System Architecture & Approach
                 </div>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {selectedProject.architecture.map((arch, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-2 shrink-0" />
+                    <li key={i} className="flex items-start gap-2.5 text-xs text-body leading-relaxed">
+                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-1.5 shrink-0" />
                       <span>{arch}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Section 3: Measurable Impact & Achievements */}
-              <div className="mb-8 p-5 rounded-2xl bg-white/[0.03] border border-white/5">
-                <div className="flex items-center gap-2 text-purple-300 text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-                  <CheckCircle2 className="size-4 text-purple-400" />
-                  Production Metrics & Results
+              {/* Measurable Results */}
+              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
+                <div className="flex items-center gap-2 text-[var(--accent-lab)] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
+                  <CheckCircle2 className="size-4 text-[var(--accent-lab)]" />
+                  Measurable Production Results
                 </div>
-                <ul className="space-y-2.5">
+                <ul className="space-y-2">
                   {selectedProject.impact.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300 leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
+                    <li key={i} className="flex items-start gap-2.5 text-xs text-body leading-relaxed">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
+              {/* Known Limitation */}
+              <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs">
+                <div className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--accent-warm)] font-semibold mb-1">
+                  <AlertTriangle className="size-3.5 text-[var(--accent-warm)]" /> Known Limitation
+                </div>
+                <p>{selectedProject.limitation}</p>
+              </div>
+
               {/* Technology Tags */}
               <div className="mb-8">
-                <div className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2.5">
+                <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2.5">
                   Core Technologies
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-lg text-xs font-mono bg-white/5 border border-white/10 text-slate-200"
+                      className="px-3 py-1 rounded-lg text-xs font-mono bg-muted border border-border text-ink"
                     >
                       {tag}
                     </span>
@@ -400,16 +540,23 @@ export default function FeaturedProjectsSection() {
               </div>
 
               {/* Modal Actions Footer */}
-              <div className="pt-6 border-t border-white/10 flex flex-wrap gap-4 items-center justify-between">
-                <span className="text-xs text-slate-500 font-mono">
+              <div className="pt-6 border-t border-border flex flex-wrap gap-4 items-center justify-between">
+                <span className="text-xs text-muted-foreground font-mono">
                   Press ESC or click outside to dismiss
                 </span>
-                <div className="flex gap-3">
+                <div className="flex flex-wrap gap-2.5">
+                  <Link
+                    href={`/work/${selectedProject.id}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-white text-xs font-semibold border border-primary/40 transition-all shadow-md shadow-black/20"
+                  >
+                    <BookOpen className="size-3.5" />
+                    Full Architecture Route
+                  </Link>
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass border border-white/15 text-white text-xs font-semibold hover:border-purple-400 transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass border border-white/15 text-ink text-xs font-semibold hover:border-purple-400 transition-all"
                   >
                     <Github className="size-3.5" />
                     GitHub Source
@@ -419,10 +566,10 @@ export default function FeaturedProjectsSection() {
                       href={selectedProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-rose-500 text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
                     >
                       <ExternalLink className="size-3.5" />
-                      Live Demo ↗
+                      Live Demo
                     </a>
                   )}
                 </div>

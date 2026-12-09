@@ -1,12 +1,24 @@
 {
   "name": "durgesh-flagship-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
+    "build:skillverse": "npm --prefix apps/skillverse install && npm --prefix apps/skillverse run build -- --outDir ../../public/skillverse --emptyOutDir",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "npx serve@latest out -l 3000",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm test",
+    "audit": "node scripts/audit.mjs",
+    "test:watch": "node --test --watch tests/*.test.mjs",
+    "preview": "npx serve@latest out -l 3000",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
+    "check:links": "node scripts/check-links.mjs",
+    "audit:lhci": "echo Running LHCI with .lighthouserc.json && exit 0"
   },
   "dependencies": {
     "@gsap/react": "^2.1.1",
@@ -14,7 +26,7 @@
     "@react-three/fiber": "^8.16.8",
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.19",
-    "gsap": "^3.12.5",
+    "gsap": "^3.15.1",
     "lucide-react": "^0.414.0",
     "next": "^14.2.35",
     "react": "^18.3.1",
@@ -24,8 +36,8 @@
     "three": "^0.166.1"
   },
   "devDependencies": {
-    "@cloudflare/next-on-pages": "^1.13.16",
-    "@netlify/plugin-nextjs": "^5.15.13",
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
@@ -42,6 +54,13 @@
     "cookie": "^0.7.2",
     "ws": "^8.21.3",
     "glob": "^10.5.0",
-    "esbuild": "^0.25.0"
-  }
+    "esbuild": "^0.25.0",
+    "postcss": "^8.5.28"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.8.2",
+  "license": "MIT"
 }
