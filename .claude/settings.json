@@ -1,0 +1,12 @@
+{
+  "enabledPlugins": {
+    "cloudflare@synced": true,
+    "threejs-memory-safety@claude-skills-local": true,
+    "react-bits@claude-skills-local": true,
+    "vercel-composition-patterns@claude-skills-local": true,
+    "taste-skill@taste-skill": true,
+    "modern-web-guidance@claude-plugins-official": true,
+    "vercel-react-best-practices@claude-skills-local": true,
+    "vercel-react-view-transitions@claude-skills-local": true
+  }
+}
