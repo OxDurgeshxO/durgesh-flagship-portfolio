@@ -224,8 +224,8 @@ export default function CommandPalette() {
       {
         id: "cs-roleradar",
         category: "Case Studies",
-        title: "RoleRadar — AI Career Intelligence Platform",
-        subtitle: "16 Curated Roles • ATS Optimizer • Zero-Crash Resiliency",
+        title: "RoleRadar — Resume to Role Matching",
+        subtitle: "16 Role Profiles • ATS Checks • Skill Gaps",
         icon: Sparkles,
         shortcut: "APP",
         perform: () => {

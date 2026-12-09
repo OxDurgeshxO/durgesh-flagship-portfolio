@@ -39,28 +39,28 @@ interface FeaturedProject {
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "roleradar",
-    title: "RoleRadar — AI Career Intelligence Platform",
-    category: "Full Stack AI & Career Tech",
-    badge: "Production Showcase",
+    title: "RoleRadar — Resume to Role Matching",
+    category: "Full Stack & Career Tech",
+    badge: "Live Demo",
     description:
-      "Enterprise AI resume analyzer and career platform evaluating candidate resumes against 16 industry roles. Features an 8-point ATS audit, custom job description matching, Google XYZ bullet optimizer, and week-by-week learning roadmaps with zero-crash dual-mode storage.",
-    metrics: "16 Curated Roles • 0-Crash Dual Mode • 100% In-Memory Fallback",
+      "RoleRadar checks a resume against 16 tech roles or a job description you paste. It reads PDF, DOCX or plain text, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.",
+    metrics: "16 Role Profiles • 8 ATS Checks • In-Memory Fallback",
     tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "Turbopack"],
     accent: "#a78bfa",
     icon: Trophy,
     githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
     demoUrl: "https://rolefit-2.vercel.app",
     challenge:
-      "Job seekers face opaque ATS parsing algorithms and poorly formatted resume bullets that lead to automatic rejections before recruiter review. Remote database downtime can also cause catastrophic app crashes during critical candidate interviews.",
+      "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
     architecture: [
-      "Zero-Crash Dual Mode: Implemented an automatic in-memory fallback layer that takes over seamlessly if PostgreSQL/Drizzle encounters connection timeouts.",
-      "8-Point ATS Evaluation Matrix: Tokenizes and scores resumes on quantifiability, role relevance, section balance, action-verb density, and grammar formatting.",
-      "Google XYZ Bullet Optimizer: Real-time LLM prompt chain that restructures passive bullet points into 'Accomplished [X], as measured by [Y], by doing [Z]'.",
+      "Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.",
+      "A rule-based scorer extracts skills, compares them with 16 role profiles or a pasted job description, and builds a learning roadmap.",
+      "Results are saved to PostgreSQL through Drizzle, with an in-memory store when no database is reachable.",
     ],
     impact: [
-      "16 Curated Industry Profiles with tailored keyword extraction and scoring heuristics.",
-      "100% Zero-Crash Resiliency verified under simulated database drops and network failure.",
-      "Week-by-week customized career skill roadmaps with curated documentation resources.",
+      "Matched, partial and missing skills for each of 16 role profiles.",
+      "Eight ATS readiness checks with a tip for each one that fails.",
+      "A week-by-week learning plan built from the missing skills.",
     ],
   },
   {
