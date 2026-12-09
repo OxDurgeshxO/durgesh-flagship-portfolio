@@ -31,6 +31,13 @@ export default function AiLabPage() {
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to Main Portfolio</span>
           </Link>
+          <a
+            href="/skillverse/index.html"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+          >
+            <Sparkles className="h-4 w-4" />
+            <span>Open Skillverse 3D</span>
+          </a>
         </div>
 
         {/* Header Section */}
