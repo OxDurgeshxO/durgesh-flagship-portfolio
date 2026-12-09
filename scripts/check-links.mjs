@@ -126,9 +126,10 @@ for (const [pagePath, page] of pages) {
     } else if (targetPath.startsWith('/')) {
       resolvedPath = targetPath.replace(/\/+$/, '') || '/';
     } else {
-      // Relative link — resolve against the directory of the current page.
-      const baseDir = pagePath.slice(0, pagePath.lastIndexOf('/') + 1);
-      resolvedPath = path.posix.normalize(baseDir + targetPath).replace(/\/+$/, '') || '/';
+      // Relative link — resolve against the directory of the current file. The route alone is not
+      // enough: foo/index.html is served at /foo/, so its relative links live under /foo/.
+      const dir = path.relative(OUT_DIR, path.dirname(page.file)).split(path.sep).join('/');
+      resolvedPath = path.posix.join('/', dir, targetPath).replace(/\/+$/, '') || '/';
     }
 
     const targetPage =
