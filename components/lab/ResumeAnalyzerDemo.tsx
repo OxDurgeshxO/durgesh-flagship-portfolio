@@ -53,7 +53,7 @@ export default function ResumeAnalyzerDemo() {
             <span>Interactive Resume & ATS Intelligence Demo</span>
           </h3>
           <p className="text-xs text-muted-foreground">
-            Simulates RoleRadar&apos;s 8-point parser, skill gap extractor, and Google XYZ transformer
+            A keyword-match demo of resume scoring and skill gaps, in the style of RoleRadar
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -172,10 +172,10 @@ export default function ResumeAnalyzerDemo() {
                 </div>
               )}
 
-              {/* Google XYZ Formula Transformation */}
+              {/* Bullet formula template */}
               <div className="p-3.5 rounded-xl bg-purple-950/30 border border-primary/40">
                 <div className="text-[10px] font-mono uppercase text-primary font-bold mb-1 flex items-center gap-1.5">
-                  <Sparkles className="size-3" /> Google XYZ Formula Restructuring
+                  <Sparkles className="size-3" /> Bullet Formula Template (XYZ)
                 </div>
                 <p className="text-[11px] text-purple-100 leading-relaxed font-mono">
                   &ldquo;{result.bulletAudit.suggestedRewrite}&rdquo;
@@ -189,7 +189,7 @@ export default function ResumeAnalyzerDemo() {
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
               <Sparkles className="size-8 text-purple-500/40 mb-2" />
-              <p className="text-xs font-mono">Click &quot;Analyze Resume Match&quot; to test the deterministic ATS and Google XYZ rewrite pipeline.</p>
+              <p className="text-xs font-mono">Click &quot;Analyze Resume Match&quot; to test the keyword-match scoring.</p>
             </div>
           )}
         </div>

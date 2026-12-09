@@ -17,7 +17,7 @@ const CATEGORY_STYLES: Record<string, { border: string; badge: string }> = {
   'Financial AI & Predictive Analytics': { border: 'border-rose-500/50', badge: 'bg-secondary/10 text-secondary border-rose-500/30' },
   'Realtime AI Voice & WebSocket Systems': { border: 'border-primary/40', badge: 'bg-primary/10 text-primary border-primary/40' },
   'Computer Vision & Deep Learning': { border: 'border-pink-500/50', badge: 'bg-pink-500/10 text-pink-300 border-pink-500/30' },
-  'Full Stack AI & Career Tech': { border: 'border-indigo-500/50', badge: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30' },
+  'Full Stack & Career Tech': { border: 'border-indigo-500/50', badge: 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30' },
 }
 
 const DEFAULT_BADGE = { border: 'border-primary/40', badge: 'bg-primary/10 text-primary border-primary/40' };

@@ -1,0 +1,56 @@
+# Single source of facts for resume, portfolio card and LinkedIn. Edit here first.
+# Evidence: github.com/OxDurgeshxO/RoleRadar @ 8a4a4db, checked 2026-12-10.
+slug: roleradar
+name: RoleRadar
+status: live  # demo URL returned HTTP 200 on 2026-12-10
+repo_url: https://github.com/OxDurgeshxO/RoleRadar
+demo_url: https://rolefit-2.vercel.app
+
+problem: Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.
+users: Students and job seekers applying for tech roles.
+role: Solo developer (git log; all non-bot commits are the owner's).
+
+stack: [Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL, Drizzle ORM, pdf-parse, mammoth, GitHub Actions]
+
+architecture:
+  - Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.
+  - A rule-based scorer extracts skills, computes overlap with 16 role profiles or a pasted job description, and builds a learning roadmap.
+  - Results are saved to PostgreSQL through Drizzle, with an in-memory LRU store (100 records) when no database is reachable.
+
+hardest_problem:
+  text: Keeping analysis usable when the database is missing or slow on serverless hosting, using SSL handling, a 5 s connection timeout and an in-memory fallback.
+  source: src/db/index.ts, src/lib/store.ts, commit "fix(db) add SSL handling and connection timeout"
+  confirmed_by_owner: false
+
+metrics:
+  - value: 16 role profiles
+    source: src/db/roles-data.ts
+  - value: 8 ATS readiness checks
+    source: src/lib/ats.ts
+  - value: CI runs lint, typecheck, tests and build; last run on main passed (2026-11-28)
+    source: .github/workflows/ci.yml
+  - value: TODO - matching accuracy on a labelled set of resume/role pairs
+    source: none
+  - value: TODO - user count or resumes analysed
+    source: none
+
+do_not_claim:
+  - LLM or AI model calls. No model API call exists in src; scoring is rules and skill overlap.
+  - AI bullet rewriting. src/components/bullet-optimizer.tsx returns hardcoded templates with made-up percentages after a setTimeout.
+  - Vector search in the product. src/lib/vector-store.ts is used by tests only.
+  - Zero-crash, 100% resiliency, or verified under simulated database drops. No such test exists.
+
+copy:
+  resume_bullets:
+    - Built a resume analyzer in Next.js and TypeScript that scores resumes against 16 tech roles and pasted job descriptions, listing missing skills.
+    - Added an in-memory fallback to the PostgreSQL and Drizzle layer, so resume analysis still works when no database is reachable.
+  portfolio_card: >-
+    RoleRadar checks a resume against 16 tech roles or a job description you paste.
+    It reads PDF, DOCX or plain text, shows which skills match and which are missing,
+    runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is
+    rule-based, so each result can be traced to specific skills. Built with Next.js,
+    TypeScript, PostgreSQL and Drizzle.
+  linkedin_featured: |-
+    RoleRadar: see how your resume matches a tech role or a real job posting.
+    Shows matched skills, gaps, ATS checks and a week-by-week plan.
+    Next.js, TypeScript, PostgreSQL. Live demo and code linked.

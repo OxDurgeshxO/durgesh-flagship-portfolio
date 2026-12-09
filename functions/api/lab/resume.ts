@@ -70,7 +70,7 @@ export const onRequestPost = async (context: { request: Request; env: RateLimitE
     const lines = text.split('\n').map((l: string) => l.trim()).filter((l: string) => l.length > 20);
     const sampleWeakBullet = lines.find((l: string) => !/\d+/.test(l)) || lines[0] || 'Developed an AI system for workflow automation.';
 
-    const googleXYZRewrite = 'Accomplished [Impact/Result X] as measured by [Quantifiable Metric Y] by implementing [Methodology/Architecture Z]. Example: Accelerated operational workflow throughput by 42% as measured by task latency by engineering an asynchronous agent pipeline.';
+    const googleXYZRewrite = 'Accomplished [Impact/Result X] as measured by [Quantifiable Metric Y] by implementing [Methodology/Architecture Z].';
 
     const executionLatencyMs = Date.now() - startTime;
 

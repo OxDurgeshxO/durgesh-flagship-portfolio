@@ -1,0 +1,55 @@
+# Single source of facts for resume, portfolio card and LinkedIn. Edit here first.
+# Evidence: github.com/OxDurgeshxO/jarvis-realtime-assistant @ a77fda2, checked 2026-12-10.
+slug: jarvis-realtime-assistant
+name: Jarvis Realtime Assistant
+status: demo live (frontend only)  # GitHub Pages returned HTTP 200 on 2026-12-10; the Python backend is not deployed
+repo_url: https://github.com/OxDurgeshxO/jarvis-realtime-assistant
+demo_url: https://oxdurgeshxo.github.io/jarvis-realtime-assistant/
+
+problem: Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.
+users: TODO - no stated audience in the repo. Likely developers and people who want a voice assistant in the browser.
+role: Solo developer (git log shows the owner's accounts, dependabot, and 3 commits by "Shipwright Engineering"; confirm what that is).
+
+stack: [Python, FastAPI, WebSockets, Google Gemini, OpenAI Whisper, Edge-TTS, React, TypeScript, Vite, Docker Compose, pytest, GitHub Actions]
+
+architecture:
+  - A React and TypeScript front end records microphone audio and draws an audio-reactive canvas interface.
+  - FastAPI WebSocket endpoints run Whisper speech-to-text, send the transcript to Gemini, and synthesize the reply with Edge-TTS.
+  - The Whisper model is loaded once and cached in memory; the hosted static demo has no backend and calls a public text API (Pollinations) instead of Gemini.
+
+hardest_problem:
+  text: Chaining speech-to-text, Gemini and speech synthesis over a WebSocket so a spoken question gets a spoken answer, without reloading the Whisper model on each turn.
+  source: backend/app/websocket/voice_ws.py, backend/app/services/audio_service.py
+  confirmed_by_owner: false
+
+metrics:
+  - value: CI runs the backend pytest suite and deploys the front end; last completed run on main passed (2026-11-15)
+    source: .github/workflows/deploy.yml
+  - value: 19 backend test functions
+    source: backend/tests/
+  - value: TODO - measured end-to-end voice latency
+    source: none
+  - value: TODO - transcription accuracy (word error rate)
+    source: none
+
+do_not_claim:
+  - Sub-200 ms or sub-280 ms latency, "-2.8 s per turn", "60 FPS locked" or any cost saving. README and docs/CASE_STUDY_GEMINI_LIVE.md state these with no benchmark script or log.
+  - Full-duplex Gemini Live as the working path until it is demonstrated end to end. A duplex service exists, but its tests check structure and the main voice flow is turn-based.
+  - AudioWorklet capture in the UI. useAudioRecorder uses it, but no component imports that hook.
+  - That the live demo runs Gemini or Whisper.
+  - tests/test_vision_service.py, which the case study cites but the repo does not contain.
+
+copy:
+  resume_bullets:
+    - Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.
+    - Set up GitHub Actions to run pytest on the Python backend and deploy the React front end to GitHub Pages.
+  portfolio_card: >-
+    Jarvis is a voice assistant you can talk to. The Python backend transcribes speech
+    with Whisper, sends the text to Google Gemini and reads the answer aloud with
+    Edge-TTS, all over WebSockets. The React front end adds an audio-reactive interface
+    styled after the films. The online demo runs the front end only; clone the
+    repository for the full voice pipeline.
+  linkedin_featured: |-
+    Jarvis: a voice assistant that listens, answers and talks back.
+    FastAPI, Whisper, Google Gemini and Edge-TTS behind a React interface.
+    Browser demo online; full voice pipeline in the repository.

@@ -126,7 +126,7 @@ export default function RecruiterProjects() {
         >
           <div>
             <div className="text-xs font-bold text-ink group-hover:text-primary transition-colors">jarvis-realtime-assistant</div>
-            <div className="text-[11px] text-muted-foreground">Voice AI &bull; Sub-500ms Gemini Multimodal Pipeline</div>
+            <div className="text-[11px] text-muted-foreground">Voice AI &bull; Whisper, Gemini &amp; Edge-TTS Pipeline</div>
           </div>
           <ArrowRight className="size-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
         </Link>

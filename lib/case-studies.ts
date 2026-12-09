@@ -47,28 +47,27 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'roleradar',
     contribution: "Architected the Next.js full-stack platform, deterministic ATS keyword parsing engine, and scoring rules. Designed Drizzle ORM schemas and interactive ATS feedback UI.",
     title: 'RoleRadar',
-    tagline: 'AI Career Intelligence & ATS Resume Engineering Platform',
-    category: 'Full Stack AI & Career Tech',
-    badge: 'Flagship Production SaaS',
-    role: 'Lead Architect & Full-Stack Engineer',
+    tagline: 'Resume to Role Matching with Skill Gap Analysis',
+    category: 'Full Stack & Career Tech',
+    badge: 'Live Demo',
+    role: 'Solo Developer',
     timeline: 'July 2026 – Present',
     githubUrl: 'https://github.com/OxDurgeshxO/RoleRadar',
     demoUrl: 'https://rolefit-2.vercel.app',
     accent: '#a78bfa',
     overview:
-      'RoleRadar is an enterprise-grade career intelligence platform evaluating candidate resumes across 16 modern tech roles with an automated 8-point ATS compatibility scanner, dynamic Google XYZ bullet optimizer, and personalized multi-week learning roadmaps.',
+      'RoleRadar checks a resume against 16 tech roles or a pasted job description, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.',
     problem:
-      'Job seekers face opaque applicant tracking systems (ATS) that automatically discard up to 75% of qualified applicants due to minor formatting anomalies, lack of measurable outcome verbs, or keyword mismatches. Simultaneously, existing web platforms crash completely if cloud databases encounter cold-start timeouts during live interviews.',
+      'Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.',
     targetUsers: [
-      'Senior and aspiring AI/ML Engineers preparing for tier-1 tech interviews',
-      'Full-Stack & Backend Developers tailoring resumes to custom Job Descriptions (JDs)',
-      'University students & career switchers requiring week-by-week curriculum roadmaps',
+      'Students and job seekers applying for tech roles',
+      'Developers tailoring a resume to a specific job description',
     ],
     metrics: [
-      { label: 'Role Benchmarks', value: '16 Tech Roles', detail: 'Curated keyword taxonomy with skill-overlap weights' },
-      { label: 'ATS Readiness', value: '8-Point Audit', detail: 'Structural, impact, and parsing integrity scanner' },
-      { label: 'Database Resilience', value: '100% Zero-Crash', detail: 'Transparent in-memory fallback on Postgres timeout' },
-      { label: 'Inference Latency', value: '< 180ms', detail: 'Instant local heuristic scoring before LLM chaining' },
+      { label: 'Role Benchmarks', value: '16 Tech Roles', detail: 'Required skills listed per role' },
+      { label: 'ATS Readiness', value: '8-Point Audit', detail: 'Structure and content checks with a tip per failure' },
+      { label: 'Storage', value: 'Dual-Mode', detail: 'In-memory fallback when PostgreSQL is unreachable' },
+      { label: 'Scoring', value: 'Rule-Based', detail: 'Skill overlap, traceable to specific skills' },
     ],
     technologies: [
       { name: 'Next.js 16.2', category: 'Framework' },
@@ -81,20 +80,20 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'A resilient dual-mode architecture marrying serverless PostgreSQL persistence with an in-memory session store fallback, paired with multi-stage deterministic tokenization before generative rewriting.',
+        'Next.js API routes run a rule-based scoring pipeline and save results to PostgreSQL, with an in-memory store as fallback.',
       nodes: [
         { name: 'Multi-Format Parser', type: 'service', description: 'Extracts clean UTF-8 text from PDF, DOCX, TXT, and Markdown.' },
         { name: 'Taxonomy Engine', type: 'engine', description: 'Tokenizes and maps candidate keywords against canonical skill trees.' },
         { name: '8-Point ATS Evaluator', type: 'engine', description: 'Validates section structure, metric density, and action verbs.' },
-        { name: 'Google XYZ Transformer', type: 'service', description: "Restructures weak bullets into 'Accomplished [X] by [Y] as measured by [Z]'." },
+        { name: 'Roadmap Builder', type: 'service', description: 'Turns missing skills into a week-by-week learning plan.' },
         { name: 'Dual-Mode Persistence', type: 'storage', description: 'Drizzle ORM + Neon PostgreSQL with instant in-memory fallback.' },
       ],
       dataFlowSteps: [
         'User uploads resume document (.pdf / .docx) or pastes text directly.',
-        'Document parsing pipeline extracts text, sanitizes non-standard Unicode, and validates byte limits.',
+        'The server extracts text from the file and enforces size and length limits.',
         'Keyword normalizer matches terms against the 16-role benchmark or user-supplied custom Job Description.',
-        'Deterministic ATS scoring engine evaluates bullet quantifiability, role fit %, and section completeness.',
-        'LLM prompt pipeline generates structured Google XYZ rewrite suggestions and gap-closing curriculum.',
+        'Rule-based scoring computes role fit and runs the ATS readiness checks.',
+        'Missing skills are turned into a week-by-week learning roadmap.',
         'Result stored to PostgreSQL via Drizzle; if offline or timeout, transparently persists to in-memory session store.',
       ],
       diagramAscii: `
@@ -112,7 +111,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
                           [8-Point ATS Scorer]
                                      │
                                      ▼
-                         [Google XYZ Optimizer]
+                           [Roadmap Builder]
                                      │
                                      ▼
                       [Dual-Mode Storage Engine]
@@ -126,30 +125,28 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         chosen: 'PostgreSQL (Neon Serverless) via Drizzle ORM',
         alternative: 'MongoDB / DynamoDB',
         rationale:
-          'Structured role taxonomies and benchmark skills have strict relational constraints. Drizzle provides end-to-end type safety from database schemas to client React components with near-zero bundle overhead.',
+          'Roles and saved analyses fit a relational schema, and Drizzle gives typed queries.',
       },
       {
         decision: 'Deterministic Scoring vs Pure LLM Scoring',
-        chosen: 'Hybrid: Deterministic Heuristics + LLM Bullet Rewriting',
+        chosen: 'Deterministic rules',
         alternative: '100% Pure LLM Evaluation Prompt',
         rationale:
-          'LLM-only scoring is non-deterministic and susceptible to hallucinations across consecutive runs. Deterministic heuristics ensure reliable, repeatable ATS scores while LLMs are reserved for creative sentence restructuring.',
+          'The same resume always gets the same score, and every point can be traced to a skill.',
       },
     ],
     failureHandling: [
-      'Automatic In-Memory Fallback: If the PostgreSQL database is unreachable or cold-starts exceed 3 seconds, the session store immediately buffers results without throwing a 500 error.',
-      'Corrupt File Guard: If a PDF contains invalid byte streams or encrypted DRM, mammoth/pdf-parse falls back to raw regex text extraction with user-facing warnings.',
-      'API Rate Limiting: Built-in exponential backoff on external LLM rewrite requests with offline heuristic suggestions.',
+      'In-memory fallback: if PostgreSQL is unreachable (5 second connection timeout), results are kept in an in-memory store.',
+      'Unreadable files: corrupted, protected or image-only files return an error that asks the user to paste the text.',
     ],
     securityPrivacy: [
-      'Zero Server File Retention: Uploaded resumes are processed in ephemeral server memory and discarded immediately after text tokenization.',
-      'PII Redaction Engine: Automatically identifies and strips phone numbers, street addresses, and social security numbers prior to external LLM processing.',
-      'Strict Input Bounds: Maximum 5 MB file size limit and 25,000 character maximum to guard against buffer exhaustion.',
+      'Input limits: 5 MB maximum file size and 25,000 characters of resume text.',
+      'Resume text is saved with each analysis. There is no automatic redaction of personal details.',
     ],
     resultsAndImpact: [
-      'Evaluated against 16 distinct production engineering profiles.',
-      'Zero reported downtime during live candidate mock interviews.',
-      'Sub-200ms heuristic score calculations for seamless UI feedback.',
+      'Scores a resume against 16 role profiles or a pasted job description.',
+      'Deployed publicly on Vercel.',
+      'CI runs lint, typecheck, tests and build.',
     ],
     limitations: [
       'Multi-column visual resume tables with complex nested graphics may require manual text verification.',
@@ -384,26 +381,25 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     title: 'jarvis-realtime-assistant',
     tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 2.0 Flash',
     category: 'Realtime AI Voice & WebSocket Systems',
-    badge: 'Realtime Audio & Vision',
-    role: 'Creator & Realtime Systems Engineer',
+    badge: 'Voice Assistant',
+    role: 'Creator',
     timeline: 'August 2026 - Present',
     githubUrl: 'https://github.com/OxDurgeshxO/jarvis-realtime-assistant',
     demoUrl: 'https://oxdurgeshxo.github.io/jarvis-realtime-assistant/',
     accent: '#38bdf8',
     overview:
-      'Full-stack low-latency conversational voice AI system featuring a futuristic Iron Man HUD. Communicates via bi-directional WebSockets, orchestrating real-time microphone audio chunking, Whisper STT, Gemini 2.0 Flash streaming responses, and edge-synthesized speech audio with sub-350ms response latency.',
+      'A voice assistant with an Iron Man style HUD. The FastAPI backend transcribes speech with Whisper, sends the text to Google Gemini and speaks the reply with Edge-TTS over WebSockets. The online demo runs the front end only.',
     problem:
-      'Standard conversational AI interfaces rely on sluggish REST request-response cycles, leading to 2-4 second dead air pauses that destroy natural conversational cadence. Managing continuous audio streaming, microphone permission states, and WebSocket reconnects across varying network conditions presents significant stability hurdles.',
+      'Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.',
     targetUsers: [
-      'Developers seeking hands-free multimodal voice development assistants',
-      'Engineers exploring low-latency streaming WebSocket architectures with frontier LLMs',
-      'Users who value interactive, futuristic cybernetic interfaces with visual audio feedback',
+      'Developers exploring voice interfaces for language models',
+      'People who want a voice assistant with a visual interface',
     ],
     metrics: [
-      { label: 'Latency', value: '< 350ms', detail: 'End-to-end voice-in to voice-out pipeline' },
-      { label: 'Streaming', value: 'Bi-Directional', detail: 'Full-duplex WebSockets audio streaming' },
-      { label: 'LLM Engine', value: 'Gemini 2.0 Flash', detail: 'High-throughput multimodal reasoning' },
-      { label: 'Voice VAD', value: 'Automatic', detail: 'Voice Activity Detection cuts network overhead' },
+      { label: 'Transport', value: 'WebSockets', detail: 'Audio in and spoken reply out' },
+      { label: 'Speech-to-Text', value: 'Whisper', detail: 'Model loaded once and cached' },
+      { label: 'LLM Engine', value: 'Gemini', detail: 'Short, speech-friendly replies' },
+      { label: 'Speech Output', value: 'Edge-TTS', detail: 'Neural voice synthesis' },
     ],
     technologies: [
       { name: 'FastAPI', category: 'Backend Engine' },
@@ -416,55 +412,54 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'A full-duplex WebSocket architecture streaming 16kHz PCM audio chunks from browser Web Audio API to a Python FastAPI engine with Voice Activity Detection (VAD), LLM streaming tokens, and incremental audio playback.',
+        'A browser client sends recorded audio over a WebSocket to FastAPI, which runs speech-to-text, the language model and speech synthesis in sequence.',
       nodes: [
-        { name: 'Browser Audio Worklet', type: 'client', description: 'Captures microphone input and chunks 16kHz 16-bit PCM audio.' },
-        { name: 'WebSocket Gateway', type: 'service', description: 'Maintains bi-directional socket connections with heartbeat and reconnection.' },
-        { name: 'VAD & Whisper STT', type: 'engine', description: 'Detects speech boundaries and transcribes audio into text streams.' },
-        { name: 'Gemini 2.0 Flash Stream', type: 'external', description: 'Generates streaming token responses with contextual memory.' },
-        { name: 'Edge-TTS Audio Streamer', type: 'service', description: 'Synthesizes spoken sentences into binary audio buffers for immediate client playback.' },
+        { name: 'React Client', type: 'client', description: 'Records microphone input and draws the audio-reactive HUD.' },
+        { name: 'WebSocket Endpoint', type: 'service', description: 'Receives audio and returns the transcript and spoken reply.' },
+        { name: 'Whisper STT', type: 'engine', description: 'Transcribes the recording with a cached model.' },
+        { name: 'Gemini', type: 'external', description: 'Generates a short text reply.' },
+        { name: 'Edge-TTS', type: 'service', description: 'Synthesizes the reply as audio.' },
       ],
       dataFlowSteps: [
-        'Browser microphone captures user voice using Web Audio API AudioWorkletNode.',
-        'Continuous PCM audio stream transmitted over secure WebSocket channel to FastAPI backend.',
-        'Voice Activity Detection (VAD) monitors speech pauses to trigger prompt finalization without manual clicks.',
-        'Transcribed speech passes to Gemini 2.0 Flash API with system instructions tuned for concise conversational pacing.',
-        'As Gemini streams response sentences, Edge-TTS synthesizes audio chunks in parallel.',
-        'Client receives audio byte stream and plays immediately through Web Audio context while Iron Man HUD animates waveform frequencies.',
+        'The browser records the user speaking.',
+        'Audio is sent over a WebSocket to the FastAPI backend, followed by an end-of-audio message.',
+        'Whisper transcribes the recording.',
+        'The transcript goes to Gemini with a system prompt that asks for concise replies.',
+        'Edge-TTS synthesizes the full reply.',
+        'The client plays the audio while the HUD animates.',
       ],
-      diagramAscii: '[Microphone / Web Audio API] -> [WebSocket Gateway] -> [VAD & Whisper STT] -> [Gemini 2.0 Flash] -> [Edge-TTS Streamer] -> [Browser Playback]',
+      diagramAscii: '[Microphone] -> [WebSocket] -> [Whisper STT] -> [Gemini] -> [Edge-TTS] -> [Browser Playback]',
     },
     tradeoffs: [
       {
         decision: 'WebSockets vs HTTP Polling / Server-Sent Events',
         chosen: 'Bi-directional WebSockets',
         alternative: 'HTTP POST with Server-Sent Events (SSE)',
-        rationale: 'WebSockets allow full-duplex communication: user can interrupt assistant mid-sentence by speaking, triggering immediate audio cancellation.',
+        rationale: 'One connection carries audio, transcripts and status updates in both directions.',
       },
       {
         decision: 'Local Whisper vs Cloud STT API',
-        chosen: 'Optimized Whisper STT with VAD filtering',
+        chosen: 'Local Whisper',
         alternative: 'Third-party proprietary speech cloud APIs',
-        rationale: 'Local VAD filtering discards ambient silence before transcription, drastically reducing latency and cloud token costs.',
+        rationale: 'No per-request transcription fee, and caching the model avoids reloading it on each turn.',
       },
     ],
     failureHandling: [
-      'Exponential Backoff Reconnect: WebSocket client automatically attempts reconnecting with exponential backoff on network drop.',
-      'Audio Context Recovery: Gracefully recovers from browser suspended audio policies upon user gesture.',
-      'LLM Fallback: If Gemini API encounters rate limits or latency spikes, falls back to lightweight cached intent handlers.',
+      'Pipeline errors are sent to the client and the server returns to listening.',
+      'If Whisper is not installed, speech-to-text falls back to a simulated mode.',
     ],
     securityPrivacy: [
-      'Ephemeral Audio Streams: Microphone audio is processed in-flight in memory and never written to disk or persistent storage.',
-      'CORS & WebSocket Origin Validation: Rejects unauthorized cross-origin socket initiation attempts.',
+      'Audio is written to a temporary file for transcription and deleted afterwards.',
+      'Allowed HTTP origins are set through CORS configuration.',
     ],
     resultsAndImpact: [
-      'Sub-350ms end-to-end voice loop latency achieved.',
-      'Interactive visual HUD responding to dynamic audio frequencies in real-time.',
-      'Published open-source codebase with setup instructions and architecture documentation.',
+      'Spoken question in, spoken answer out through one pipeline.',
+      'Interactive HUD that reacts to audio.',
+      'Public repository with a backend test suite running in CI.',
     ],
     limitations: [
-      'Requires modern browser supporting Web Audio API and getUserMedia permissions.',
-      'High ambient background noise can occasionally trigger premature Voice Activity Detection interrupts.',
+      'The voice pipeline is turn-based: the reply is synthesized after the full response is ready.',
+      'The online demo does not run the Python backend.',
     ],
     futureRoadmap: [
       'WebRTC direct data channel support for ultra-low latency mobile streaming.',

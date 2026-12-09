@@ -29,8 +29,8 @@ export function AiLabShell() {
   const tabs = [
     {
       id: 'resume' as TabKey,
-      name: 'RoleRadar AI',
-      subtitle: 'ATS Scoring & XYZ Formula',
+      name: 'RoleRadar',
+      subtitle: 'ATS Scoring & Skill Gaps',
       icon: FileText,
       badge: 'NLP / Regex Scoring',
       caseStudy: '/work/roleradar',

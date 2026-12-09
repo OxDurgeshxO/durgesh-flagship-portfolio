@@ -11,9 +11,9 @@ mkdirSync(OG_DIR, { recursive: true });
 const CARDS = [
   {
     slug: 'roleradar',
-    title: 'RoleRadar AI',
-    subtitle: 'Autonomous Multi-Model ATS Scoring & Google XYZ Pipeline',
-    metrics: ['87% Match Score', '<45ms Latency', 'FastAPI & Next.js'],
+    title: 'RoleRadar',
+    subtitle: 'Resume to Role Matching with Skill Gaps',
+    metrics: ['16 Role Profiles', '8 ATS Checks', 'Next.js'],
     accent: '#10b981',
     accentName: 'Emerald',
   },

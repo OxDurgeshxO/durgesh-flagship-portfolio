@@ -165,7 +165,7 @@ export default function CommandPalette() {
         id: "case-jarvis",
         category: "Case Studies",
         title: "Case Study: jarvis-realtime-assistant",
-        subtitle: "Sub-500ms voice-to-voice multimodal AI pipeline with WebSockets",
+        subtitle: "Voice assistant pipeline: Whisper, Gemini and Edge-TTS over WebSockets",
         icon: Volume2,
         shortcut: "/jarvis",
         aliases: ["jarvis", "voice", "realtime", "assistant", "webrtc"],

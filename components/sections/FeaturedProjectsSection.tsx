@@ -45,15 +45,15 @@ interface FeaturedProject {
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "roleradar",
-    title: "RoleRadar — AI Career Intelligence Platform",
-    category: "Full Stack AI",
-    badge: "Flagship Production SaaS",
-    role: "Lead Architect & Full-Stack Engineer",
+    title: "RoleRadar — Resume to Role Matching",
+    category: "Full Stack",
+    badge: "Live Demo",
+    role: "Solo Developer",
     description:
-      "Full-stack AI resume analyzer and career platform evaluating candidate resumes against 16 industry roles with an 8-point ATS scanner, Google XYZ bullet optimizer, and resilient dual-mode failover storage.",
+      "RoleRadar checks a resume against 16 tech roles or a job description you paste. It reads PDF, DOCX or plain text, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.",
     challenge:
-      "Job seekers face opaque ATS filtering algorithms discarding 75% of resumes. Database pool timeouts also cause catastrophic application crashes during live candidate interviews.",
-    metrics: "16 Curated Roles · Sub-180ms Latency · 100% Zero-Crash Resiliency",
+      "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
+    metrics: "16 Role Profiles · 8 ATS Checks · In-Memory Fallback",
     tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "pdf-parse"],
     accent: "#a78bfa",
     icon: Trophy,
@@ -61,42 +61,42 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     demoUrl: "https://rolefit-2.vercel.app",
     limitation: "Scanned image resumes require external OCR preprocessing before evaluation.",
     architecture: [
-      "Dual-Storage Architecture: Transparent in-memory session cache fallback takes over if PostgreSQL connection pools time out.",
-      "8-Point ATS Evaluation Matrix: Tokenizes and scores resumes on quantifiability, role relevance, section balance, and action-verb density.",
-      "Google XYZ Bullet Optimizer: Prompt chain restructures passive bullets into 'Accomplished [X] by [Y] as measured by [Z]'.",
+      "Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.",
+      "A rule-based scorer extracts skills, compares them with 16 role profiles or a pasted job description, and builds a learning roadmap.",
+      "Results are saved to PostgreSQL through Drizzle, with an in-memory store when no database is reachable.",
     ],
     impact: [
-      "16 Curated Industry Profiles with weighted keyword taxonomies.",
-      "In-Memory State Resiliency verified under simulated database connection timeout tests.",
-      "Hundreds of candidate analyses processed on live production Vercel deployment.",
+      "Matched, partial and missing skills for each of 16 role profiles.",
+      "Eight ATS readiness checks with a tip for each one that fails.",
+      "A week-by-week learning plan built from the missing skills.",
     ],
   },
   {
     id: "jarvis-realtime-assistant",
     title: "jarvis-realtime-assistant — Realtime Voice AI & Iron Man HUD",
     category: "Realtime AI",
-    badge: "Sub-350ms Latency",
-    role: "Creator & Realtime Systems Engineer",
+    badge: "Voice AI",
+    role: "Creator",
     description:
-      "Full-stack conversational voice AI system with a futuristic Iron Man HUD. Orchestrates browser Web Audio chunking, Whisper STT, Gemini 2.0 Flash streaming, and edge-synthesized speech with sub-350ms response latency.",
+      "A voice assistant with an Iron Man style HUD. The Python backend transcribes speech with Whisper, sends the text to Google Gemini and reads the answer aloud with Edge-TTS over WebSockets. The online demo runs the front end only.",
     challenge:
-      "Standard REST HTTP cycles introduce 2-4 second pauses that break natural human conversational cadence and destroy voice interactivity.",
-    metrics: "< 350ms Roundtrip · Full-Duplex WebSockets · Gemini 2.0 Flash",
+      "Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.",
+    metrics: "Whisper STT · Gemini · Edge-TTS over WebSockets",
     tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 2.0 Flash", "Whisper STT", "Edge-TTS", "React"],
     accent: "#38bdf8",
     icon: Mic,
     githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",
     demoUrl: "https://oxdurgeshxo.github.io/jarvis-realtime-assistant/",
-    limitation: "High ambient background noise can occasionally trigger premature Voice Activity Detection interrupts.",
+    limitation: "The voice pipeline is turn-based, and the online demo does not run the Python backend.",
     architecture: [
-      "Browser Audio Worklet: Captures 16kHz 16-bit PCM audio chunks continuously off the main UI rendering thread.",
-      "FastAPI WebSocket Hub: Handles bi-directional streaming, heartbeat signals, and automatic client reconnection.",
-      "Sentence-Level Audio Streaming: Parallelizes Edge-TTS audio synthesis as Gemini streams token sentences.",
+      "React client: records microphone input and draws an audio-reactive HUD.",
+      "FastAPI WebSocket endpoint: runs speech-to-text, Gemini and speech synthesis in sequence.",
+      "Cached Whisper model: loaded once and reused for every turn.",
     ],
     impact: [
-      "Sub-350ms end-to-end voice loop latency achieved in production tests.",
-      "Interactive visual HUD responding to dynamic audio frequencies in real-time.",
-      "Published open-source repository with full architecture documentation.",
+      "Spoken question in, spoken answer out.",
+      "Interactive HUD that reacts to audio in real time.",
+      "Public repository with backend tests running in CI.",
     ],
   },
   {
@@ -185,7 +185,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
 ];
 
-const CATEGORIES = ["All", "Full Stack AI", "Realtime AI", "Computer Vision", "Machine Learning"];
+const CATEGORIES = ["All", "Full Stack", "Realtime AI", "Computer Vision", "Machine Learning"];
 
 export default function FeaturedProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);

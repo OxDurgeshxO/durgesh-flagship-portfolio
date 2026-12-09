@@ -1,0 +1,55 @@
+# Single source of facts for resume, portfolio card and LinkedIn. Edit here first.
+# Evidence: github.com/OxDurgeshxO/antigravity-starforge-mcp @ 1ab0982, checked 2026-12-10.
+slug: antigravity-starforge-mcp
+name: Antigravity StarForge MCP
+status: v0.4.0, source only (not published to npm as far as the repo shows)
+repo_url: https://github.com/OxDurgeshxO/antigravity-starforge-mcp
+demo_url: TODO - no hosted demo; record a short GIF of the workbench
+
+problem: Hundreds of GitHub stars and many personal repositories are hard to search, sort and review.
+users: Developers who use an MCP client and want to triage GitHub stars and repositories from it.
+role: Solo developer (git log).
+
+stack: [Node.js, JavaScript, TypeScript, Model Context Protocol SDK, MCP Apps, GitHub GraphQL and REST via gh CLI, esbuild, node:test, GitHub Actions]
+
+architecture:
+  - A stdio MCP server exposes 11 tools for listing, searching and auditing starred and owned repositories.
+  - A core GitHub client calls the gh CLI without a shell, ranks stars with a dependency-free BM25 search and caches results for 5 minutes.
+  - A single-file HTML workbench is served as a ui:// MCP resource with a default-src 'none' content security policy.
+
+hardest_problem:
+  text: Letting a model act on a real GitHub account safely. The star-list write needs confirm=true, and file writes are rejected if the path leaves the scratch directory.
+  source: src/core/github-stars.mjs (assignStarList, resolveContainedFile)
+  confirmed_by_owner: false
+
+metrics:
+  - value: 11 MCP tools
+    source: README.md, src/mcp/server.mjs
+  - value: 20 unit and protocol tests; CI passed on main (2026-12-09)
+    source: tests/, .github/workflows/ci.yml
+  - value: TODO - search quality or response time on a real star list
+    source: none
+  - value: TODO - installs or external users
+    source: none
+
+notes:
+  - packages/repoforge and packages/stackforge were merged in (PR 1, 2026-12-10). Root CI runs only the root tests, so do not count their tests.
+
+do_not_claim:
+  - That it is read-only. stars_assign_list writes to GitHub after confirmation.
+  - Published package, users or downloads.
+
+copy:
+  resume_bullets:
+    - Built a Model Context Protocol server in Node.js with 11 tools that search, audit and organise GitHub stars from an AI client.
+    - Guarded GitHub writes with explicit confirmation and path-traversal checks, covered by node:test unit and protocol tests running in GitHub Actions.
+  portfolio_card: >-
+    StarForge is a Model Context Protocol server for sorting out GitHub stars. An AI
+    client can search them with BM25 ranking, spot new releases, audit your own
+    repositories and open a built-in workbench for bulk triage. Changes to GitHub need
+    explicit confirmation, and saved notes stay inside one folder. Written in Node.js,
+    with automated tests running in GitHub Actions.
+  linkedin_featured: |-
+    StarForge: an MCP server that helps an AI assistant sort your GitHub stars.
+    11 tools for search, release tracking and repo audits, plus a triage UI.
+    Node.js, tested in CI. Code on GitHub.

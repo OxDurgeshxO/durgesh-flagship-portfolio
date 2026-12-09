@@ -91,7 +91,7 @@ export default function ResumeView() {
             <div className="project-item avoid-break">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
                 <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  J.A.R.V.I.S. <span className="font-medium text-slate-600">— Real-Time Multimodal AI Voice Assistant</span>
+                  J.A.R.V.I.S. <span className="font-medium text-slate-600">— AI Voice Assistant</span>
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/jarvis-realtime-assistant" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
@@ -103,8 +103,8 @@ export default function ResumeView() {
                 <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI • Python • WebSockets • React • TypeScript • Whisper STT • Gemini 2.0 Flash • Edge-TTS
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Engineered a full-duplex voice assistant streaming 16kHz audio over bi-directional WebSockets between React and FastAPI backend.</li>
-                <li>Integrated Voice Activity Detection (VAD) with Whisper STT and Gemini 2.0 Flash streaming API, paired with Edge-TTS for low-latency voice playback.</li>
+                <li>Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.</li>
+                <li>Set up GitHub Actions to run pytest on the Python backend and deploy the React front end to GitHub Pages.</li>
               </ul>
             </div>
 
@@ -112,7 +112,7 @@ export default function ResumeView() {
             <div className="project-item avoid-break">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
                 <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  RoleRadar <span className="font-medium text-slate-600">— AI Resume Analyzer & Career Intelligence Platform</span>
+                  RoleRadar <span className="font-medium text-slate-600">— Resume to Role Matching</span>
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/RoleRadar" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
