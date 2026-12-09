@@ -11,7 +11,7 @@ const CANDIDATE_SUMMARY = `Durgesh Dutt Sinha — AIML Engineer & Full-Stack Arc
 • Fellowships: UNLOX® AI Program Fellow, Be10x AI Cohort Member.
 • Core Competencies: Autonomous AI Agents, Real-Time MediaPipe Computer Vision (<50ms latency), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn (K-Means/GMM/DBSCAN), AWS Cloud Pipelines.
 • Featured Platforms:
-  - RoleRadar: AI career platform with 8-point ATS scanner & Google XYZ bullet optimizer.
+  - RoleRadar: resume-to-role matching with skill gaps and 8 ATS readiness checks.
   - AI Fitness Ecosystem: Edge pose estimation & biomechanical form validation.
   - MarketMatch-AI: Retail RFM segmentation & lookalike recommendation engine.
 • Contact: ${OWNER.email} | ${OWNER.github} | ${OWNER.linkedin}`;

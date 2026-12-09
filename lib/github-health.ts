@@ -92,7 +92,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     name: 'RoleRadar',
     fullName: 'OxDurgeshxO/RoleRadar',
     description:
-      'AI-Powered Career Intelligence Platform: Resume ATS scoring heuristics, Google XYZ bullet recommendations, and role taxonomy parsing.',
+      'Rule-based resume analyzer with ATS readiness checks, role matching and skill gap roadmaps.',
     category: 'agent',
     status: 'production',
     stars: 0,
@@ -111,8 +111,8 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       architectureType: 'Next.js 16 + Drizzle ORM + Tailwind CSS v4',
     },
     highlights: [
-      'Deterministic keyword taxonomy scoring across 40+ engineering skills',
-      'Google XYZ formula structuring transformer',
+      'Rule-based skill matching across 16 role profiles',
+      'In-memory fallback when the database is unreachable',
       'Live production deployment on Vercel',
     ],
   },
@@ -171,7 +171,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       architectureType: 'FastAPI WebSockets + React HUD Interface',
     },
     highlights: [
-      'Sub-350ms streaming bidirectional voice loop',
+      'Whisper, Gemini and Edge-TTS voice pipeline over WebSockets',
       'Web Audio API interactive dynamic HUD visualizer',
       'Live deployed on GitHub Pages with public repository',
     ],

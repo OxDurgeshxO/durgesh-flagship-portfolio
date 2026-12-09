@@ -61,10 +61,10 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 
 | Flagship Platform | Category | Primary Challenge Solved | Production Stack | Case Study |
 | :--- | :--- | :--- | :--- | :--- |
-| **RoleRadar** | Career Intelligence AI | Multi-role ATS keyword scoring with Google XYZ formula recommendations | Next.js 16, TypeScript, Tailwind, Drizzle ORM | [Deep Dive](app/work/[slug]/page.tsx) |
+| **RoleRadar** | Career Tech | Rule-based resume-to-role matching with skill gaps and ATS checks | Next.js 16, TypeScript, Tailwind, Drizzle ORM | [Deep Dive](app/work/[slug]/page.tsx) |
 | **FitTrack AI** | Real-Time Computer Vision | 33-point skeletal landmark tracking with client-side joint angle kinematics (<45ms) | MediaPipe, Web Workers, HTML5 Canvas | [Deep Dive](app/work/[slug]/page.tsx) |
 | **MarketMatch AI** | Unsupervised ML | RFM customer segmentation and behavioral clustering with 2D PCA projections | Python, FastAPI, Scikit-learn, React | [Deep Dive](app/work/[slug]/page.tsx) |
-| **Jarvis Voice Assistant** | Multimodal Voice AI | Low-latency bidirectional voice assistant with Iron Man HUD visual feedback | Gemini 2.0 Flash, WebSockets, Three.js | [Deep Dive](app/work/[slug]/page.tsx) |
+| **Jarvis Voice Assistant** | Voice AI | Voice assistant with Iron Man HUD visual feedback | FastAPI, Whisper, Gemini, Edge-TTS, React | [Deep Dive](app/work/[slug]/page.tsx) |
 | **CNN Kidney Tumor Classifier** | Deep Learning Diagnostics | Robust classification of CT kidney scans with automated DVC/MLflow pipelines | PyTorch, MLflow, DVC, Streamlit, Docker | [Deep Dive](app/work/[slug]/page.tsx) |
 
 ---

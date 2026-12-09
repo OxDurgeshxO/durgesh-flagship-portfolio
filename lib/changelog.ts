@@ -23,14 +23,14 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
     problem:
       'Portfolios often rely on static project cards or video gifs, which fail to prove that machine learning models and computer vision pipelines actually run performantly in edge environments.',
     implementation:
-      'Implemented client-side trigonometric joint kinematics with HTML5 canvas pose overlays, deterministic ATS NLP keyword scoring with Google XYZ formula suggestions, and unsupervised RFM clustering with 2D PCA projections.',
+      'Implemented client-side trigonometric joint kinematics with HTML5 canvas pose overlays, deterministic ATS keyword scoring, and unsupervised RFM clustering with 2D PCA projections.',
     result:
       'Real-time interactive demos executing with sub-50ms latency, zero server persistence, and comprehensive repository code quality scoring across 6 key ecosystem projects.',
     tags: ['Applied AI', 'Computer Vision', 'Next.js Edge', 'Interactive Sandbox'],
     commitSha: 'b2fb1be',
     highlights: [
       'Interactive FitTrack pose estimation with live joint-angle trigonometry and rep counting state machine',
-      'RoleRadar ATS resume analysis engine with missing keyword identification and bullet rewrite engine',
+      'RoleRadar ATS resume analysis demo with missing keyword identification',
       'MarketMatch RFM customer segmentation with K-Means/GMM clustering and PCA scatter visualization',
       'GitHub health dashboard auditing code quality, CI pipelines, and open-source licenses',
     ],
