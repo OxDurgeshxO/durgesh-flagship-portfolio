@@ -12,17 +12,17 @@ import { Target, Layers, ShieldCheck, AlertTriangle, TrendingUp, Cpu, RefreshCw,
 import Link from "next/link";
 
 interface Props {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export function generateStaticParams() {
   return Object.keys(CASE_STUDIES).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const { slug } = params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
   const caseStudy = CASE_STUDIES[slug];
   if (!caseStudy) {
     return { title: "Case Study Not Found" };
@@ -58,8 +58,8 @@ export function generateMetadata({ params }: Props): Metadata {
   };
 }
 
-export default function CaseStudyPage({ params }: Props) {
-  const { slug } = params;
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
   const caseStudy = CASE_STUDIES[slug];
   if (!caseStudy) notFound();
 

@@ -118,9 +118,7 @@ function NeuralCore({ mouse, prefersReducedMotion }: CoreMeshProps) {
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={particleCount}
-            array={positions}
-            itemSize={3}
+            args={[positions, 3]}
           />
         </bufferGeometry>
         <pointsMaterial
@@ -167,9 +165,7 @@ function AmbientCosmicField({ prefersReducedMotion }: { prefersReducedMotion: bo
       <bufferGeometry>
         <bufferAttribute
           attach="attributes-position"
-          count={count}
-          array={positions}
-          itemSize={3}
+          args={[positions, 3]}
         />
       </bufferGeometry>
       <pointsMaterial

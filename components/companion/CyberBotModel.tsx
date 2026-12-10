@@ -307,9 +307,7 @@ export default function CyberBotModel({
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
-            count={sparkCount}
-            array={sparkPositions}
-            itemSize={3}
+            args={[sparkPositions, 3]}
           />
         </bufferGeometry>
         <pointsMaterial
