@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import type { StudioTheme } from './types'
+import { SafeWebGL } from '../SafeWebGL'
 
 // Dynamic load of Three.js canvas
 const SwissStudioCanvas = dynamic(() => import('./SwissStudioCanvas'), {
@@ -74,11 +75,13 @@ export function SwissUniversalBackground() {
       aria-hidden="true"
     >
       {/* 3D WebGL Studio Cyclorama */}
-      <SwissStudioCanvas
-        explodeProgress={0.05}
-        isXRay={isXRay}
-        studioTheme={studioTheme}
-      />
+      <SafeWebGL>
+        <SwissStudioCanvas
+          explodeProgress={0.05}
+          isXRay={isXRay}
+          studioTheme={studioTheme}
+        />
+      </SafeWebGL>
 
       {/* Atmospheric Contrast Scrim for secondary pages */}
       {!isHome && (
