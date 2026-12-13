@@ -15,6 +15,8 @@ import { SwissStudioControls } from '@/components/3d/swiss-hero/SwissStudioContr
 import { TimelineScrubber } from '@/components/3d/swiss-hero/TimelineScrubber'
 import { ProjectedCallouts } from '@/components/3d/swiss-hero/ProjectedCallouts'
 import { useExplodedChoreography } from '@/components/3d/swiss-hero/useExplodedChoreography'
+import { SafeWebGL } from '@/components/3d/SafeWebGL'
+import StaticHeroFallback from '@/components/StaticHeroFallback'
 
 // Dynamic load of Three.js canvas for WebGL hydration safety
 const SwissStudioCanvas = dynamic(
@@ -88,11 +90,13 @@ export default function HeroSection() {
     >
       {/* 3D WebGL Studio Cyclorama & Centerpiece Sculpture */}
       <div className="absolute inset-0 z-0 pointer-events-auto">
-        <SwissStudioCanvas
-          explodeProgress={progress}
-          isXRay={isXRay}
-          studioTheme={studioTheme}
-        />
+        <SafeWebGL fallback={<StaticHeroFallback />}>
+          <SwissStudioCanvas
+            explodeProgress={progress}
+            isXRay={isXRay}
+            studioTheme={studioTheme}
+          />
+        </SafeWebGL>
       </div>
 
       {/* Swiss Editorial Vertical Typography (DURGESH / PORTFOLIO) */}
