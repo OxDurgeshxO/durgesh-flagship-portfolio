@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [2.1.0] - 2026-12-13
+
+### Summary
+Framework upgrade release: Next.js 15 and React 19 with matching 3D libraries, ESLint 9 flat config, and a dependency patch.
+
+### Changed
+- **Next.js 15 + React 19** (#23): upgraded to `next` 15.5, `react` 19.3, `@react-three/fiber` 9.8 and `@react-three/drei` 10.7.
+- **ESLint 9 flat config** (#25): moved linting to ESLint 9 with a flat `eslint.config` file.
+- **Dependency Update** (#28): bumped `autoprefixer` from 10.6.2 to 10.7.1.
+
+---
+
 ## [2.0.1] - 2026-11-16
 
 ### Summary
