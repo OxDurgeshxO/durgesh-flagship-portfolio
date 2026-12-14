@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import animate from 'tailwindcss-animate'
 
 /**
  * Resolve a token declared in styles/globals.css as an alpha-capable colour.
@@ -8,6 +9,9 @@ import type { Config } from 'tailwindcss'
 const token = (channel: string) => `rgb(var(${channel}) / <alpha-value>)`
 
 const config: Config = {
+  // Every site theme is dark. Registry components style themselves with dark: variants,
+  // so key them to the static .dark class on <html> instead of the OS setting.
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -131,6 +135,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [animate],
 }
 export default config
