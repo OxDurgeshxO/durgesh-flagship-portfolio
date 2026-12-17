@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Console Error & Runtime Exception Auditor', () => {
+  // No saved mode = the site default (immersive on desktop), so the animated WebGL path is checked too.
+  test.use({ storageState: { cookies: [], origins: [] } });
   const routes = ['/', '/resume', '/recruiter', '/performance', '/changelog', '/github-health', '/lab', '/work/roleradar'];
 
   for (const route of routes) {

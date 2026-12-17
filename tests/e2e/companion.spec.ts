@@ -14,8 +14,6 @@ test.describe('Robot guide', () => {
 
   test('desktop: keyboard opens it, Esc closes it, quick links are real, hide is remembered', async ({ page, isMobile }) => {
     test.skip(isMobile, 'the 3D robot is desktop-only');
-    // Headless Chrome renders WebGL in software: the immersive hero still runs at ~6 fps, so this takes ~23 s of the default 30 s.
-    test.slow();
     await page.goto('/');
 
     const robot = page.getByRole('button', { name: 'Robot guide', exact: true });
