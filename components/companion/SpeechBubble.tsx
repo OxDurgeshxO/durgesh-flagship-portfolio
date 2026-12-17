@@ -1,111 +1,67 @@
 "use client"
 
 import React from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { X } from 'lucide-react'
+import { focusRing } from '@/components/redesign/styles'
+
+export const BUBBLE_ID = 'companion-bubble'
 
 interface SpeechBubbleProps {
   message: string
   visible: boolean
   align?: 'left' | 'right' | 'center'
-  onAction?: (action: string) => void
-  onDismiss?: () => void
+  onDismiss: () => void
+  children?: React.ReactNode
 }
 
-export default function SpeechBubble({
-  message,
-  visible,
-  align = 'left',
-  onAction,
-  onDismiss,
-}: SpeechBubbleProps) {
-  // Determine positioning classes: dock securely ABOVE CyberBot
-  let positionClasses = 'bottom-[104%] right-0'
-  let tailClasses = '-bottom-2 right-12 border-r border-b border-purple-400/50 rotate-45'
+const POSITION = {
+  left: { box: 'bottom-[104%] right-0', tail: 'right-12' },
+  right: { box: 'bottom-[104%] left-0', tail: 'left-12' },
+  center: { box: 'bottom-[104%] left-1/2 -translate-x-1/2', tail: 'left-1/2 -translate-x-1/2' },
+}
 
-  if (align === 'right') {
-    // Bot is near left edge -> bubble docks above, aligned left
-    positionClasses = 'bottom-[104%] left-0'
-    tailClasses = '-bottom-2 left-12 border-l border-b border-purple-400/50 rotate-45'
-  } else if (align === 'center') {
-    // Bot is centered -> bubble centered above
-    positionClasses = 'bottom-[104%] left-1/2 -translate-x-1/2'
-    tailClasses = '-bottom-2 left-1/2 -translate-x-1/2 border-r border-b border-purple-400/50 rotate-45'
-  }
+export default function SpeechBubble({ message, visible, align = 'left', onDismiss, children }: SpeechBubbleProps) {
+  const reduce = useReducedMotion()
+  const pos = POSITION[align]
 
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.85, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.9, y: 8 }}
-          transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-          className={`absolute w-72 sm:w-80 max-w-[calc(100vw-32px)] pointer-events-auto select-none z-50 ${positionClasses}`}
+          id={BUBBLE_ID}
+          role="region"
+          aria-label="Robot assistant"
+          initial={reduce ? false : { scale: 0.92, y: 10 }}
+          animate={{ scale: 1, y: 0 }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 6 }}
+          transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+          className={`absolute z-50 w-80 max-w-[calc(100vw-32px)] pointer-events-auto ${pos.box}`}
+          onPointerDown={(e) => e.stopPropagation()}
         >
-          <div className="glass rounded-2xl p-4 border border-primary/40 shadow-2xl shadow-purple-500/25 backdrop-blur-2xl relative bg-popover">
-            {/* Header */}
-            <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-border">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-400" />
-                </span>
-                <span className="text-[11px] font-mono font-bold tracking-wider text-primary uppercase flex items-center gap-1.5">
-                  <span>🤖 CyberBot • AI Companion</span>
-                </span>
-              </div>
-              {onDismiss && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    onDismiss()
-                  }}
-                  className="text-muted-foreground hover:text-ink text-xs px-1.5 py-0.5 hover:bg-accent rounded transition-colors"
-                  title="Close message"
-                >
-                  ✕
-                </button>
-              )}
+          <div className="relative rounded-2xl border border-primary/40 bg-popover p-4 shadow-2xl shadow-black/30">
+            <div className="mb-2 flex items-center justify-between gap-2 border-b border-border pb-2">
+              <span className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
+                <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden />
+                Robot guide
+              </span>
+              <button
+                type="button"
+                onClick={onDismiss}
+                aria-label="Close message"
+                className={`inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-ink ${focusRing}`}
+              >
+                <X className="size-4" aria-hidden />
+              </button>
             </div>
 
-            {/* Message Body */}
-            <p className="text-xs text-ink font-medium leading-relaxed mb-3">
+            <p className="mb-3 text-sm leading-relaxed text-ink" aria-live="polite">
               {message}
             </p>
 
-            {/* Quick Action Pills */}
-            <div className="flex items-center gap-2 pt-1 border-t border-border/60 flex-wrap">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation()
-                  if (onAction) onAction('flip')
-                }}
-                className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-primary/10 text-primary border border-primary/40 hover:bg-purple-500/35 transition-all active:scale-95"
-              >
-                🔄 360° Stunt
-              </button>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation()
-                  if (onAction) onAction('projects')
-                }}
-                className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-secondary/10 text-secondary border border-rose-500/30 hover:bg-rose-500/35 transition-all active:scale-95"
-              >
-                🚀 Top Projects
-              </button>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation()
-                  if (onAction) onAction('next')
-                }}
-                className="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-primary/10 text-primary border border-primary/40 hover:bg-purple-500/35 transition-all active:scale-95"
-              >
-                💬 Next Insight
-              </button>
-            </div>
+            {children}
 
-            {/* Directional Tail Pointer */}
-            <div className={`absolute w-3.5 h-3.5 bg-slate-950 ${tailClasses}`} />
+            <div className={`absolute -bottom-2 size-3.5 rotate-45 border-b border-r border-primary/40 bg-popover ${pos.tail}`} aria-hidden />
           </div>
         </motion.div>
       )}
