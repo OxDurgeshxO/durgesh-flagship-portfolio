@@ -26,7 +26,7 @@ test.describe('Doc1 Core Scenarios & Resilience Verification', () => {
       const nav = page.locator('nav, header');
       await expect(nav.first()).toBeVisible();
     } else {
-      const desktopNav = page.locator('nav');
+      const desktopNav = page.getByRole('navigation', { name: 'Main' });
       await expect(desktopNav).toBeVisible();
     }
   });

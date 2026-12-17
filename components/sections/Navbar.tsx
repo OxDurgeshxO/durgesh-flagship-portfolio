@@ -55,6 +55,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'glass shadow-lg shadow-black/10 backdrop-blur-xl' : 'bg-transparent'
       }`}
