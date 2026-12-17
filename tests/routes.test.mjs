@@ -45,7 +45,7 @@ test('Required Routes Specification Verification', async (t) => {
   });
 
   await t.test('Hero section resume CTA is active and links directly to /resume and /resume.pdf', () => {
-    const heroPath = path.join(ROOT_DIR, 'components/sections/HeroSection.tsx');
+    const heroPath = path.join(ROOT_DIR, 'components/redesign/HeroV2.tsx');
     const heroContent = fs.readFileSync(heroPath, 'utf8');
     assert.ok(heroContent.includes('href="/resume"'), 'Hero must link directly to /resume');
     assert.ok(heroContent.includes('href="/resume.pdf"'), 'Hero must link directly to /resume.pdf');
