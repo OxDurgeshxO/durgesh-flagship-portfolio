@@ -1,6 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import ResumeView from "@/components/resume/ResumeView";
+import PageBackdrop from '@/components/redesign/PageBackdrop'
 import "@/styles/resume.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <main id="main-content" className="min-h-screen bg-popover py-8 px-4 sm:px-6 lg:px-8 selection:bg-purple-500/30">
+    <main id="main-content" className="relative isolate min-h-screen bg-transparent py-8 px-4 sm:px-6 lg:px-8 selection:bg-primary/30">
+      <PageBackdrop />
       <ResumeView />
     </main>
   );

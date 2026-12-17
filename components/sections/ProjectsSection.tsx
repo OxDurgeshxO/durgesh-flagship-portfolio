@@ -33,8 +33,8 @@ export default function ProjectsSection({ repos }: Props) {
   return (
     <section id="github-projects" className="section-padding max-w-7xl mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 15 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="text-center mb-14"
@@ -61,8 +61,8 @@ export default function ProjectsSection({ repos }: Props) {
               accentColor={i === 0 ? '#a855f7' : i % 2 === 0 ? '#f43f5e' : '#a855f7'}
             >
               <motion.div
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 18 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 className={`glass rounded-2xl p-6 border border-white/5 hover:border-purple-500/40 hover:shadow-xl hover:shadow-purple-500/10 transition-all group flex flex-col justify-between relative overflow-hidden h-full ${
@@ -154,8 +154,8 @@ export default function ProjectsSection({ repos }: Props) {
     </div>
 
       <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        initial={{ y: 12 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         className="text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
       >

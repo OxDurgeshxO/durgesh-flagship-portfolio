@@ -7,7 +7,7 @@ export type PerformanceMode = 'immersive' | 'balanced' | 'low-bandwidth';
  * committed to this repository, so the only values that can honestly be called measured are
  * the ones read out of the `next build` route summary.
  */
-export const PERFORMANCE_REVIEW_DATE = '2026-09-22';
+export const PERFORMANCE_REVIEW_DATE = '2026-12-18';
 
 export interface PerformanceMetric {
   name: string;
@@ -36,7 +36,7 @@ export interface ModeFeatureComparison {
   lowBandwidth: string;
 }
 
-const BUILD_OUTPUT_SOURCE = 'Measured: Next.js production build route summary (2026-09-22)';
+const BUILD_OUTPUT_SOURCE = 'Measured: Next.js production build route summary (2026-12-18)';
 const NO_ARTIFACT = 'Not measured — engineering budget. No Lighthouse/CrUX artifact is committed.';
 
 /**
@@ -52,7 +52,7 @@ const NO_ARTIFACT = 'Not measured — engineering budget. No Lighthouse/CrUX art
 export const PERFORMANCE_METRICS: PerformanceMetric[] = [
   {
     name: 'First Load JS (shared by all routes)',
-    value: '87.6 kB',
+    value: '104 kB',
     score: 100,
     target: '< 120 kB',
     category: 'payload',
@@ -63,18 +63,17 @@ export const PERFORMANCE_METRICS: PerformanceMetric[] = [
   },
   {
     name: 'First Load JS (home route)',
-    value: '177 kB',
-    score: 100,
+    value: '231 kB',
     target: '< 200 kB',
     category: 'payload',
-    status: 'good',
-    description: 'Home route total including the deferred 3D scene bundle. Within the 200 kB production budget.',
+    status: 'needs-improvement',
+    description: 'Home route total from the build route summary. Over the 200 kB production budget.',
     source: BUILD_OUTPUT_SOURCE,
     evidence: 'measured',
   },
   {
     name: 'Prerendered static pages',
-    value: '20 pages',
+    value: '21 pages',
     score: 100,
     target: 'Full static export',
     category: 'payload',
@@ -157,10 +156,10 @@ export const PERFORMANCE_METRICS: PerformanceMetric[] = [
 
 export const MODE_COMPARISONS: ModeFeatureComparison[] = [
   {
-    feature: '3D Neural Core & Starfield',
-    immersive: '5,001 active WebGL particles (2.0 DPR)',
-    balanced: '1,200 WebGL particles (1.0 DPR clamped)',
-    lowBandwidth: 'Disabled (Pure lightweight CSS glow mesh)',
+    feature: 'Hero light rays & 3D studio background',
+    immersive: 'Animated WebGL, capped at 1.5x DPR, paused in hidden tabs',
+    balanced: 'One still WebGL frame at 1x DPR, no shadows',
+    lowBandwidth: 'Disabled (static CSS gradients, no WebGL)',
   },
   {
     feature: '3D CyberBot Companion',

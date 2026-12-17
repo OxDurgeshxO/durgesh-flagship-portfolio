@@ -1,4 +1,5 @@
 import React from "react";
+import { Reveal } from "@/components/redesign/ui";
 
 interface Props {
   title: string;
@@ -9,19 +10,19 @@ interface Props {
 
 export default function CaseStudySection({ title, subtitle, children, icon }: Props) {
   return (
-    <section className="mb-12">
-      <div className="flex items-center gap-3 mb-4">
-        {icon && <div className="text-primary">{icon}</div>}
+    <Reveal as="section" className="mb-14">
+      <div className="mb-5 flex items-center gap-3.5">
+        {icon && (
+          <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+            {icon}
+          </span>
+        )}
         <div>
-          <h2 className="text-xl md:text-2xl font-bold text-ink tracking-tight">
-            {title}
-          </h2>
-          {subtitle && <p className="text-xs text-muted-foreground mt-0.5">{subtitle}</p>}
+          <h2 className="font-display text-xl font-bold tracking-tight text-ink md:text-2xl">{title}</h2>
+          {subtitle && <p className="mt-0.5 text-sm text-muted-foreground">{subtitle}</p>}
         </div>
       </div>
-      <div className="text-body text-sm md:text-base leading-relaxed space-y-4">
-        {children}
-      </div>
-    </section>
+      <div className="space-y-4 text-sm leading-relaxed text-body md:text-base">{children}</div>
+    </Reveal>
   );
 }

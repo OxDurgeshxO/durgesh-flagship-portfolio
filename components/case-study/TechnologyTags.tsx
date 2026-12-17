@@ -6,17 +6,17 @@ interface Props {
 
 export default function TechnologyTags({ technologies }: Props) {
   return (
-    <div className="flex flex-wrap gap-2.5 my-4">
+    <ul aria-label="Technology stack" className="my-4 flex flex-wrap gap-2.5">
       {technologies.map((tech) => (
-        <span
+        <li
           key={tech.name}
-          className="px-3 py-1 rounded-xl text-xs font-mono border border-border bg-muted text-ink hover:border-primary/40 hover:text-ink transition-all flex items-center gap-1.5"
+          className="flex items-center gap-1.5 rounded-xl border border-border bg-muted px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-primary/50"
         >
-          <span className="size-1.5 rounded-full bg-purple-400" />
+          <span aria-hidden className="size-1.5 rounded-full bg-primary" />
           <span className="font-semibold">{tech.name}</span>
           <span className="text-[10px] text-muted-foreground">({tech.category})</span>
-        </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

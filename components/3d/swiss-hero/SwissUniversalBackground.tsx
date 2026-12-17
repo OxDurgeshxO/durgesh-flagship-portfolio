@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { usePathname } from 'next/navigation'
 import type { StudioTheme } from './types'
 import { SafeWebGL } from '../SafeWebGL'
+import { getSavedPerformanceMode, type PerformanceMode } from '@/lib/performance'
 
 // Dynamic load of Three.js canvas
 const SwissStudioCanvas = dynamic(() => import('./SwissStudioCanvas'), {
@@ -56,9 +57,24 @@ export function SwissUniversalBackground() {
   const pathname = usePathname()
   const { studioTheme, isXRay, explodeProgress } = useSwissStudio()
   const [isMounted, setIsMounted] = useState(false)
+  const [mode, setMode] = useState<PerformanceMode>('immersive')
+  const [docVisible, setDocVisible] = useState(true)
 
   useEffect(() => {
     setIsMounted(true)
+    setMode(getSavedPerformanceMode())
+    setDocVisible(!document.hidden)
+    const onMode = (e: Event) => {
+      const next = (e as CustomEvent<PerformanceMode>).detail
+      if (next) setMode(next)
+    }
+    const onVisibility = () => setDocVisible(!document.hidden)
+    window.addEventListener('performance-mode-change', onMode)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.removeEventListener('performance-mode-change', onMode)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
   }, [])
 
   if (!isMounted) return null
@@ -68,6 +84,16 @@ export function SwissUniversalBackground() {
   if (isHome) return null
 
   const isDark = studioTheme === 'darkroom'
+  // Static stand-in for low-bandwidth mode and for browsers without WebGL.
+  const fallback = (
+    <div
+      className={`absolute inset-0 ${
+        isDark
+          ? 'bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,#1C1F26,#0D0E11_70%)]'
+          : 'bg-[radial-gradient(ellipse_60%_50%_at_50%_45%,#FDFBF7,#F4F0E8_70%)]'
+      }`}
+    />
+  )
 
   return (
     <div
@@ -75,13 +101,19 @@ export function SwissUniversalBackground() {
       aria-hidden="true"
     >
       {/* 3D WebGL Studio Cyclorama */}
-      <SafeWebGL>
-        <SwissStudioCanvas
-          explodeProgress={0.05}
-          isXRay={isXRay}
-          studioTheme={studioTheme}
-        />
-      </SafeWebGL>
+      {mode === 'low-bandwidth' ? (
+        fallback
+      ) : (
+        <SafeWebGL fallback={fallback}>
+          <SwissStudioCanvas
+            explodeProgress={0.05}
+            isXRay={isXRay}
+            studioTheme={studioTheme}
+            quality={mode === 'balanced' ? 'light' : 'full'}
+            paused={!docVisible}
+          />
+        </SafeWebGL>
+      )}
 
       {/* Atmospheric Contrast Scrim for secondary pages */}
       {!isHome && (

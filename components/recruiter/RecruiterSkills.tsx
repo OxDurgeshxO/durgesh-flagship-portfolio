@@ -1,94 +1,90 @@
 import React from "react";
-import { SKILLS, EDUCATION, CERTIFICATIONS } from "@/lib/data";
+import { EDUCATION, CERTIFICATIONS } from "@/lib/data";
 import { Award, GraduationCap } from "lucide-react";
+import { card, Reveal, SectionHeading } from "@/components/redesign/ui";
+
+const SKILL_CATEGORIES = [
+  {
+    name: "AI & Machine Learning Engineering",
+    skills: ["Autonomous AI Agents", "LLM Pipelines & Prompt Engineering", "Deep Learning & CNNs", "Scikit-Learn (K-Means, GMM, DBSCAN)", "MediaPipe Computer Vision", "PyTorch"],
+  },
+  {
+    name: "Full-Stack & Systems Architecture",
+    skills: ["Next.js 16 / 15 (App Router)", "React 19 / 18", "TypeScript 5.x", "Drizzle ORM & Prisma", "PostgreSQL (Neon)", "FastAPI & WebSockets", "Tailwind CSS"],
+  },
+  {
+    name: "Cloud, DevOps & Tooling",
+    skills: ["AWS Cloud Foundations", "Cloudflare Pages & Edge Anycast", "Docker & DevContainers", "Git / GitHub Actions CI", "REST & WebSocket APIs", "Vite & Turbopack"],
+  },
+];
+
+const FELLOWSHIPS = [
+  { name: "UNLOX® AI Program Fellow", sub: "Autonomous systems & end-to-end industry deployment pipelines" },
+  { name: "Be10x AI Cohort Member", sub: "LLM agents, prompt chaining, and workflow optimization" },
+];
+
+const cardHead = "mb-4 flex items-center gap-2 border-b border-border pb-3";
+const cardTitle = "font-mono text-xs font-bold uppercase tracking-wider text-ink";
 
 export default function RecruiterSkills() {
-  const skillCategories = [
-    {
-      name: "AI & Machine Learning Engineering",
-      skills: ["Autonomous AI Agents", "LLM Pipelines & Prompt Engineering", "Deep Learning & CNNs", "Scikit-Learn (K-Means, GMM, DBSCAN)", "MediaPipe Computer Vision", "PyTorch"],
-    },
-    {
-      name: "Full-Stack & Systems Architecture",
-      skills: ["Next.js 16 / 15 (App Router)", "React 19 / 18", "TypeScript 5.x", "Drizzle ORM & Prisma", "PostgreSQL (Neon)", "FastAPI & WebSockets", "Tailwind CSS"],
-    },
-    {
-      name: "Cloud, DevOps & Tooling",
-      skills: ["AWS Cloud Foundations", "Cloudflare Pages & Edge Anycast", "Docker & DevContainers", "Git / GitHub Actions CI", "REST & WebSocket APIs", "Vite & Turbopack"],
-    },
-  ];
-
   return (
-    <section className="mb-10">
-      <h2 className="text-xl md:text-2xl font-bold text-ink tracking-tight mb-4">
-        Technical Skills & Academic Foundation
-      </h2>
+    <section aria-labelledby="recruiter-skills" className="mb-16">
+      <SectionHeading id="recruiter-skills" kicker="Stack" title="Technical Skills & Academic Foundation" />
 
-      {/* Categorized Skills */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-        {skillCategories.map((cat) => (
-          <div key={cat.name} className="glass rounded-xl p-5 border border-border bg-muted/60">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-primary mb-3 border-b border-border/60 pb-2">
-              {cat.name}
-            </h3>
-            <div className="flex flex-wrap gap-1.5">
+      <div className="mb-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {SKILL_CATEGORIES.map((cat, i) => (
+          <Reveal key={cat.name} delay={i * 0.06} className={`${card} p-5`}>
+            <h3 className={`${cardHead} font-mono text-xs font-bold uppercase tracking-wider text-primary`}>{cat.name}</h3>
+            <ul className="flex flex-wrap gap-1.5">
               {cat.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="px-2.5 py-1 rounded-lg bg-muted border border-border/60 text-xs text-ink"
-                >
+                <li key={skill} className="rounded-lg border border-border bg-muted px-2.5 py-1 text-xs text-ink transition-colors hover:border-primary/50">
                   {skill}
-                </span>
+                </li>
               ))}
-            </div>
-          </div>
+            </ul>
+          </Reveal>
         ))}
       </div>
 
-      {/* Education & Certs */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="glass rounded-xl p-5 border border-border bg-muted/60">
-          <div className="flex items-center gap-2 mb-3 text-primary">
-            <GraduationCap className="size-4" />
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
-              Education
-            </h3>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <Reveal className={`${card} p-5`}>
+          <div className={cardHead}>
+            <GraduationCap aria-hidden className="size-4 text-primary" />
+            <h3 className={cardTitle}>Education</h3>
           </div>
-          <div className="space-y-3 text-xs">
+          <ul className="space-y-3 text-xs">
             {EDUCATION.map((edu) => (
-              <div key={edu.degree} className="border-l-2 border-primary/40 pl-3">
-                <div className="font-semibold text-ink">{edu.degree}</div>
-                <div className="text-muted-foreground">{edu.institution} • {edu.period}</div>
-                <div className="text-primary text-[11px] mt-0.5">{edu.grade}</div>
-              </div>
+              <li key={edu.degree} className="border-l-2 border-primary/50 pl-3">
+                <div className="text-sm font-semibold text-ink">{edu.degree}</div>
+                <div className="text-muted-foreground">
+                  {edu.institution} • {edu.period}
+                </div>
+                <div className="mt-0.5 text-primary">{edu.grade}</div>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </Reveal>
 
-        <div className="glass rounded-xl p-5 border border-border bg-muted/60">
-          <div className="flex items-center gap-2 mb-3 text-secondary">
-            <Award className="size-4" />
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-ink">
-              Credentials & Fellowships
-            </h3>
+        <Reveal delay={0.06} className={`${card} p-5`}>
+          <div className={cardHead}>
+            <Award aria-hidden className="size-4 text-secondary" />
+            <h3 className={cardTitle}>Credentials &amp; Fellowships</h3>
           </div>
-          <div className="space-y-3 text-xs">
-            <div className="border-l-2 border-rose-500/40 pl-3">
-              <div className="font-semibold text-ink">UNLOX® AI Program Fellow</div>
-              <div className="text-muted-foreground">Autonomous systems & end-to-end industry deployment pipelines</div>
-            </div>
-            <div className="border-l-2 border-rose-500/40 pl-3">
-              <div className="font-semibold text-ink">Be10x AI Cohort Member</div>
-              <div className="text-muted-foreground">LLM agents, prompt chaining, and workflow optimization</div>
-            </div>
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.name} className="border-l-2 border-yellow-500/40 pl-3">
-                <div className="font-semibold text-ink">{cert.name}</div>
-                <div className="text-muted-foreground">{cert.issuer}</div>
-              </div>
+          <ul className="space-y-3 text-xs">
+            {FELLOWSHIPS.map((f) => (
+              <li key={f.name} className="border-l-2 border-secondary/50 pl-3">
+                <div className="text-sm font-semibold text-ink">{f.name}</div>
+                <div className="text-muted-foreground">{f.sub}</div>
+              </li>
             ))}
-          </div>
-        </div>
+            {CERTIFICATIONS.map((cert) => (
+              <li key={cert.name} className="border-l-2 border-border-strong pl-3">
+                <div className="text-sm font-semibold text-ink">{cert.name}</div>
+                <div className="text-muted-foreground">{cert.issuer}</div>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

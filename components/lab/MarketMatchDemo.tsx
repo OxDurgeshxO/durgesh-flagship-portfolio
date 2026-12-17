@@ -62,7 +62,7 @@ export default function MarketMatchDemo() {
           </p>
         </div>
         {data && (
-          <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-lab)] px-3 py-1 rounded-full bg-[var(--accent-lab-bg)] border border-emerald-500/20">
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-lab)] px-3 py-1 rounded-full bg-[var(--accent-lab-bg)] border border-[var(--accent-lab-border)]">
             <span>Silhouette: {data.silhouetteScore}</span>
             <span>•</span>
             <span>Latency: {data.executionLatencyMs}ms</span>
@@ -85,7 +85,7 @@ export default function MarketMatchDemo() {
               max={8}
               value={clusters}
               onChange={(e) => handleClusterChange(Number(e.target.value))}
-              className="w-full accent-purple-500 cursor-pointer"
+              className="w-full accent-[var(--primary)] cursor-pointer"
             />
             <div className="flex justify-between text-[10px] font-mono text-muted-foreground mt-1">
               <span>K=2</span>
@@ -109,7 +109,7 @@ export default function MarketMatchDemo() {
                   onClick={() => handleAlgorithmChange(algo.id)}
                   className={`py-1.5 px-2 rounded-lg border text-center transition-all cursor-pointer ${
                     algorithm === algo.id
-                      ? "bg-purple-600/30 border-purple-400 text-white font-bold"
+                      ? "bg-primary/20 border-primary text-ink font-bold"
                       : "bg-muted border-border text-muted-foreground hover:text-ink"
                   }`}
                 >

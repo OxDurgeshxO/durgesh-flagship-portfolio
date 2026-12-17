@@ -65,7 +65,7 @@ export default function ResumeAnalyzerDemo() {
           </button>
           <button
             onClick={() => loadPreset("fullstack")}
-            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)] text-[var(--accent-signal)] hover:bg-blue-500/20 transition-all cursor-pointer"
+            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)] text-[var(--accent-signal)] hover:bg-[var(--accent-signal-bg)] transition-all cursor-pointer"
           >
             Load Web Sample
           </button>
@@ -83,7 +83,7 @@ export default function ResumeAnalyzerDemo() {
               id="resume-analyzer-role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-purple-500"
+              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl px-3 py-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <option value="AIML Engineer">AIML Engineer (Deep Learning, PyTorch, MLOps)</option>
               <option value="Full-Stack Architect">Full-Stack Architect (Next.js, React, Postgres)</option>
@@ -100,13 +100,13 @@ export default function ResumeAnalyzerDemo() {
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
               rows={6}
-              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl p-3 text-ink focus:outline-none focus:border-purple-500 leading-relaxed resize-none"
+              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl p-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary leading-relaxed resize-none"
               placeholder="Paste 1-2 work experience paragraphs or bullet points..."
             />
           </div>
 
           {error && (
-            <div className="p-3 rounded-lg bg-secondary/10 border border-rose-500/20 text-secondary text-xs mb-4 flex items-center gap-2">
+            <div className="p-3 rounded-lg bg-secondary/10 border border-secondary/30 text-secondary text-xs mb-4 flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -115,7 +115,7 @@ export default function ResumeAnalyzerDemo() {
           <button
             onClick={handleAnalyze}
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] hover:from-[var(--gradient-start)] hover:to-rose-400 text-white font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
           >
             {loading ? <RefreshCw className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
             <span>{loading ? "Evaluating ATS Vectors..." : "Analyze Resume Match"}</span>
@@ -149,7 +149,7 @@ export default function ResumeAnalyzerDemo() {
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {result.extractedSkills.map((s: string) => (
-                    <span key={s} className="px-2 py-0.5 rounded bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border border-emerald-500/20 font-mono text-[10px]">
+                    <span key={s} className="px-2 py-0.5 rounded bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border border-[var(--accent-lab-border)] font-mono text-[10px]">
                       {s}
                     </span>
                   ))}
@@ -164,7 +164,7 @@ export default function ResumeAnalyzerDemo() {
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {result.missingKeywords.map((s: string) => (
-                      <span key={s} className="px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-rose-500/20 font-mono text-[10px]">
+                      <span key={s} className="px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/30 font-mono text-[10px]">
                         + {s}
                       </span>
                     ))}
@@ -173,11 +173,11 @@ export default function ResumeAnalyzerDemo() {
               )}
 
               {/* Bullet formula template */}
-              <div className="p-3.5 rounded-xl bg-purple-950/30 border border-primary/40">
+              <div className="p-3.5 rounded-xl bg-primary/10 border border-primary/40">
                 <div className="text-[10px] font-mono uppercase text-primary font-bold mb-1 flex items-center gap-1.5">
                   <Sparkles className="size-3" /> Bullet Formula Template (XYZ)
                 </div>
-                <p className="text-[11px] text-purple-100 leading-relaxed font-mono">
+                <p className="text-[11px] text-ink leading-relaxed font-mono">
                   &ldquo;{result.bulletAudit.suggestedRewrite}&rdquo;
                 </p>
               </div>
@@ -188,7 +188,7 @@ export default function ResumeAnalyzerDemo() {
             </div>
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
-              <Sparkles className="size-8 text-purple-500/40 mb-2" />
+              <Sparkles className="size-8 text-primary/40 mb-2" />
               <p className="text-xs font-mono">Click &quot;Analyze Resume Match&quot; to test the keyword-match scoring.</p>
             </div>
           )}

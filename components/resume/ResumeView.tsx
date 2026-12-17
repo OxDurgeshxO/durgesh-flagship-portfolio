@@ -4,7 +4,10 @@ import React, { useState } from "react";
 import ResumeHeader from "@/components/resume/ResumeHeader";
 import ResumeSection from "@/components/resume/ResumeSection";
 import ResumeActions, { ResumeTheme } from "@/components/resume/ResumeActions";
-import { EDUCATION, CERTIFICATIONS } from "@/lib/data";
+import { EDUCATION, CERTIFICATIONS, EXPERIENCE } from "@/lib/data";
+
+// Dates come from lib/data.ts so the resume and the portfolio never disagree.
+const periodOf = (company: string) => EXPERIENCE.find((e) => e.company === company)?.period ?? "";
 
 export default function ResumeView() {
   const [theme, setTheme] = useState<ResumeTheme>("pure-white");
@@ -95,12 +98,12 @@ export default function ResumeView() {
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/jarvis-realtime-assistant" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span>•</span>
+                  <span aria-hidden="true">|</span>
                   <a href="https://oxdurgeshxo.github.io/jarvis-realtime-assistant/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI • Python • WebSockets • React • TypeScript • Whisper STT • Gemini 2.0 Flash • Edge-TTS
+                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI | Python | WebSockets | React | TypeScript | Whisper STT | Gemini 2.0 Flash | Edge-TTS
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.</li>
@@ -116,12 +119,12 @@ export default function ResumeView() {
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/RoleRadar" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span>•</span>
+                  <span aria-hidden="true">|</span>
                   <a href="https://rolefit-2.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> Next.js • React • TypeScript • Drizzle ORM • PostgreSQL (Neon) • Tailwind CSS • pdf-parse
+                <span className="font-semibold text-slate-900">Tech Stack:</span> Next.js | React | TypeScript | Drizzle ORM | PostgreSQL (Neon) | Tailwind CSS | pdf-parse
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Developed full-stack platform parsing candidate resumes (.pdf/.docx) to evaluate alignment against 16 canonical tech role benchmarks.</li>
@@ -137,12 +140,12 @@ export default function ResumeView() {
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/MarketMatch-AI" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span>•</span>
+                  <span aria-hidden="true">|</span>
                   <a href="https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> Python 3.11 • Scikit-Learn • Streamlit • Plotly 3D • Pandas & NumPy • Joblib
+                <span className="font-semibold text-slate-900">Tech Stack:</span> Python 3.11 | Scikit-Learn | Streamlit | Plotly 3D | Pandas & NumPy | Joblib
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built an end-to-end unsupervised ML pipeline processing 4,000+ retail records using RFM (Recency, Frequency, Monetary) feature extraction.</li>
@@ -158,12 +161,12 @@ export default function ResumeView() {
                 </h3>
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/CNN-STREAMLIT" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span>•</span>
+                  <span aria-hidden="true">|</span>
                   <a href="https://cnn-app-dmfd7b76fxyrnvrhzpkgay.streamlit.app/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> PyTorch • Python • Streamlit • Computer Vision • NumPy
+                <span className="font-semibold text-slate-900">Tech Stack:</span> PyTorch | Python | Streamlit | Computer Vision | NumPy
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Trained a custom multi-layer CNN in PyTorch on Fashion-MNIST dataset, achieving ~91.4% test accuracy with dropout regularization.</li>
@@ -179,9 +182,9 @@ export default function ResumeView() {
             <div className="experience-item avoid-break">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
                 <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  AI Program Fellow <span className="font-medium text-slate-600">— UNLOX®</span>
+                  AI Program Fellow <span className="font-medium text-slate-600">— UNLOX</span>
                 </h3>
-                <span className="text-[11px] sm:text-xs font-medium text-slate-600 shrink-0">Remote</span>
+                <span className="text-[11px] sm:text-xs font-medium text-slate-700 shrink-0">{periodOf("UNLOX®")} | Remote</span>
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Constructed and tested containerized AI deployment pipelines; evaluated autonomous agent workflows and machine learning models under technical mentorship.</li>
@@ -193,7 +196,7 @@ export default function ResumeView() {
                 <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
                   AI Cohort Member <span className="font-medium text-slate-600">— Be10x</span>
                 </h3>
-                <span className="text-[11px] sm:text-xs font-medium text-slate-600 shrink-0">India</span>
+                <span className="text-[11px] sm:text-xs font-medium text-slate-700 shrink-0">{periodOf("Be10x")} | India</span>
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built prompt-chaining architectures and full-stack AI concept prototypes, demonstrating practical AI productivity automations.</li>
@@ -221,11 +224,8 @@ export default function ResumeView() {
             <div className="space-y-1.5">
               {EDUCATION.map((edu) => (
                 <div key={edu.degree} className="text-xs sm:text-[11.5px] leading-tight">
-                  <div className="flex items-baseline justify-between gap-1">
-                    <h3 className="font-bold text-slate-950">{edu.degree}</h3>
-                    <span className="text-[11px] font-medium text-slate-500 shrink-0">{edu.period}</span>
-                  </div>
-                  <div className="text-slate-700 font-medium">{edu.institution}</div>
+                  <h3 className="font-bold text-slate-950">{edu.degree}</h3>
+                  <div className="text-slate-700 font-medium">{edu.institution} | {edu.period}</div>
                   <div className="text-[11px] text-slate-600">{edu.grade}</div>
                 </div>
               ))}

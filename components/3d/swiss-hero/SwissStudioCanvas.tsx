@@ -24,6 +24,10 @@ interface SwissStudioCanvasProps {
   isXRay?: boolean
   studioTheme?: StudioTheme
   turntableAngle?: number
+  /** 'light' (balanced mode): 1x DPR, no shadows or antialiasing, renders only when invalidated. */
+  quality?: 'full' | 'light'
+  /** Stops the render loop, e.g. while the tab is hidden. */
+  paused?: boolean
   anchorRefs?: {
     shells?: React.Ref<THREE.Group>
     gimbal?: React.Ref<THREE.Group>
@@ -39,6 +43,8 @@ export default function SwissStudioCanvas({
   isXRay = false,
   studioTheme = 'cream',
   turntableAngle = 0,
+  quality = 'full',
+  paused = false,
   anchorRefs,
 }: SwissStudioCanvasProps) {
   const mouse = useRef({ x: 0, y: 0 })
@@ -55,20 +61,24 @@ export default function SwissStudioCanvas({
   const isDark = studioTheme === 'darkroom'
   const bgColor = isDark ? '#0D0E11' : '#F4F0E8'
   const fogDensity = isDark ? 0.055 : 0.045
+  const light = quality === 'light'
+  // Light mode draws a still frame, so start the camera where the dolly would settle.
+  const cameraZ = light ? 7.0 + explodeProgress * 3.2 : 7.5
 
   return (
     <div className="relative w-full h-full inset-0 pointer-events-auto">
       <Canvas
-        shadows={{ type: THREE.PCFSoftShadowMap }}
-        camera={{ position: [0, 0, 7.5], fov: 38 }}
+        shadows={light ? false : { type: THREE.PCFSoftShadowMap }}
+        camera={{ position: [0, 0, cameraZ], fov: 38 }}
+        frameloop={paused ? 'never' : light ? 'demand' : 'always'}
         gl={{
-          antialias: true,
+          antialias: !light,
           alpha: false,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,
           toneMappingExposure: isDark ? 1.25 : 1.05,
         }}
-        dpr={[1, 2]}
+        dpr={light ? 1 : [1, 1.5]}
       >
         {/* Studio Cyclorama & Fog */}
         <color attach="background" args={[bgColor]} />

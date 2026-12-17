@@ -25,7 +25,7 @@ export default function AboutSection({ profile }: Props) {
     <section id="about" className="section-padding max-w-7xl mx-auto">
       <div className="grid md:grid-cols-2 gap-12 items-center">
         {/* Avatar */}
-        <motion.div initial={{ opacity:0, x:-50 }} whileInView={{ opacity:1, x:0 }}
+        <motion.div initial={{ x: -25 }} whileInView={{ x:0 }}
           viewport={{ once:true }} transition={{ duration:0.7 }} className="flex justify-center">
           <div className="relative">
             <div className="w-64 h-64 rounded-full overflow-hidden border-2 border-[var(--space-cyan,#79dce8)]/60 shadow-[0_0_30px_rgba(121,220,232,0.25)] animate-float">
@@ -38,7 +38,7 @@ export default function AboutSection({ profile }: Props) {
         </motion.div>
 
         {/* Info */}
-        <motion.div initial={{ opacity:0, x:50 }} whileInView={{ opacity:1, x:0 }}
+        <motion.div initial={{ x: 25 }} whileInView={{ x:0 }}
           viewport={{ once:true }} transition={{ duration:0.7 }}>
           <h2 className="text-3xl md:text-4xl font-bold mb-2 text-ink">About <span className="gradient-text">Me</span></h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[var(--space-cyan,#79dce8)] via-[var(--gradient-start)] to-[var(--gradient-end)] rounded mb-6" />

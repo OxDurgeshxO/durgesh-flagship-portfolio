@@ -1,498 +1,437 @@
 "use client"
 
-import React, { useState, useEffect, useRef, useCallback, Suspense } from 'react'
+import React, { Component, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { useReducedMotion } from 'framer-motion'
+import { usePathname } from 'next/navigation'
+import { Bot, EyeOff, Sparkles, Volume2, VolumeX } from 'lucide-react'
 import CyberBotModel from './CyberBotModel'
-import SpeechBubble from './SpeechBubble'
+import RobotModel, { type Gesture } from './RobotModel'
+import SpeechBubble, { BUBBLE_ID } from './SpeechBubble'
+import { CompanionActions, SECTION_TIPS, TIPS, chipButton, greeting } from './CompanionActions'
+import { focusRing } from '@/components/redesign/styles'
 import { trackEvent } from '@/lib/analytics'
 
-function getTimeBasedGreeting(): string {
-  const hour = new Date().getHours()
-  if (hour >= 5 && hour < 12) return "Good morning! ☀️ I'm Durgesh's 3D AI companion. Welcome to the portfolio!"
-  if (hour >= 12 && hour < 17) return "Good afternoon! ⚡ Exploring Durgesh's production AI architectures?"
-  if (hour >= 17 && hour < 22) return "Good evening! 🌆 Check out the interactive 3D Neural Core & case studies!"
-  return "Burning the midnight oil with AI? 🌙 Durgesh builds systems 24/7!"
+type MotionMode = 'dock' | 'roam' | 'follow'
+const MODE_LABEL: Record<MotionMode, string> = { dock: 'Docked', roam: 'Roaming', follow: 'Following' }
+const NEXT_MODE: Record<MotionMode, MotionMode> = { dock: 'roam', roam: 'follow', follow: 'dock' }
+const TIP_GESTURES: Gesture[] = ['Yes', 'ThumbsUp', 'Jump', 'Wave']
+const HIDDEN_KEY = 'cyberbot_hidden'
+const MUTED_KEY = 'cyberbot_muted'
+const GREETED_KEY = 'cyberbot_greeted'
+const BOX_W = 176
+const BOX_H = 224
+
+/** If the model file can't load, fall back to the original hand-built CyberBot. */
+class ModelBoundary extends Component<{ fallback: React.ReactNode; children: React.ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children
+  }
 }
 
-const CYBERBOT_VOICELINES = [
-  "🚀 Check out RoleRadar: it matches your resume against 16 tech roles and shows the skills you're missing!",
-  "🏋️ The AI Fitness Platform runs real-time MediaPipe pose detection under 50ms with live audio feedback!",
-  "📊 MarketMatch-AI uses K-Means & DBSCAN clustering for customer segmentation & predictive retail intelligence.",
-  "🎓 Durgesh is pursuing an MCA in AIML at Sri Balaji University, Pune (2025–2027)!",
-  "☁️ Certified AWS Machine Learning Foundations & UNLOX® AI Fellow.",
-  "🏆 Lead engineer in AI hackathons & developer of autonomous agent pipelines.",
-  "⚡ 360° acrobatic ion flip! Click me again for another stunt!",
-  "💡 Tip: You can drag me anywhere, or use the badge below to toggle Roam mode!",
-  "🧪 CyberBot is an interactive 3D companion built with Three.js and React Three Fiber!",
-]
-
-type MotionMode = 'dock' | 'roam' | 'follow'
+const pillBtn = `pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-popover/95 px-2.5 py-1 font-mono text-[11px] font-semibold text-ink shadow-lg shadow-black/20 transition-colors hover:border-primary ${focusRing}`
 
 export default function RoamingCompanion3D() {
-  const [mounted, setMounted] = useState(false)
-  const [isHovered, setIsHovered] = useState(false)
-  const [isSpinning, setIsSpinning] = useState(false)
-  const [spinProgress, setSpinProgress] = useState(0)
-  const [mood, setMood] = useState<'normal' | 'happy' | 'stunt'>('normal')
-  const [activeMessage, setActiveMessage] = useState<string>("Greetings human! 🤖")
-  const [voiceIndex, setVoiceIndex] = useState(0)
-  const [bubbleVisible, setBubbleVisible] = useState(true)
+  const reduceMotion = useReducedMotion() ?? false
+  const pathname = usePathname()
+  const [ready, setReady] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [muted, setMuted] = useState(false)
   const [mode, setMode] = useState<MotionMode>('dock')
-  const [isDragging, setIsDragging] = useState(false)
-  const [bubbleAlign, setBubbleAlign] = useState<'left' | 'right' | 'center'>('left')
-  const [isMuted, setIsMuted] = useState(false)
-  const [isDocVisible, setIsDocVisible] = useState(true)
-  const isMutedRef = useRef(false)
-  isMutedRef.current = isMuted
+  const [bubbleOpen, setBubbleOpen] = useState(false)
+  const [message, setMessage] = useState('')
+  const [align, setAlign] = useState<'left' | 'right' | 'center'>('left')
+  const [hovered, setHovered] = useState(false)
+  const [gesture, setGesture] = useState<{ name: Gesture; id: number } | null>(null)
+  const [docVisible, setDocVisible] = useState(true)
 
-  // Position in viewport pixels
-  const posRef = useRef({ x: 0, y: 0 })
-  const targetRef = useRef({ x: 0, y: 0 })
-  const mouseScreenRef = useRef({ x: 0, y: 0 })
   const containerRef = useRef<HTMLDivElement>(null)
-  const animFrameRef = useRef<number | null>(null)
-  const dragOffsetRef = useRef({ x: 0, y: 0 })
+  const robotBtnRef = useRef<HTMLButtonElement>(null)
+  const restoreBtnRef = useRef<HTMLButtonElement>(null)
+  const pos = useRef({ x: 0, y: 0 })
+  const waypoint = useRef({ x: 0, y: 0 })
+  const mouse = useRef({ x: 0, y: 0 })
+  const pointer = useRef({ x: 0, y: 0 })
+  const drag = useRef<{ dx: number; dy: number; x0: number; y0: number; moved: boolean } | null>(null)
+  const suppressClick = useRef(false)
+  const pinned = useRef(false)
+  const sectionTip = useRef<string | null>(null)
+  const tipIndex = useRef(-1)
+  const gestureId = useRef(0)
+  const audio = useRef<AudioContext | null>(null)
+  const mutedRef = useRef(false)
+  mutedRef.current = muted
+  const alignRef = useRef(align)
+  const focusRestore = useRef(false)
 
-  // Audio synthesis helper for futuristic chimes
-  const playCyberChirp = useCallback((freq = 520, freq2 = 880) => {
-    if (isMutedRef.current) return
+  const play = useCallback((name: Gesture) => setGesture({ name, id: ++gestureId.current }), [])
+
+  // Short synthesized chime. One shared AudioContext; browsers cap how many can exist.
+  const chirp = useCallback((f1 = 520, f2 = 880) => {
+    if (mutedRef.current) return
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
-      if (!AudioCtx) return
-      const ctx = new AudioCtx()
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {})
-      }
+      const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!Ctx) return
+      const ctx = (audio.current ??= new Ctx())
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {})
       const osc = ctx.createOscillator()
       const gain = ctx.createGain()
-
       osc.type = 'sine'
-      osc.frequency.setValueAtTime(freq, ctx.currentTime)
-      osc.frequency.exponentialRampToValueAtTime(freq2, ctx.currentTime + 0.12)
-
+      osc.frequency.setValueAtTime(f1, ctx.currentTime)
+      osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + 0.12)
       gain.gain.setValueAtTime(0.08, ctx.currentTime)
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22)
-
       osc.connect(gain)
       gain.connect(ctx.destination)
-
       osc.start()
       osc.stop(ctx.currentTime + 0.22)
     } catch {
-      // Audio playback silently catches if blocked by browser autoplay policy
+      // Autoplay policy can block audio; stay silent.
     }
   }, [])
 
+  // Saved preferences, dock position, one greeting per session.
   useEffect(() => {
-    setMounted(true)
-    if (typeof window !== 'undefined') {
-      const isMobile = window.innerWidth < 768
-      if (isMobile) {
-        setBubbleVisible(false)
-      }
-      // Set dynamic time-of-day greeting (Priority 3)
-      setActiveMessage(getTimeBasedGreeting())
+    setHidden(localStorage.getItem(HIDDEN_KEY) === 'true')
+    setMuted(localStorage.getItem(MUTED_KEY) === 'true')
+    const start = { x: window.innerWidth - BOX_W - 32, y: window.innerHeight - BOX_H - 36 }
+    pos.current = { ...start }
+    waypoint.current = { ...start }
+    setReady(true)
 
-      // Start docked in bottom-right corner with ample safety margin
-      const startX = isMobile ? Math.max(16, window.innerWidth - 150) : Math.max(80, window.innerWidth - 220)
-      const startY = isMobile ? Math.max(30, window.innerHeight - 190) : Math.max(80, window.innerHeight - 260)
-      posRef.current = { x: startX, y: startY }
-      targetRef.current = { x: startX, y: startY }
-      setBubbleAlign('left')
-
-      const savedMute = localStorage.getItem('cyberbot_muted') === 'true'
-      setIsMuted(savedMute)
-      isMutedRef.current = savedMute
+    let closeTimer: ReturnType<typeof setTimeout> | undefined
+    if (!sessionStorage.getItem(GREETED_KEY) && localStorage.getItem(HIDDEN_KEY) !== 'true') {
+      sessionStorage.setItem(GREETED_KEY, '1')
+      setMessage(greeting())
+      setBubbleOpen(true)
+      play('Wave')
+      closeTimer = setTimeout(() => {
+        if (!pinned.current) setBubbleOpen(false)
+      }, 8000)
     }
 
-    // Keep initial greeting visible on desktop
-    const isMobileViewport = typeof window !== 'undefined' && window.innerWidth < 768
-    const welcomeTimer = setTimeout(() => {
-      setBubbleVisible(false)
-    }, isMobileViewport ? 0 : 9000)
+    const onMute = (e: Event) => {
+      const detail = (e as CustomEvent<{ muted: boolean }>).detail
+      setMuted(typeof detail?.muted === 'boolean' ? detail.muted : localStorage.getItem(MUTED_KEY) === 'true')
+    }
+    const onVisibility = () => setDocVisible(!document.hidden)
+    window.addEventListener('cyberbot-mute-toggle', onMute)
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      clearTimeout(closeTimer)
+      window.removeEventListener('cyberbot-mute-toggle', onMute)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [play])
 
-    // Priority 3: Robust Real-Time Section Scroll Spy
-    const SECTION_PROMPTS: { id: string; msg: string }[] = [
-      { id: 'contact', msg: "📬 Ready to build next-gen AI? Send Durgesh a message or grab his resume above!" },
-      { id: 'github-projects', msg: "💻 Real-time GitHub sync! Check out his open-source repositories and live stars." },
-      { id: 'projects', msg: "🚀 Featured: RoleRadar resume matcher, AI Fitness MediaPipe & MarketMatch-AI!" },
-      { id: 'education', msg: "🏛️ MCA in AIML (2025–2027) & BCA (8.9 CGPA) with AWS & UNLOX certifications!" },
-      { id: 'experience', msg: "💼 Enterprise GenAI, LLM agents, and cloud architectures built for production scale!" },
-      { id: 'about', msg: "🎓 Durgesh is an MCA (AIML) candidate with expertise in autonomous AI & deep learning!" },
-      { id: 'hero', msg: "👋 Welcome! I'm Durgesh's CyberBot AI. I'll guide you through his work & achievements!" },
-    ]
+  // Section-aware line for the next time the bubble opens. Re-observed on every route.
+  useEffect(() => {
+    sectionTip.current = null
+    const sections = Object.keys(SECTION_TIPS)
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (sections.length === 0) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) sectionTip.current = SECTION_TIPS[entry.target.id] ?? null
+        }
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [pathname])
 
-    let lastDetectedSection = ''
-    let dismissTimer: NodeJS.Timeout | null = null
-    let ticking = false
+  // Pointer tracking and dragging.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      mouse.current = { x: e.clientX, y: e.clientY }
+      const d = drag.current
+      if (!d) return
+      if (!d.moved && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > 4) d.moved = true
+      if (d.moved) {
+        pos.current = {
+          x: Math.max(16, Math.min(window.innerWidth - BOX_W - 16, e.clientX - d.dx)),
+          y: Math.max(64, Math.min(window.innerHeight - BOX_H - 16, e.clientY - d.dy)),
+        }
+      }
+    }
+    const onUp = () => {
+      const d = drag.current
+      if (!d) return
+      drag.current = null
+      if (d.moved) {
+        suppressClick.current = true
+        chirp(440, 660)
+      }
+    }
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+    }
+  }, [chirp])
 
-    const handleSectionScroll = () => {
-      if (ticking) return
-      ticking = true
+  // Movement loop: writes the transform directly; React state only changes when the bubble side flips.
+  useEffect(() => {
+    if (!ready || hidden) return
+    const active: MotionMode = reduceMotion ? 'dock' : mode
+    let lastWaypoint = performance.now()
+    let frame = 0
+    let written = { x: NaN, y: NaN }
 
-      requestAnimationFrame(() => {
-        ticking = false
-        const scrollCheckY = window.scrollY + window.innerHeight * 0.45
+    const tick = (now: number) => {
+      const w = window.innerWidth
+      const h = window.innerHeight
+      const minX = 16
+      const maxX = w - BOX_W - 16
+      const minY = 80
+      const maxY = h - BOX_H - 16
+      const p = pos.current
 
-        for (const { id, msg } of SECTION_PROMPTS) {
-          const el = document.getElementById(id)
-          if (el) {
-            const rect = el.getBoundingClientRect()
-            const elemTop = rect.top + window.scrollY
-            const elemBottom = elemTop + rect.height
-            if (scrollCheckY >= elemTop && scrollCheckY <= elemBottom) {
-              if (lastDetectedSection !== id) {
-                lastDetectedSection = id
-                setActiveMessage(msg)
-                setBubbleVisible(true)
-                playCyberChirp(580, 850)
-                if (dismissTimer) clearTimeout(dismissTimer)
-                dismissTimer = setTimeout(() => {
-                  setBubbleVisible(false)
-                }, 8500)
-              }
-              break
-            }
+      if (!drag.current?.moved) {
+        let tx = p.x
+        let ty = p.y
+        let ease = 0.08
+        if (active === 'dock') {
+          tx = w - BOX_W - 32
+          ty = h - BOX_H - 36
+          if (reduceMotion) ease = 1
+        } else if (active === 'roam' && !hovered) {
+          if (now - lastWaypoint > 5000) {
+            waypoint.current = { x: minX + Math.random() * (maxX - minX), y: minY + Math.random() * (maxY - minY) }
+            lastWaypoint = now
           }
+          tx = waypoint.current.x
+          ty = waypoint.current.y
+          ease = 0.016
+        } else if (active === 'follow' && !hovered) {
+          tx = Math.max(minX, Math.min(maxX, mouse.current.x + 60))
+          ty = Math.max(minY, Math.min(maxY, mouse.current.y - 120))
+          ease = 0.04
         }
-      })
-    }
-
-    window.addEventListener('scroll', handleSectionScroll, { passive: true })
-
-    const handleMuteToggle = (e: Event) => {
-      const custom = e as CustomEvent<{ muted: boolean }>
-      if (custom.detail && typeof custom.detail.muted === 'boolean') {
-        setIsMuted(custom.detail.muted)
-        isMutedRef.current = custom.detail.muted
-      } else {
-        const saved = localStorage.getItem('cyberbot_muted') === 'true'
-        setIsMuted(saved)
-        isMutedRef.current = saved
+        // Snap once close, so a docked robot truly stops instead of creeping by sub-pixels forever.
+        p.x = Math.abs(tx - p.x) < 0.5 ? tx : p.x + (tx - p.x) * ease
+        p.y = Math.abs(ty - p.y) < 0.5 ? ty : p.y + (ty - p.y) * ease
       }
-    }
-    const handleVisibility = () => {
-      setIsDocVisible(!document.hidden)
-    }
-    window.addEventListener('cyberbot-mute-toggle', handleMuteToggle)
-    document.addEventListener('visibilitychange', handleVisibility)
 
-    return () => {
-      clearTimeout(welcomeTimer)
-      if (dismissTimer) clearTimeout(dismissTimer)
-      window.removeEventListener('scroll', handleSectionScroll)
-      window.removeEventListener('cyberbot-mute-toggle', handleMuteToggle)
-      document.removeEventListener('visibilitychange', handleVisibility)
-    }
-  }, [playCyberChirp])
+      pointer.current = {
+        x: (mouse.current.x - (p.x + BOX_W / 2)) / (w / 2),
+        y: (mouse.current.y - (p.y + BOX_H / 3)) / (h / 2),
+      }
 
-  // Global mouse tracking
+      const nextAlign = p.x > w - 360 ? 'left' : p.x < 320 ? 'right' : 'center'
+      if (nextAlign !== alignRef.current) {
+        alignRef.current = nextAlign
+        setAlign(nextAlign)
+      }
+
+      if (containerRef.current && (p.x !== written.x || p.y !== written.y)) {
+        written = { x: p.x, y: p.y }
+        containerRef.current.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [ready, hidden, mode, hovered, reduceMotion])
+
+  const closeBubble = useCallback(() => {
+    setBubbleOpen(false)
+    if (document.getElementById(BUBBLE_ID)?.contains(document.activeElement)) robotBtnRef.current?.focus()
+  }, [])
+
+  // Esc closes the bubble from anywhere.
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseScreenRef.current = { x: e.clientX, y: e.clientY }
-
-      if (isDragging) {
-        const maxX = window.innerWidth - 180
-        const maxY = window.innerHeight - 250
-        posRef.current = {
-          x: Math.max(40, Math.min(maxX, e.clientX - dragOffsetRef.current.x)),
-          y: Math.max(40, Math.min(maxY, e.clientY - dragOffsetRef.current.y)),
-        }
-      }
+    if (!bubbleOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeBubble()
     }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [bubbleOpen, closeBubble])
 
-    const handleMouseUp = () => {
-      if (isDragging) {
-        setIsDragging(false)
-        playCyberChirp(440, 660)
-      }
-    }
-
-    window.addEventListener('mousemove', handleMouseMove)
-    window.addEventListener('mouseup', handleMouseUp)
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove)
-      window.removeEventListener('mouseup', handleMouseUp)
-    }
-  }, [isDragging, playCyberChirp])
-
-  // Physics & Roaming Loop
+  // Keep keyboard focus in a sensible place when hiding / showing.
   useEffect(() => {
-    if (!mounted) return
+    if (!focusRestore.current) return
+    focusRestore.current = false
+    ;(hidden ? restoreBtnRef : robotBtnRef).current?.focus()
+  }, [hidden])
 
-    let lastWaypointTime = performance.now()
-    let spinStart: number | null = null
-
-    const updateMotion = (now: number) => {
-      const width = window.innerWidth
-      const height = window.innerHeight
-      const safeMinX = 60
-      const safeMaxX = width - 220
-      const safeMinY = 80
-      const safeMaxY = height - 260
-
-      if (!isDragging) {
-        if (mode === 'dock') {
-          // Park gracefully at bottom right
-          const targetX = Math.max(safeMinX, width - 210)
-          const targetY = Math.max(safeMinY, height - 260)
-          posRef.current.x += (targetX - posRef.current.x) * 0.08
-          posRef.current.y += (targetY - posRef.current.y) * 0.08
-        } else if (mode === 'roam' && !isHovered) {
-          // Smooth waypoint navigation across screen
-          if (now - lastWaypointTime > 5000) {
-            targetRef.current = {
-              x: safeMinX + Math.random() * (safeMaxX - safeMinX),
-              y: safeMinY + Math.random() * (safeMaxY - safeMinY),
-            }
-            lastWaypointTime = now
-          }
-
-          const dx = targetRef.current.x - posRef.current.x
-          const dy = targetRef.current.y - posRef.current.y
-          posRef.current.x += dx * 0.016
-          posRef.current.y += dy * 0.016
-        } else if (mode === 'follow' && !isHovered) {
-          // Accompany cursor with friendly offset
-          const targetX = Math.max(safeMinX, Math.min(safeMaxX, mouseScreenRef.current.x + 60))
-          const targetY = Math.max(safeMinY, Math.min(safeMaxY, mouseScreenRef.current.y - 120))
-          posRef.current.x += (targetX - posRef.current.x) * 0.04
-          posRef.current.y += (targetY - posRef.current.y) * 0.04
-        }
-      }
-
-      // Dynamic adaptive alignment for speech bubble
-      if (posRef.current.x > width - 360) {
-        setBubbleAlign('left')
-      } else if (posRef.current.x < 320) {
-        setBubbleAlign('right')
-      } else {
-        setBubbleAlign('center')
-      }
-
-      // Handle 360° jump spin stunt
-      if (isSpinning) {
-        if (spinStart === null) spinStart = now
-        const elapsed = (now - spinStart) / 800
-        if (elapsed >= 1) {
-          setIsSpinning(false)
-          setSpinProgress(0)
-          setMood('happy')
-          spinStart = null
-        } else {
-          setSpinProgress(elapsed)
-        }
-      }
-
-      // Direct transform update
-      if (containerRef.current) {
-        containerRef.current.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`
-      }
-
-      animFrameRef.current = requestAnimationFrame(updateMotion)
+  const onRobotClick = () => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
     }
-
-    animFrameRef.current = requestAnimationFrame(updateMotion)
-    return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
+    pinned.current = true
+    if (bubbleOpen) {
+      setBubbleOpen(false)
+      return
     }
-  }, [mounted, isHovered, isSpinning, mode, isDragging])
-
-  // Handle Click Interaction
-  const handleClick = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setIsSpinning(true)
-    setMood('stunt')
-    playCyberChirp(600, 1200)
-
-    const nextIndex = (voiceIndex + 1) % CYBERBOT_VOICELINES.length
-    setVoiceIndex(nextIndex)
-    setActiveMessage(CYBERBOT_VOICELINES[nextIndex])
-    setBubbleVisible(true)
-    trackEvent('cyberbot_interact', { action: 'stunt_spin', line_index: nextIndex })
-
-    setTimeout(() => {
-      setMood('happy')
-    }, 950)
+    setMessage(sectionTip.current ?? greeting())
+    setBubbleOpen(true)
+    play('Wave')
+    chirp(600, 1000)
+    trackEvent('cyberbot_interact', { action: 'open' })
   }
 
-  // Handle Hover Interaction
-  const handleMouseEnter = () => {
-    setIsHovered(true)
-    setMood('happy')
-    setBubbleVisible(true)
-    playCyberChirp(700, 950)
+  const nextTip = () => {
+    pinned.current = true
+    tipIndex.current = (tipIndex.current + 1) % TIPS.length
+    setMessage(TIPS[tipIndex.current])
+    // Every fifth tip is a little dance.
+    play((tipIndex.current + 1) % 5 === 0 ? 'Dance' : TIP_GESTURES[tipIndex.current % TIP_GESTURES.length])
+    chirp(520, 980)
+    trackEvent('cyberbot_interact', { action: 'next_tip', line_index: tipIndex.current })
   }
 
-  const handleMouseLeave = () => {
-    if (!isDragging) {
-      setIsHovered(false)
-      setMood('normal')
-      setTimeout(() => {
-        setBubbleVisible(false)
-      }, 5000)
-    }
+  const hide = () => {
+    focusRestore.current = true
+    setBubbleOpen(false)
+    setHidden(true)
+    localStorage.setItem(HIDDEN_KEY, 'true')
+    trackEvent('cyberbot_interact', { action: 'hide' })
   }
 
-  // Handle Dragging
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return
-    setIsDragging(true)
-    dragOffsetRef.current = {
-      x: e.clientX - posRef.current.x,
-      y: e.clientY - posRef.current.y,
-    }
+  const show = () => {
+    focusRestore.current = true
+    setHidden(false)
+    localStorage.removeItem(HIDDEN_KEY)
+    trackEvent('cyberbot_interact', { action: 'show' })
   }
 
-  const handleBubbleAction = (action: string) => {
-    if (action === 'flip') {
-      setIsSpinning(true)
-      setMood('stunt')
-      playCyberChirp(650, 1300)
-      setTimeout(() => setMood('happy'), 950)
-    } else if (action === 'projects') {
-      const el = document.getElementById('projects') || document.getElementById('featured-projects')
-      if (el) el.scrollIntoView({ behavior: 'smooth' })
-      setBubbleVisible(false)
-    } else if (action === 'next') {
-      const nextIndex = (voiceIndex + 1) % CYBERBOT_VOICELINES.length
-      setVoiceIndex(nextIndex)
-      setActiveMessage(CYBERBOT_VOICELINES[nextIndex])
-      playCyberChirp(520, 980)
-    }
+  const toggleMute = () => {
+    const next = !muted
+    setMuted(next)
+    mutedRef.current = next
+    localStorage.setItem(MUTED_KEY, String(next))
+    if (!next) chirp(600, 950)
   }
 
-  if (!mounted) return null
+  if (!ready) return null
 
-  // Relative mouse for 3D look-at
-  const relativeMouse = {
-    x: (mouseScreenRef.current.x - posRef.current.x) / window.innerWidth,
-    y: (mouseScreenRef.current.y - posRef.current.y) / window.innerHeight,
+  if (hidden) {
+    return (
+      <button
+        ref={restoreBtnRef}
+        type="button"
+        onClick={show}
+        aria-label="Show robot guide"
+        className={`no-print fixed bottom-5 right-5 z-40 inline-flex size-11 items-center justify-center rounded-full border border-primary/40 bg-popover/95 text-primary shadow-lg shadow-black/20 transition-colors hover:border-primary ${focusRing}`}
+      >
+        <Bot className="size-5" aria-hidden />
+      </button>
+    )
   }
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-40 hidden sm:block">
-      {/* 3D CyberBot Floating Anchor */}
+    <div className="no-print pointer-events-none fixed inset-0 z-40">
+      {/* Any touch or focus inside means the visitor is using it: stop the greeting from auto-closing. */}
       <div
         ref={containerRef}
-        className="absolute top-0 left-0 w-44 h-56 select-none will-change-transform"
-        style={{ touchAction: 'none' }}
+        className="absolute left-0 top-0 will-change-transform"
+        style={{ width: BOX_W, height: BOX_H }}
+        onPointerDownCapture={() => (pinned.current = true)}
+        onFocusCapture={() => (pinned.current = true)}
       >
-        {/* Quick Chat Callout Badge (visible when bubble is dismissed) */}
-        {!bubbleVisible && (
-          <div className="absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-auto">
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                setBubbleVisible(true)
-                playCyberChirp(600, 1000)
-              }}
-              className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-popover/90 border border-primary/40 text-primary hover:border-amber-400 hover:text-ink backdrop-blur-xl shadow-lg shadow-purple-500/25 transition-all flex items-center gap-1.5 active:scale-95"
-              title="CyberBot AI Companion"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
-              <span>💬 CyberBot AI</span>
-            </button>
-          </div>
-        )}
 
-        {/* Adaptive Speech Bubble */}
-        <SpeechBubble
-          message={activeMessage}
-          visible={bubbleVisible}
-          align={bubbleAlign}
-          onAction={handleBubbleAction}
-          onDismiss={() => setBubbleVisible(false)}
-        />
-
-        {/* 3D Model Canvas Container */}
-        <div
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          onClick={handleClick}
-          onMouseDown={handleMouseDown}
-          className={`w-full h-full relative cursor-grab active:cursor-grabbing pointer-events-auto rounded-3xl transition-all duration-300 ${
-            isHovered
-              ? 'drop-shadow-[0_0_35px_rgba(244,63,94,0.7)] scale-105'
-              : 'drop-shadow-[0_0_20px_rgba(168,85,247,0.4)]'
-          }`}
-          title="Click to interact! Drag to toss! 🤖"
+        <button
+          ref={robotBtnRef}
+          type="button"
+          aria-label="Robot guide"
+          aria-expanded={bubbleOpen}
+          aria-controls={BUBBLE_ID}
+          onClick={onRobotClick}
+          onPointerDown={(e) => {
+            if (e.button !== 0) return
+            drag.current = { dx: e.clientX - pos.current.x, dy: e.clientY - pos.current.y, x0: e.clientX, y0: e.clientY, moved: false }
+          }}
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          style={{ touchAction: 'none' }}
+          className={`pointer-events-auto block size-full cursor-grab select-none rounded-3xl transition-[filter] duration-300 active:cursor-grabbing ${
+            hovered ? 'drop-shadow-[0_0_28px_var(--primary)]' : 'drop-shadow-[0_0_14px_rgba(0,0,0,0.35)]'
+          } ${focusRing}`}
         >
-          {/* Holographic Pulse Aura on Hover */}
-          {isHovered && (
-            <div className="absolute inset-x-2 bottom-0 h-16 rounded-full border border-purple-400/50 animate-ping pointer-events-none opacity-40" />
-          )}
-
           <Canvas
             camera={{ position: [0, 0, 3.2], fov: 45 }}
             dpr={[1, 1.5]}
-            frameloop={isDocVisible ? 'always' : 'never'}
+            frameloop={docVisible ? 'always' : 'never'}
             gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
-            className="w-full h-full"
+            // The button owns every pointer event; skip R3F's per-move raycast against skinned meshes.
+            style={{ pointerEvents: 'none' }}
+            aria-hidden
           >
-            <Suspense fallback={null}>
-              <CyberBotModel
-                isHovered={isHovered}
-                isSpinning={isSpinning}
-                spinProgress={spinProgress}
-                mousePos={relativeMouse}
-                mood={mood}
-              />
-            </Suspense>
+            <ModelBoundary
+              fallback={
+                <CyberBotModel
+                  isHovered={hovered}
+                  isSpinning={false}
+                  spinProgress={0}
+                  mousePos={pointer.current}
+                  mood={hovered ? 'happy' : 'normal'}
+                />
+              }
+            >
+              <Suspense fallback={null}>
+                <RobotModel
+                  gesture={gesture}
+                  expression={hovered ? 'Surprised' : null}
+                  pointer={pointer}
+                  reducedMotion={reduceMotion}
+                />
+              </Suspense>
+            </ModelBoundary>
           </Canvas>
+        </button>
 
-          {/* Mini Interactive Mode & Audio Controls Pill */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-auto flex items-center gap-1.5">
-            <button
-              onClick={(e) => {
-                e.stopPropagation()
-                setMode((m) => (m === 'dock' ? 'roam' : m === 'roam' ? 'follow' : 'dock'))
-                playCyberChirp(550, 750)
-              }}
-              className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-popover/90 border border-primary/40 text-primary hover:border-rose-300 hover:bg-primary/10 backdrop-blur-xl transition-all shadow-xl shadow-black/20 flex items-center gap-1.5 cursor-pointer"
-            >
-              {mode === 'dock' && (
-                <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>💤 Docked</span>
-                </>
-              )}
-              {mode === 'roam' && (
-                <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 animate-ping" />
-                  <span>🟢 Roaming</span>
-                </>
-              )}
-              {mode === 'follow' && (
-                <>
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-bounce" />
-                  <span>🧲 Following</span>
-                </>
-              )}
-            </button>
+        <SpeechBubble message={message} visible={bubbleOpen} align={align} onDismiss={closeBubble}>
+          <CompanionActions onPick={() => play('ThumbsUp')}>
+            <li>
+              <button type="button" onClick={nextTip} className={chipButton}>
+                <Sparkles className="size-3.5" aria-hidden />
+                Next tip
+              </button>
+            </li>
+            <li>
+              <button type="button" onClick={hide} className={chipButton}>
+                <EyeOff className="size-3.5" aria-hidden />
+                Hide robot
+              </button>
+            </li>
+          </CompanionActions>
+        </SpeechBubble>
 
-            {/* Audio Mute / Unmute Toggle */}
+        <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap">
+          {!reduceMotion && (
             <button
-              onClick={(e) => {
-                e.stopPropagation()
-                const next = !isMuted
-                setIsMuted(next)
-                isMutedRef.current = next
-                localStorage.setItem('cyberbot_muted', String(next))
-                if (!next) {
-                  playCyberChirp(600, 950)
-                }
+              type="button"
+              onClick={() => {
+                setMode((m) => NEXT_MODE[m])
+                chirp(550, 750)
               }}
-              className={`px-2 py-1 rounded-full text-[10px] font-mono font-bold bg-slate-950/90 border backdrop-blur-xl transition-all shadow-xl flex items-center gap-1 cursor-pointer ${
-                isMuted
-                  ? 'border-border-strong text-muted-foreground hover:text-body'
-                  : 'border-rose-500/40 text-secondary hover:border-rose-400 shadow-black/20'
-              }`}
-              title={isMuted ? "CyberBot Audio Muted (Click to enable futuristic chimes)" : "CyberBot Audio Active (Click to mute)"}
+              className={pillBtn}
             >
-              <span>{isMuted ? '🔇' : '🔊'}</span>
+              <span className="sr-only">Movement mode: </span>
+              <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+              {MODE_LABEL[mode]}
             </button>
-          </div>
+          )}
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-pressed={muted}
+            aria-label="Mute robot sounds"
+            className={pillBtn}
+          >
+            {muted ? <VolumeX className="size-3.5" aria-hidden /> : <Volume2 className="size-3.5" aria-hidden />}
+          </button>
         </div>
       </div>
     </div>

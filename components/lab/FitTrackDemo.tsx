@@ -368,7 +368,7 @@ export function FitTrackDemo() {
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-lab-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-lab)] border border-emerald-500/20">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-lab-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
               <Activity className="h-3.5 w-3.5" />
               FitTrack Kinematics Engine
             </div>
@@ -393,7 +393,7 @@ export function FitTrackDemo() {
           </button>
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-500 transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors shadow-sm"
           >
             {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {isPlaying ? 'Pause' : 'Play'}
@@ -420,7 +420,7 @@ export function FitTrackDemo() {
       </div>
 
       {cameraError && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-[var(--accent-warm)] flex items-center gap-2">
+        <div className="rounded-lg border border-[var(--accent-warm-border)] bg-[var(--accent-warm-bg)] p-3 text-xs text-[var(--accent-warm)] flex items-center gap-2">
           <Info className="h-4 w-4 shrink-0" />
           {cameraError}
         </div>
@@ -449,7 +449,7 @@ export function FitTrackDemo() {
 
           {/* Live Warning Banner */}
           {activeWarning && (
-            <div className="absolute bottom-3 left-3 right-3 rounded-lg border border-amber-500/40 bg-[var(--overlay-scrim)] backdrop-blur-md p-2.5 text-xs text-[var(--accent-warm)] flex items-center gap-2 animate-pulse">
+            <div className="absolute bottom-3 left-3 right-3 rounded-lg border border-[var(--accent-warm-border)] bg-[var(--overlay-scrim)] backdrop-blur-md p-2.5 text-xs text-[var(--accent-warm)] flex items-center gap-2 animate-pulse">
               <ShieldAlert className="h-4 w-4 text-[var(--accent-warm)] shrink-0" />
               <span>{activeWarning}</span>
             </div>
@@ -460,7 +460,7 @@ export function FitTrackDemo() {
         <div className="flex flex-col justify-between space-y-4">
           <div className="space-y-4">
             {/* Rep Counter Card */}
-            <div className="rounded-xl border border-[var(--accent-lab-border)] bg-emerald-500/5 p-4 text-center">
+            <div className="rounded-xl border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] p-4 text-center">
               <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-lab)]">Validated Repetitions</span>
               <div className="text-5xl font-black text-foreground tracking-tight my-1">{repCount}</div>
               <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
@@ -480,7 +480,7 @@ export function FitTrackDemo() {
               </div>
               <div className="w-full bg-muted/60 rounded-full h-2 overflow-hidden mt-2">
                 <div
-                  className="bg-emerald-500 h-full transition-all duration-75"
+                  className="bg-[var(--accent-lab)] h-full transition-all duration-75"
                   style={{ width: `${Math.min(100, Math.max(10, ((180 - currentAngle) / 110) * 100))}%` }}
                 />
               </div>

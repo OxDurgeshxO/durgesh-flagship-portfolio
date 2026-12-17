@@ -10,8 +10,8 @@ export default function EducationSection() {
   return (
     <section id="education" className="section-padding max-w-6xl mx-auto px-4 sm:px-6">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 15 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="text-center mb-16"
@@ -30,8 +30,8 @@ export default function EducationSection() {
 
       {/* HIGHLIGHTED HERO CARD: Master of Computer Applications (AIML) */}
       <motion.div
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 18 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
         className="glass rounded-3xl p-6 sm:p-8 md:p-10 border-2 border-primary/40 relative overflow-hidden mb-8 shadow-2xl shadow-purple-500/15 bg-gradient-to-br from-purple-950/25 via-slate-900/80 to-slate-950"
@@ -106,8 +106,8 @@ export default function EducationSection() {
       <div className="grid md:grid-cols-2 gap-8">
         {/* Bachelor of Computer Applications */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ x: -15 }}
+          whileInView={{ x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="glass rounded-3xl p-6 sm:p-8 border border-border hover:border-rose-500/40 transition-all flex flex-col justify-between group shadow-lg shadow-rose-500/5"
@@ -148,8 +148,8 @@ export default function EducationSection() {
 
         {/* AWS Machine Learning Certifications & Leadership */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ x: 15 }}
+          whileInView={{ x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="space-y-4 flex flex-col justify-between"

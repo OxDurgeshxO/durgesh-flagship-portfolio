@@ -8,8 +8,10 @@ import CommandPalette from "@/components/CommandPalette";
 import AccessibilityPanel from "@/components/accessibility/AccessibilityPanel";
 import { getSavedPerformanceMode, PerformanceMode } from "@/lib/performance";
 
-class SafeCompanionBoundary extends Component<{ children: React.ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: React.ReactNode }) {
+type BoundaryProps = { children: React.ReactNode; fallback?: React.ReactNode };
+
+class SafeCompanionBoundary extends Component<BoundaryProps, { hasError: boolean }> {
+  constructor(props: BoundaryProps) {
     super(props);
     this.state = { hasError: false };
   }
@@ -20,7 +22,7 @@ class SafeCompanionBoundary extends Component<{ children: React.ReactNode }, { h
     console.warn("3D Companion failed to initialize, suppressing gracefully:", error?.message || error);
   }
   render() {
-    if (this.state.hasError) return null;
+    if (this.state.hasError) return this.props.fallback ?? null;
     return this.props.children;
   }
 }
@@ -30,10 +32,22 @@ const RoamingCompanion3D = dynamic(
   { ssr: false }
 );
 
+const CompanionLite = dynamic(() => import("@/components/companion/CompanionLite"), { ssr: false });
+
 export function PortfolioShell({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
   const [perfMode, setPerfMode] = useState<PerformanceMode>("immersive");
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  // The 3D robot is desktop-only; phones get the lightweight guide and never load WebGL.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 640px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -95,11 +109,15 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
       {/* Background with zero pointer event interference */}
       <Background />
 
-      {/* Roaming 3D Interactive Cyber Figure - unmounted in low-bandwidth mode */}
-      {mounted && !isLoading && !isLowBandwidth && (
-        <SafeCompanionBoundary>
-          <RoamingCompanion3D />
-        </SafeCompanionBoundary>
+      {/* Robot guide: 3D on desktop; lightweight on phones, in low-bandwidth mode, or if WebGL fails */}
+      {mounted && !isLoading && (
+        isDesktop && !isLowBandwidth ? (
+          <SafeCompanionBoundary fallback={<CompanionLite />}>
+            <RoamingCompanion3D />
+          </SafeCompanionBoundary>
+        ) : (
+          <CompanionLite />
+        )
       )}
 
       {/* Global Accessibility Control Panel (Alt + A) */}

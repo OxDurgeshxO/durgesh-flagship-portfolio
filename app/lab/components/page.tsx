@@ -1,35 +1,18 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { ComponentsLab } from '@/components/lab/ComponentsLab'
 import { ComponentShowcase } from '@/components/lab/ComponentShowcase'
 
 export const metadata: Metadata = {
-  title: 'Component lab | Durgesh Dutt Sinha',
-  description: 'Starter components from the shadcn registries used by this portfolio.',
+  title: 'Component Lab | Registry starter items',
+  description: 'Internal demo page for shadcn registry components (threecn, shaderscn, eldoraui, paceui-gsap, ui-layouts, cult-ui, smoothui, react-bits, magicui, aceternity, animate-ui, motion-primitives, kokonutui, lucide-animated, kibo-ui, shadcnblocks).',
   alternates: { canonical: '/lab/components' },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 }
 
-export default function ComponentLabPage() {
+export default function ComponentsLabPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-background px-4 py-12 text-foreground sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl space-y-8">
-        <Link
-          href="/lab"
-          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to the lab</span>
-        </Link>
-        <header className="space-y-2">
-          <h1 className="text-3xl font-bold">Component lab</h1>
-          <p className="text-muted-foreground">
-            One starter item from each component library installed through the shadcn CLI. Not linked from the main
-            navigation and not indexed.
-          </p>
-        </header>
-        <ComponentShowcase />
-      </div>
-    </main>
+    <ComponentsLab>
+      <ComponentShowcase />
+    </ComponentsLab>
   )
 }

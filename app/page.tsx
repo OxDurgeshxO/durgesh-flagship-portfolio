@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { fetchGitHubProfile, fetchGitHubRepos, GitHubRepo } from '@/lib/github'
 import Navbar from '@/components/sections/Navbar'
-import HeroClientWrapper from '@/components/sections/HeroClientWrapper'
+import HeroV2 from '@/components/redesign/HeroV2'
 import { PortfolioShell } from '@/components/PortfolioShell'
 import ProofStrip from '@/components/sections/ProofStrip'
 import SpaceClientWrapper from '@/components/space/SpaceClientWrapper'
@@ -36,7 +36,7 @@ export default async function Home() {
       {/* Skip link now lives in app/layout.tsx so every route gets one. */}
       <main id="main-content" className="relative min-h-screen overflow-x-hidden">
         <Navbar />
-        <HeroClientWrapper />
+        <HeroV2 />
         <ProofStrip />
 
         {/* SpaceEdu Cosmic Planetary Atmosphere — extends from About Me through Footer */}

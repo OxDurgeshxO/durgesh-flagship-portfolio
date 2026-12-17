@@ -7,6 +7,7 @@ import {
   getSavedPerformanceMode,
   savePerformanceMode,
 } from "@/lib/performance";
+import { card, focusRing } from "@/components/redesign/ui";
 
 export default function PerformanceModeToggle() {
   const [mode, setMode] = useState<PerformanceMode>("immersive");
@@ -53,10 +54,10 @@ export default function PerformanceModeToggle() {
   ];
 
   return (
-    <div className="glass rounded-2xl p-6 md:p-8 border border-border mb-10 bg-muted/60">
+    <section className={`${card} p-6 md:p-8`}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-ink tracking-tight">
+          <h2 className="font-display text-xl md:text-2xl font-bold text-ink tracking-tight">
             Runtime Experience & Performance Selector
           </h2>
           <p className="text-xs text-muted-foreground">
@@ -75,18 +76,19 @@ export default function PerformanceModeToggle() {
           return (
             <button
               key={m.id}
+              type="button"
               onClick={() => handleSelect(m.id)}
-              className={`p-5 rounded-xl text-left border transition-all cursor-pointer relative ${
+              className={`p-5 rounded-xl text-left border transition-[border-color,background-color,transform] duration-300 cursor-pointer relative ${focusRing} ${
                 isActive
-                  ? "bg-purple-950/40 border-purple-400/80 shadow-lg shadow-black/20"
-                  : "bg-muted/60 border-border hover:border-border-strong"
+                  ? "bg-primary/10 border-primary shadow-lg shadow-black/20"
+                  : "bg-muted/60 border-border hover:border-primary/50 motion-safe:hover:-translate-y-0.5"
               }`}
               aria-pressed={isActive}
             >
               {isActive && (
-                <div className="absolute top-3 right-3 p-1 rounded-full bg-purple-500 text-white">
+                <span aria-hidden className="absolute top-3 right-3 p-1 rounded-full bg-primary text-primary-foreground">
                   <Check className="size-3" />
-                </div>
+                </span>
               )}
               <div className="flex items-center gap-2 mb-2">
                 <Icon className={`size-4 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
@@ -102,6 +104,6 @@ export default function PerformanceModeToggle() {
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

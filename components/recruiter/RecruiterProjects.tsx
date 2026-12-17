@@ -2,145 +2,99 @@ import React from "react";
 import Link from "next/link";
 import { ExternalLink, Github, ArrowRight, Trophy, Activity, ShoppingBag } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
+import { cardLift, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
+
+const MORE = [
+  { href: "/work/jarvis-realtime-assistant", title: "jarvis-realtime-assistant", sub: "Voice AI • Whisper, Gemini & Edge-TTS Pipeline" },
+  { href: "/work/cnn-streamlit", title: "CNN-STREAMLIT Suite", sub: "Deep Learning • PyTorch Multiclass Vision Engine" },
+];
 
 export default function RecruiterProjects() {
   const projects = [
-    {
-      ...CASE_STUDIES.roleradar,
-      icon: Trophy,
-    },
-    {
-      ...CASE_STUDIES.fittrack,
-      icon: Activity,
-    },
-    {
-      ...CASE_STUDIES["marketmatch-ai"],
-      icon: ShoppingBag,
-    },
+    { ...CASE_STUDIES.roleradar, icon: Trophy },
+    { ...CASE_STUDIES.fittrack, icon: Activity },
+    { ...CASE_STUDIES["marketmatch-ai"], icon: ShoppingBag },
   ];
 
   return (
-    <section className="mb-10">
-      <div className="flex items-center justify-between gap-4 mb-4">
-        <div>
-          <h2 className="text-xl md:text-2xl font-bold text-ink tracking-tight">
-            Top 3 Flagship Engineering Showcases
-          </h2>
-          <p className="text-xs text-muted-foreground">
-            Selected platforms with full architecture specs, tradeoffs, and verified metrics
-          </p>
-        </div>
-      </div>
+    <section aria-labelledby="recruiter-projects" className="mb-16">
+      <SectionHeading
+        id="recruiter-projects"
+        kicker="Selected work"
+        title="Top 3 Flagship Engineering Showcases"
+        sub="Selected platforms with full architecture specs, tradeoffs, and verified metrics"
+      />
 
-      <div className="space-y-4">
-        {projects.map((proj) => {
+      <div className="space-y-5">
+        {projects.map((proj, i) => {
           const Icon = proj.icon;
           return (
-            <div
-              key={proj.slug}
-              className="glass rounded-xl p-5 md:p-6 border border-border hover:border-primary/40 transition-all bg-muted/60"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="p-2 rounded-lg bg-muted border border-border"
-                    style={{ color: proj.accent }}
-                  >
-                    <Icon className="size-4" />
+            <Reveal key={proj.slug} delay={i * 0.06} className={`${cardLift} p-6 md:p-7`}>
+              <div className="mb-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-muted" style={{ color: proj.accent }}>
+                    <Icon aria-hidden className="size-5" />
                   </span>
                   <div>
-                    <h3 className="text-base font-bold text-ink tracking-tight">
-                      {proj.title}
-                    </h3>
-                    <span className="text-xs font-mono text-primary">
+                    <h3 className="font-display text-lg font-bold tracking-tight text-ink">{proj.title}</h3>
+                    <span className="font-mono text-xs text-primary">
                       {proj.category} • {proj.badge}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex shrink-0 items-center gap-2">
                   <Link
                     href={`/work/${proj.slug}`}
-                    className="px-3 py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/30 text-primary border border-primary/40 text-xs font-semibold inline-flex items-center gap-1.5 transition-all"
+                    className={`group inline-flex items-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 ${focusRing}`}
                   >
-                    <span>Read Full Case Study</span>
-                    <ArrowRight className="size-3" />
+                    Read Full Case Study
+                    <ArrowRight aria-hidden className="size-3 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                   {proj.demoUrl && (
-                    <a
-                      href={proj.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 rounded-lg bg-muted hover:bg-accent text-body hover:text-ink border border-border transition-all"
-                      title="Launch Live App"
-                    >
-                      <ExternalLink className="size-3.5" />
+                    <a href={proj.demoUrl} target="_blank" rel="noopener noreferrer" className={iconBtn} aria-label={`Launch ${proj.title} live app (opens in a new tab)`}>
+                      <ExternalLink aria-hidden className="size-3.5" />
                     </a>
                   )}
-                  <a
-                    href={proj.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2 rounded-lg bg-muted hover:bg-accent text-body hover:text-ink border border-border transition-all"
-                    title="View GitHub Repository"
-                  >
-                    <Github className="size-3.5" />
+                  <a href={proj.githubUrl} target="_blank" rel="noopener noreferrer" className={iconBtn} aria-label={`${proj.title} GitHub repository (opens in a new tab)`}>
+                    <Github aria-hidden className="size-3.5" />
                   </a>
                 </div>
               </div>
 
-              <p className="text-xs text-body leading-relaxed mb-3">
-                {proj.overview}
-              </p>
+              <p className="mb-4 text-sm leading-relaxed text-body">{proj.overview}</p>
 
-              {/* Metric Highlights */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+              <dl className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {proj.metrics.map((m) => (
-                  <div key={m.label} className="p-2 rounded-lg bg-muted/60 border border-border/60">
-                    <div className="text-[10px] font-mono text-muted-foreground uppercase">{m.label}</div>
-                    <div className="text-xs font-bold text-ink">{m.value}</div>
+                  <div key={m.label} className="rounded-lg border border-border bg-[var(--bg-primary)]/50 p-2.5">
+                    <dt className="font-mono text-[10px] uppercase text-muted-foreground">{m.label}</dt>
+                    <dd className="text-sm font-bold text-ink">{m.value}</dd>
                   </div>
                 ))}
-              </div>
+              </dl>
 
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5">
+              <ul aria-label="Technologies" className="flex flex-wrap gap-1.5">
                 {proj.technologies.slice(0, 5).map((t) => (
-                  <span
-                    key={t.name}
-                    className="px-2 py-0.5 rounded-md bg-muted text-[10px] font-mono text-muted-foreground"
-                  >
+                  <li key={t.name} className="rounded-md border border-border bg-muted px-2 py-0.5 font-mono text-[10px] text-body">
                     {t.name}
-                  </span>
+                  </li>
                 ))}
-              </div>
-            </div>
+              </ul>
+            </Reveal>
           );
         })}
       </div>
-      {/* Additional Flagship Architecture Deep Dives */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-border/60">
-        <Link
-          href="/work/jarvis-realtime-assistant"
-          className="p-4 rounded-xl glass border border-border/60 hover:border-primary/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex items-center justify-between group"
-        >
-          <div>
-            <div className="text-xs font-bold text-ink group-hover:text-primary transition-colors">jarvis-realtime-assistant</div>
-            <div className="text-[11px] text-muted-foreground">Voice AI &bull; Whisper, Gemini &amp; Edge-TTS Pipeline</div>
-          </div>
-          <ArrowRight className="size-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-        </Link>
 
-        <Link
-          href="/work/cnn-streamlit"
-          className="p-4 rounded-xl glass border border-border/60 hover:border-primary/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex items-center justify-between group"
-        >
-          <div>
-            <div className="text-xs font-bold text-ink group-hover:text-primary transition-colors">CNN-STREAMLIT Suite</div>
-            <div className="text-[11px] text-muted-foreground">Deep Learning &bull; PyTorch Multiclass Vision Engine</div>
-          </div>
-          <ArrowRight className="size-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
-        </Link>
+      <div className="mt-5 grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
+        {MORE.map((m) => (
+          <Link key={m.href} href={m.href} className={`${cardLift} group flex items-center justify-between p-4 ${focusRing}`}>
+            <div>
+              <div className="text-sm font-bold text-ink transition-colors group-hover:text-primary">{m.title}</div>
+              <div className="text-xs text-muted-foreground">{m.sub}</div>
+            </div>
+            <ArrowRight aria-hidden className="size-4 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-primary" />
+          </Link>
+        ))}
       </div>
     </section>
   );

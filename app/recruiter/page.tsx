@@ -5,6 +5,7 @@ import RecruiterSummary from "@/components/recruiter/RecruiterSummary";
 import RecruiterProjects from "@/components/recruiter/RecruiterProjects";
 import RecruiterSkills from "@/components/recruiter/RecruiterSkills";
 import RecruiterContact from "@/components/recruiter/RecruiterContact";
+import PageBackdrop from '@/components/redesign/PageBackdrop'
 
 export const metadata: Metadata = {
   title: "Recruiter Fast-Track | Durgesh Dutt Sinha (AIML Engineer & Full-Stack Architect)",
@@ -21,8 +22,9 @@ export const metadata: Metadata = {
 
 export default function RecruiterPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-popover text-ink py-12 px-4 sm:px-6 lg:px-8 selection:bg-purple-500/30 selection:text-white">
-      <div className="max-w-4xl mx-auto">
+    <main id="main-content" className="relative isolate min-h-screen bg-transparent text-ink py-16 px-4 sm:px-6 lg:px-8 selection:bg-primary/30 selection:text-ink">
+      <PageBackdrop />
+      <div className="max-w-5xl mx-auto">
         <RecruiterHero />
         <RecruiterSummary />
         <RecruiterProjects />

@@ -29,11 +29,11 @@ function tokenizeText(text: string): string[] {
 }
 
 const TOKEN_COLORS = [
-  "bg-primary/10 text-primary border-primary/40 hover:bg-purple-500/30",
-  "bg-secondary/10 text-rose-200 border-rose-500/40 hover:bg-rose-500/30",
+  "bg-primary/10 text-primary border-primary/40 hover:bg-primary/20",
+  "bg-secondary/10 text-secondary border-secondary/40 hover:bg-secondary/20",
   "bg-sky-500/20 text-sky-200 border-sky-500/40 hover:bg-sky-500/30",
-  "bg-emerald-500/20 text-emerald-200 border-[var(--accent-lab-border)] hover:bg-emerald-500/30",
-  "bg-amber-500/20 text-amber-200 border-amber-500/40 hover:bg-amber-500/30",
+  "bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border-[var(--accent-lab-border)] hover:border-[var(--accent-lab)]",
+  "bg-[var(--accent-warm-bg)] text-[var(--accent-warm)] border-[var(--accent-warm-border)] hover:border-[var(--accent-warm)]",
 ];
 
 export default function TokenCounterDemo() {
@@ -82,14 +82,14 @@ export default function TokenCounterDemo() {
           <button
             type="button"
             onClick={() => setInputText(SAMPLE_PROMPTS.code)}
-            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)] text-[var(--accent-signal)] hover:bg-blue-500/20 transition-all cursor-pointer"
+            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)] text-[var(--accent-signal)] hover:bg-[var(--accent-signal-bg)] transition-all cursor-pointer"
           >
             TypeScript Code
           </button>
           <button
             type="button"
             onClick={() => setInputText(SAMPLE_PROMPTS.rag)}
-            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] hover:bg-emerald-500/20 transition-all cursor-pointer"
+            className="text-[11px] font-mono px-2.5 py-1 rounded-lg border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] hover:bg-[var(--accent-lab-bg)] transition-all cursor-pointer"
           >
             RAG Chunk
           </button>

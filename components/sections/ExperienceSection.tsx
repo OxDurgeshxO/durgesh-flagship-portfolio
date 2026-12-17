@@ -5,7 +5,7 @@ import { EXPERIENCE } from '@/lib/data'
 export default function ExperienceSection() {
   return (
     <section id="experience" className="section-padding max-w-5xl mx-auto">
-      <motion.div initial={{ opacity:0, y:30 }} whileInView={{ opacity:1, y:0 }}
+      <motion.div initial={{ y: 15 }} whileInView={{ y:0 }}
         viewport={{ once:true }} transition={{ duration:0.5 }} className="text-center mb-14">
         <h2 className="text-3xl md:text-4xl font-bold mb-2">Work <span className="gradient-text">Experience</span></h2>
         <div className="w-20 h-1 bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] rounded mx-auto" />
@@ -14,7 +14,7 @@ export default function ExperienceSection() {
       <div className="relative pl-8 border-l border-primary/30">
         {EXPERIENCE.map((exp, i) => (
           <motion.div key={i}
-            initial={{ opacity:0, x:40 }} whileInView={{ opacity:1, x:0 }}
+            initial={{ x: 20 }} whileInView={{ x:0 }}
             viewport={{ once:true }} transition={{ delay: i*0.15, duration:0.6 }}
             className="relative mb-10 last:mb-0">
             {/* Timeline dot */}

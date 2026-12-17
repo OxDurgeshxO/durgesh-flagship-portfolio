@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { OWNER } from '@/lib/data'
 import { Search, Briefcase, FileText, FlaskConical, Activity, History } from 'lucide-react'
 import ThemeControl from '@/components/ThemeControl'
+import { motion } from 'framer-motion'
 
 const NAV_LINKS = ['About', 'Experience', 'Education', 'Projects', 'Contact']
 
@@ -54,6 +55,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'glass shadow-lg shadow-black/10 backdrop-blur-xl' : 'bg-transparent'
       }`}
@@ -67,7 +69,7 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <div className="hidden md:flex items-center gap-4">
-          <div className="flex items-center gap-1 glass px-2 py-1 rounded-xl border border-border/60 bg-card/60">
+          <div className="relative isolate flex items-center gap-1 glass px-2 py-1 rounded-xl border border-border/60 bg-card/60">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.toLowerCase()
               return (
@@ -77,12 +79,19 @@ export default function Navbar() {
                   // /404.html and the error page, where a bare hash has no matching id and
                   // clicking a nav item did nothing. `/#section` resolves from any route.
                   href={`/#${link.toLowerCase()}`}
-                  className={`text-xs sm:text-sm font-medium transition-all px-3 py-1 rounded-lg ${
-                    isActive
-                      ? 'text-white font-semibold bg-gradient-to-r from-[var(--gradient-start)]/40 to-[var(--gradient-end)]/40 border border-primary/40 shadow-sm shadow-black/20'
-                      : 'text-muted-foreground hover:text-ink hover:bg-muted'
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`relative text-xs sm:text-sm font-medium transition-colors px-3 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    isActive ? 'text-ink font-semibold' : 'text-muted-foreground hover:text-ink hover:bg-muted'
                   }`}
                 >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      aria-hidden
+                      className="absolute inset-0 -z-10 rounded-lg border border-primary/40 bg-gradient-to-r from-[var(--gradient-start)]/25 to-[var(--gradient-end)]/25"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    />
+                  )}
                   {link}
                 </a>
               )
