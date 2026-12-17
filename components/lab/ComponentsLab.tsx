@@ -122,7 +122,7 @@ function TokenDemo() {
   )
 }
 
-export function ComponentsLab() {
+export function ComponentsLab({ children }: { children?: ReactNode }) {
   const reduceMotion = useReducedMotion() ?? false
 
   return (
@@ -186,6 +186,8 @@ export function ComponentsLab() {
             <CtaCentered />
           </div>
         </Demo>
+
+        {children}
       </main>
     </MotionConfig>
   )

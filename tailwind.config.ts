@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import animate from 'tailwindcss-animate'
 import plugin from 'tailwindcss/plugin'
 
 /**
@@ -9,6 +10,9 @@ import plugin from 'tailwindcss/plugin'
 const token = (channel: string) => `rgb(var(${channel}) / <alpha-value>)`
 
 const config: Config = {
+  // Every site theme is dark. Registry components style themselves with dark: variants,
+  // so key them to the static .dark class on <html> instead of the OS setting.
+  darkMode: 'class',
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -154,6 +158,7 @@ const config: Config = {
     },
   },
   plugins: [
+    animate,
     /* Tailwind v4 -> v3 shims for registry components (see app/lab/components).
        smoothui reads v4 `--color-*` theme variables; they alias this project's
        existing hex tokens so the components inherit the portfolio palette. */
