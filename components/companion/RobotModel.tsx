@@ -28,7 +28,7 @@ function readPrimary() {
 
 export default function RobotModel({ gesture, expression, pointer, reducedMotion }: RobotModelProps) {
   const group = useRef<THREE.Group>(null)
-  const { scene, animations, materials } = useGLTF(ROBOT_URL)
+  const { scene, animations, materials } = useGLTF(ROBOT_URL, false, false)
   const { actions, mixer } = useAnimations(animations, group)
 
   // Retint the stock orange to the active theme so the robot matches all 11 themes.
@@ -112,4 +112,6 @@ export default function RobotModel({ gesture, expression, pointer, reducedMotion
   )
 }
 
-useGLTF.preload(ROBOT_URL)
+// robot.glb uses neither Draco nor Meshopt. drei enables both by default, and the Meshopt
+// decoder compiles WebAssembly, which the site CSP blocks (no 'wasm-unsafe-eval').
+useGLTF.preload(ROBOT_URL, false, false)
