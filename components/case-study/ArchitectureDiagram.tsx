@@ -59,7 +59,8 @@ export default function ArchitectureDiagram({
         {diagramAscii && (
           <button
             onClick={() => setShowAscii(!showAscii)}
-            className="text-xs font-mono px-3 py-1.5 rounded-lg border border-border bg-muted hover:bg-accent text-body flex items-center gap-1.5 transition-all cursor-pointer"
+            type="button"
+            className="text-xs font-mono px-3 py-1.5 rounded-lg border border-border bg-muted hover:border-primary/50 hover:text-ink text-body flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-expanded={showAscii}
             aria-label="Toggle raw ASCII architecture schematic"
           >
@@ -73,7 +74,7 @@ export default function ArchitectureDiagram({
       {/* Raw ASCII schematic if toggled */}
       {showAscii && diagramAscii && (
         <div
-          className="mb-6 p-4 rounded-xl bg-black/60 border border-primary/30 font-mono text-xs text-primary overflow-x-auto whitespace-pre leading-relaxed focus:outline-none focus:ring-1 focus:ring-purple-400"
+          className="mb-6 p-4 rounded-xl bg-[var(--bg-primary)]/80 border border-primary/30 font-mono text-xs text-primary overflow-x-auto whitespace-pre leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           tabIndex={0}
           role="region"
           aria-label="Raw ASCII architecture schematic"
@@ -89,7 +90,7 @@ export default function ArchitectureDiagram({
           return (
             <div
               key={node.name}
-              className="p-4 rounded-xl bg-white/[0.03] border border-border/60 hover:border-border-strong transition-all group"
+              className="glass p-4 rounded-2xl border border-border hover:border-primary/50 motion-safe:hover:-translate-y-0.5 transition-[border-color,transform] duration-300 group"
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <span

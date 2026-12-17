@@ -1,52 +1,66 @@
 import Link from 'next/link'
 import Navbar from '@/components/sections/Navbar'
 import Footer from '@/components/sections/Footer'
-import { Home, FileText, Sparkles } from 'lucide-react'
+import { ArrowRight, Briefcase, FileText, FlaskConical, Home } from 'lucide-react'
+import PageBackdrop from '@/components/redesign/PageBackdrop'
+import { btnOutline, cardLift, ctaShine, eyebrow, focusRing, PulseDot } from '@/components/redesign/ui'
+
+const SUGGESTIONS = [
+  { href: '/recruiter', label: 'Recruiter Fast Track', sub: 'One-page candidate overview', icon: Briefcase },
+  { href: '/lab', label: 'Interactive AI Lab', sub: 'Run the ML demos in your browser', icon: FlaskConical },
+  { href: '/work/roleradar', label: 'Flagship case study', sub: 'RoleRadar architecture deep dive', icon: FileText },
+]
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-[var(--bg-primary,#0c0c14)] text-ink flex flex-col selection:bg-purple-500/30">
+    <div className="relative isolate min-h-screen bg-transparent text-ink flex flex-col selection:bg-primary/30 selection:text-ink">
+      <PageBackdrop />
       <Navbar />
-      <main id="main-content" className="flex-1 flex items-center justify-center px-6 relative">
-        <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[500px] bg-primary/10 rounded-full blur-[140px]" />
-        </div>
+      <main id="main-content" className="relative flex flex-1 items-center justify-center px-6">
+        <div className="w-full max-w-2xl py-24 text-center">
+          <span className={`${eyebrow} mb-8`}>
+            <PulseDot />
+            Error 404 &middot; Missing Route
+          </span>
 
-        <div className="max-w-xl w-full text-center py-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-secondary/10 text-secondary border border-rose-500/30 mb-6">
-            <Sparkles className="size-3.5 text-secondary" />
-            <span>Error 404 &middot; Missing Route</span>
-          </div>
-
-          <h1 className="text-6xl md:text-8xl font-black mb-4 tracking-tight">
+          <h1 className="mb-4 font-display text-7xl font-black tracking-tight md:text-9xl">
             <span className="gradient-text">404</span>
           </h1>
 
-          <h2 className="text-xl md:text-2xl font-bold text-ink mb-3">
-            Page Not Located
-          </h2>
+          <h2 className="mb-3 font-display text-2xl font-bold text-ink md:text-3xl">Page Not Located</h2>
 
-          <p className="text-muted-foreground text-sm md:text-base leading-relaxed mb-8">
+          <p className="mx-auto mb-10 max-w-xl text-base leading-relaxed text-body">
             The requested address does not exist on this portfolio or has migrated to a consolidated flagship case study.
           </p>
 
-          <div className="flex flex-wrap gap-3.5 justify-center items-center">
-            <Link
-              href="/"
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white font-semibold hover:opacity-90 transition-all inline-flex items-center gap-2 shadow-lg shadow-black/20 text-sm"
-            >
-              <Home className="size-4" />
-              <span>Return to Homepage</span>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/" className={ctaShine}>
+              <Home aria-hidden className="size-4" />
+              Return to Homepage
             </Link>
-
-            <Link
-              href="/resume"
-              className="px-6 py-3 rounded-xl glass border border-primary/40 text-primary font-semibold hover:bg-primary/10 transition-all inline-flex items-center gap-2 text-sm"
-            >
-              <FileText className="size-4 text-primary" />
-              <span>View Official Resume</span>
+            <Link href="/resume" className={btnOutline}>
+              <FileText aria-hidden className="size-4 text-primary" />
+              View Official Resume
             </Link>
           </div>
+
+          <nav aria-label="Popular pages" className="mt-14">
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Or try one of these</p>
+            <ul className="grid gap-3 text-left sm:grid-cols-3">
+              {SUGGESTIONS.map((s) => (
+                <li key={s.href}>
+                  <Link href={s.href} className={`${cardLift} ${focusRing} group flex h-full flex-col gap-2 p-4`}>
+                    <s.icon aria-hidden className="size-4 text-primary" />
+                    <span className="flex items-center justify-between text-sm font-bold text-ink transition-colors group-hover:text-primary">
+                      {s.label}
+                      <ArrowRight aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                    <span className="text-xs text-muted-foreground">{s.sub}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </main>
       <Footer />

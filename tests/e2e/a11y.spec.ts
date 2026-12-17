@@ -20,6 +20,7 @@ const ROUTES = [
   { path: '/work/roleradar', name: 'Case study' },
   { path: '/changelog', name: 'Changelog' },
   { path: '/lab', name: 'AI Lab' },
+  { path: '/lab/components', name: 'Component Lab' },
   { path: '/github-health', name: 'GitHub health' },
   { path: '/performance', name: 'Performance' },
   { path: '/privacy', name: 'Privacy' },

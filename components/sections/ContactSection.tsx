@@ -84,23 +84,24 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="section-padding max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="contact" className="relative isolate section-padding max-w-6xl mx-auto px-4 sm:px-6">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_center,rgb(var(--primary-rgb)/0.10),transparent_70%)]" />
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 15 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="text-center mb-16"
       >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-secondary/10 text-secondary border border-rose-500/25 mb-4 shadow-sm shadow-rose-500/10">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-ink border border-primary/30 mb-4 backdrop-blur-md">
+          <span aria-hidden className="w-2 h-2 rounded-full bg-primary motion-safe:animate-pulse" />
           <span>Available for AIML & Full-Stack Engineering Roles</span>
         </div>
-        <h2 className="text-3xl md:text-5xl font-bold mb-3 tracking-tight">
+        <h2 className="font-display text-4xl md:text-6xl font-black mb-4 tracking-tight text-balance">
           Get In <span className="gradient-text">Touch</span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-[var(--gradient-start)] via-rose-400 to-purple-500 rounded mx-auto mb-4" />
-        <p className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
+        <div className="w-24 h-1 bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] rounded mx-auto mb-5" />
+        <p className="text-body max-w-xl mx-auto text-base md:text-lg text-pretty">
           Whether you have an opportunity, an AI architecture question, or want to collaborate on cutting-edge models, I&apos;d love to connect.
         </p>
       </motion.div>
@@ -108,8 +109,8 @@ export default function ContactSection() {
       <div className="grid lg:grid-cols-5 gap-8 items-start">
         {/* Left 2 Cols: Connect Info & Direct Links */}
         <motion.div
-          initial={{ opacity: 0, x: -35 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ x: -17 }}
+          whileInView={{ x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="lg:col-span-2 space-y-4"
@@ -175,8 +176,8 @@ export default function ContactSection() {
 
         {/* Right 3 Cols: Restructured Form */}
         <motion.div
-          initial={{ opacity: 0, x: 35 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ x: 18 }}
+          whileInView={{ x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
           className="lg:col-span-3"

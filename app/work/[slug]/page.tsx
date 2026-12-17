@@ -10,6 +10,8 @@ import TechnologyTags from "@/components/case-study/TechnologyTags";
 import CaseStudyActions from "@/components/case-study/CaseStudyActions";
 import { Target, Layers, ShieldCheck, AlertTriangle, TrendingUp, Cpu, RefreshCw, Compass, ArrowLeft, ArrowRight, Gauge } from "lucide-react";
 import Link from "next/link";
+import PageBackdrop from '@/components/redesign/PageBackdrop'
+import { card, cardLift, focusRing } from '@/components/redesign/ui'
 
 interface Props {
   params: Promise<{
@@ -72,7 +74,8 @@ export default async function CaseStudyPage({ params }: Props) {
   const nextProject = CASE_STUDIES[nextSlug];
 
   return (
-    <main id="main-content" className="min-h-screen bg-popover text-ink py-12 px-4 sm:px-6 lg:px-8 relative selection:bg-purple-500/30 selection:text-white">
+    <main id="main-content" className="relative isolate min-h-screen bg-transparent text-ink py-16 px-4 sm:px-6 lg:px-8 selection:bg-primary/30 selection:text-ink">
+      <PageBackdrop />
       {/* Ambient background glow */}
       <div className="fixed inset-0 pointer-events-none -z-10 overflow-hidden">
         <div
@@ -106,7 +109,7 @@ export default async function CaseStudyPage({ params }: Props) {
         <CaseStudyHeader caseStudy={caseStudy} />
 
         {/* Highlight Metrics */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 mb-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
           {caseStudy.metrics.map((m) => (
             <MetricCard
               key={m.label}
@@ -125,7 +128,7 @@ export default async function CaseStudyPage({ params }: Props) {
           icon={<Target className="size-5" />}
         >
           <p>{caseStudy.problem}</p>
-          <div className="mt-4 p-5 rounded-xl bg-white/[0.03] border border-border/60">
+          <div className={`${card} mt-4 p-5`}>
             <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
               Target User Personas:
             </h4>
@@ -169,16 +172,16 @@ export default async function CaseStudyPage({ params }: Props) {
             {caseStudy.tradeoffs.map((t, idx) => (
               <div
                 key={idx}
-                className="p-5 rounded-xl bg-white/[0.03] border border-border hover:border-primary/40 transition-all"
+                className={`${cardLift} p-5`}
               >
                 <div className="text-xs font-mono uppercase text-primary tracking-wider mb-1">
                   Tradeoff #{idx + 1}: {t.decision}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 text-xs">
-                  <div className="p-3 rounded-lg bg-[var(--accent-lab-bg)] border border-emerald-500/20 text-[var(--accent-lab)]">
+                  <div className="p-3 rounded-lg bg-[var(--accent-lab-bg)] border border-[var(--accent-lab-border)] text-[var(--accent-lab)]">
                     <span className="font-bold">Chosen:</span> {t.chosen}
                   </div>
-                  <div className="p-3 rounded-lg bg-secondary/10 border border-rose-500/20 text-secondary">
+                  <div className="p-3 rounded-lg bg-secondary/10 border border-secondary/30 text-secondary">
                     <span className="font-bold">Alternative:</span> {t.alternative}
                   </div>
                 </div>
@@ -199,7 +202,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <ul className="space-y-3">
             {caseStudy.failureHandling.map((f, idx) => (
               <li key={idx} className="flex items-start gap-3 text-xs md:text-sm">
-                <span className="size-5 rounded-full bg-amber-500/10 border border-amber-500/30 text-[var(--accent-warm)] flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
+                <span className="size-5 rounded-full bg-[var(--accent-warm-bg)] border border-[var(--accent-warm-border)] text-[var(--accent-warm)] flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">
                   !
                 </span>
                 <span>{f}</span>
@@ -245,8 +248,8 @@ export default async function CaseStudyPage({ params }: Props) {
         </CaseStudySection>
 
         {/* 8. Known Limitations & Roadmap */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 my-10">
-          <div className="p-5 rounded-xl bg-muted/60 border border-border/60">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 my-14">
+          <div className={`${card} p-5`}>
             <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <RefreshCw className="size-3.5 text-[var(--accent-warm)]" /> Known Limitations
             </h4>
@@ -260,7 +263,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </ul>
           </div>
 
-          <div className="p-5 rounded-xl bg-muted/60 border border-border/60">
+          <div className={`${card} p-5`}>
             <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <Compass className="size-3.5 text-primary" /> Future Roadmap
             </h4>
@@ -276,7 +279,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
 
         {/* Telemetry & Benchmark Environment Callout */}
-        <div className="p-4 rounded-xl bg-purple-950/20 border border-primary/30 mb-8 flex items-start gap-3">
+        <div className="p-4 rounded-xl bg-primary/10 border border-primary/30 mb-8 flex items-start gap-3">
           <Gauge className="size-4 text-primary mt-0.5 shrink-0" />
           <div className="text-xs text-body leading-relaxed">
             <span className="font-semibold text-ink">Measurement Environment &amp; Telemetry:</span> Evaluated on Cloudflare global edge network, modern Web Workers, and NVIDIA V100 GPU inference runner with sub-100ms response targets.
@@ -286,10 +289,10 @@ export default async function CaseStudyPage({ params }: Props) {
         <CaseStudyActions caseStudy={caseStudy} />
 
         {/* Next & Previous Project Navigation */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-border">
+        <nav aria-label="More case studies" className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-8 border-t border-border">
           <Link
             href={`/work/${prevSlug}`}
-            className="p-4 rounded-xl glass border border-border/60 hover:border-primary/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex items-center gap-3 group"
+            className={`${cardLift} ${focusRing} p-5 flex items-center gap-3 group`}
           >
             <ArrowLeft className="size-4 text-primary group-hover:-translate-x-0.5 transition-transform shrink-0" />
             <div className="min-w-0">
@@ -300,7 +303,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
           <Link
             href={`/work/${nextSlug}`}
-            className="p-4 rounded-xl glass border border-border/60 hover:border-primary/40 bg-white/[0.01] hover:bg-white/[0.03] transition-all flex items-center justify-between gap-3 group text-right"
+            className={`${cardLift} ${focusRing} p-5 flex items-center justify-between gap-3 group text-right`}
           >
             <div className="min-w-0 ml-auto">
               <div className="text-[10px] font-mono uppercase text-muted-foreground">Next Case Study</div>
@@ -308,7 +311,7 @@ export default async function CaseStudyPage({ params }: Props) {
             </div>
             <ArrowRight className="size-4 text-primary group-hover:translate-x-0.5 transition-transform shrink-0" />
           </Link>
-        </div>
+        </nav>
       </article>
     </main>
   );

@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss'
+import plugin from 'tailwindcss/plugin'
 
 /**
  * Resolve a token declared in styles/globals.css as an alpha-capable colour.
@@ -69,7 +70,15 @@ const config: Config = {
         secondary: { DEFAULT: token('--secondary-rgb'), foreground: token('--secondary-foreground-rgb') },
         muted: { DEFAULT: token('--muted-rgb'), foreground: token('--muted-foreground-rgb') },
         accent: { DEFAULT: token('--accent-rgb'), foreground: token('--accent-foreground-rgb') },
-        destructive: { DEFAULT: token('--destructive-rgb'), foreground: token('--destructive-foreground-rgb') },
+        destructive: {
+          DEFAULT: token('--destructive-rgb'),
+          foreground: token('--destructive-foreground-rgb'),
+          /* smoothui SmoothButton (`from-destructive-top`, `text-destructive-fg`) */
+          top: '#fd4b4e',
+          fg: token('--destructive-foreground-rgb'),
+        },
+        /* smoothui `border-on-brand/25`: brand maps onto this project's primary. */
+        'on-brand': token('--primary-foreground-rgb'),
         border: token('--border-rgb'),
         input: token('--input-rgb'),
         ring: token('--ring-rgb'),
@@ -114,12 +123,25 @@ const config: Config = {
         mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
         sans: ['var(--font-ui)', 'Inter', 'sans-serif'],
       },
+      /* Tailwind v4 scale steps used by registry components (shadcn nova, smoothui). */
+      boxShadow: {
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+      },
+      ringWidth: {
+        3: '3px',
+      },
       animation: {
+        'background-shine': 'backgroundShine 2s linear infinite',
         'spin-slow': 'spin 20s linear infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         float: 'float 6s ease-in-out infinite',
       },
       keyframes: {
+        /* ui-layouts btn-bg-shine */
+        backgroundShine: {
+          from: { backgroundPosition: '0 0' },
+          to: { backgroundPosition: '-200% 0' },
+        },
         pulseGlow: {
           '0%,100%': { boxShadow: '0 0 20px #a855f755' },
           '50%': { boxShadow: '0 0 50px #a855f7aa, 0 0 100px #f43f5e44' },
@@ -131,6 +153,50 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    /* Tailwind v4 -> v3 shims for registry components (see app/lab/components).
+       smoothui reads v4 `--color-*` theme variables; they alias this project's
+       existing hex tokens so the components inherit the portfolio palette. */
+    plugin(({ addBase, addUtilities, addVariant, matchVariant }) => {
+      addBase({
+        ':root': {
+          '--color-foreground': 'var(--foreground)',
+          '--color-background': 'var(--background)',
+          '--color-primary': 'var(--primary)',
+          '--color-destructive': 'var(--destructive)',
+          '--color-brand': 'var(--primary)',
+          '--color-brand-secondary': 'var(--secondary)',
+          '--color-brand-ink': 'var(--primary)',
+          '--color-on-brand': 'var(--primary-foreground)',
+          '--color-btn-drop': 'rgb(0 0 0 / 0.4)',
+          '--color-btn-sheen': 'rgb(255 255 255 / 0.2)',
+          '--color-destructive-edge': '#f61418',
+          '--color-destructive-hover': 'color-mix(in oklab, var(--destructive) 85%, black)',
+          '--color-destructive-fg': 'var(--primary-foreground)',
+          '--color-destructive-ink': '#f87171',
+          '--color-amber': '#f5b333',
+          '--color-amber-hover': '#e9a21b',
+          '--color-amber-fg': '#141223',
+          '--color-amber-ink': '#f5b333',
+          '--color-blue': '#2f6fe4',
+          '--color-blue-hover': '#2459c4',
+          '--color-blue-fg': '#ffffff',
+          '--color-blue-ink': '#8ab4ff',
+          '--color-green': '#3fbf7f',
+          '--color-green-hover': '#55d494',
+          '--color-green-fg': '#141223',
+          '--color-green-ink': '#3fbf7f',
+          '--color-smooth-900': '#b4b4b4',
+        },
+      })
+      addUtilities({
+        '.outline-hidden': { outline: '2px solid transparent', 'outline-offset': '2px' },
+        '.text-shadow-sm': { 'text-shadow': '0 1px 2px rgb(0 0 0 / 0.15)' },
+      })
+      addVariant('pointer-coarse', '@media (pointer: coarse)')
+      /* v4 `in-data-[slot=x]:` = "inside an ancestor with data-slot=x" */
+      matchVariant('in-data', (value) => `:where([data-${value}]) &`)
+    }),
+  ],
 }
 export default config

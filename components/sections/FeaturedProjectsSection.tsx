@@ -240,8 +240,8 @@ export default function FeaturedProjectsSection() {
     <section id="projects" className="section-padding max-w-7xl mx-auto relative z-10">
       <div id="featured-projects" className="-top-24 relative" />
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ y: 15 }}
+        whileInView={{ y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
         className="text-center mb-10"

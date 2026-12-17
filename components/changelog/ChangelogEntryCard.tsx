@@ -1,6 +1,7 @@
 import React from 'react';
 import { GitCommit, Tag, CheckCircle2, ArrowRight, AlertTriangle, Wrench, Trophy } from 'lucide-react';
 import { ChangelogEntry } from '@/lib/changelog';
+import { cardLift } from '@/components/redesign/ui';
 
 interface Props {
   entry: ChangelogEntry;
@@ -11,12 +12,12 @@ export function ChangelogEntryCard({ entry }: Props) {
     architecture: 'text-primary border-primary/40 bg-primary/10',
     aiml: 'text-[var(--accent-lab)] border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)]',
     performance: 'text-[var(--accent-signal)] border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)]',
-    security: 'text-[var(--accent-warm)] border-amber-500/30 bg-amber-500/10',
-    cicd: 'text-indigo-400 border-indigo-500/30 bg-indigo-500/10',
+    security: 'text-[var(--accent-warm)] border-[var(--accent-warm-border)] bg-[var(--accent-warm-bg)]',
+    cicd: 'text-[var(--accent-work)] border-[var(--accent-work-border)] bg-[var(--accent-work-bg)]',
   }[entry.category];
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-md hover:shadow-xl hover:border-primary/40 transition-all duration-300 space-y-6">
+    <article className={`${cardLift} space-y-6 p-6 md:p-7`}>
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
         <div className="flex flex-wrap items-center gap-2.5">
@@ -39,14 +40,14 @@ export function ChangelogEntryCard({ entry }: Props) {
 
       {/* Release Title & Summary */}
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold tracking-tight text-foreground">{entry.releaseName}</h2>
+        <h2 className="font-display text-2xl font-bold tracking-tight text-ink">{entry.releaseName}</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">{entry.summary}</p>
       </div>
 
       {/* Problem - Implementation - Result Structured Engineering Breakdown */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
         {/* Problem */}
-        <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 space-y-2">
+        <div className="rounded-xl border border-secondary/30 bg-secondary/5 p-4 space-y-2">
           <div className="flex items-center gap-1.5 font-semibold text-secondary uppercase tracking-wider font-mono">
             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
             <span>Problem</span>
@@ -55,7 +56,7 @@ export function ChangelogEntryCard({ entry }: Props) {
         </div>
 
         {/* Implementation */}
-        <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-4 space-y-2">
+        <div className="rounded-xl border border-[var(--accent-signal-border)] bg-[var(--accent-signal-bg)] p-4 space-y-2">
           <div className="flex items-center gap-1.5 font-semibold text-[var(--accent-signal)] uppercase tracking-wider font-mono">
             <Wrench className="h-3.5 w-3.5 shrink-0" />
             <span>Implementation</span>
@@ -64,7 +65,7 @@ export function ChangelogEntryCard({ entry }: Props) {
         </div>
 
         {/* Result */}
-        <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 space-y-2">
+        <div className="rounded-xl border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] p-4 space-y-2">
           <div className="flex items-center gap-1.5 font-semibold text-[var(--accent-lab)] uppercase tracking-wider font-mono">
             <Trophy className="h-3.5 w-3.5 shrink-0" />
             <span>Quantified Result</span>
@@ -100,6 +101,6 @@ export function ChangelogEntryCard({ entry }: Props) {
           </span>
         ))}
       </div>
-    </div>
+    </article>
   );
 }

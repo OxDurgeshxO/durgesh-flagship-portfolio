@@ -15,7 +15,7 @@ export default function ResumeHeader() {
           </p>
         </div>
         <div className="text-[11px] sm:text-xs text-slate-600 font-medium sm:text-right flex items-center justify-center sm:justify-end gap-1">
-          <MapPin className="size-3 text-slate-500 hidden sm:inline" aria-hidden="true" />
+          <MapPin className="size-3 text-slate-600 hidden sm:inline" aria-hidden="true" />
           <span>{OWNER.location}</span>
         </div>
       </div>
@@ -33,7 +33,7 @@ export default function ResumeHeader() {
 
         {OWNER.phone ? (
           <>
-            <span className="text-slate-300 hidden sm:inline" aria-hidden="true">•</span>
+            <span className="text-slate-400 hidden sm:inline" aria-hidden="true">|</span>
             <a
               href={`tel:${OWNER.phone}`}
               className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
@@ -45,31 +45,29 @@ export default function ResumeHeader() {
           </>
         ) : null}
 
-        <span className="text-slate-300 hidden sm:inline" aria-hidden="true">•</span>
+        <span className="text-slate-400 hidden sm:inline" aria-hidden="true">|</span>
         <a
           href={OWNER.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
-          aria-label="Durgesh Dutt Sinha on LinkedIn"
         >
           <Linkedin className="size-3 text-slate-600" aria-hidden="true" />
-          <span>LinkedIn</span>
+          <span>{OWNER.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</span>
         </a>
 
-        <span className="text-slate-300 hidden sm:inline" aria-hidden="true">•</span>
+        <span className="text-slate-400 hidden sm:inline" aria-hidden="true">|</span>
         <a
           href={OWNER.github}
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
-          aria-label="Durgesh Dutt Sinha on GitHub"
         >
           <Github className="size-3 text-slate-600" aria-hidden="true" />
-          <span>GitHub</span>
+          <span>{OWNER.github.replace(/^https?:\/\//, "")}</span>
         </a>
 
-        <span className="text-slate-300 hidden sm:inline" aria-hidden="true">•</span>
+        <span className="text-slate-400 hidden sm:inline" aria-hidden="true">|</span>
         <a
           href="https://durgesh-portfolio.pages.dev"
           target="_blank"

@@ -8,7 +8,7 @@ interface StatusBadgeProps {
 export function StatusBadge({ status }: StatusBadgeProps) {
   if (status === 'production') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-lab-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-lab)] border border-emerald-500/20">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-lab-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
         <CheckCircle2 className="h-3 w-3" />
         Production-Ready
       </span>
@@ -16,14 +16,14 @@ export function StatusBadge({ status }: StatusBadgeProps) {
   }
   if (status === 'active') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-signal-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-signal)] border border-blue-500/20">
+      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-signal-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-signal)] border border-[var(--accent-signal-border)]">
         <Clock className="h-3 w-3" />
         Active Development
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-warm)] border border-amber-500/20">
+    <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-warm-bg)] px-2.5 py-0.5 text-xs font-semibold text-[var(--accent-warm)] border border-[var(--accent-warm-border)]">
       <FlaskConical className="h-3 w-3" />
       Experimental
     </span>
@@ -33,7 +33,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
 export function CiBadge({ status }: { status: 'passing' | 'running' | 'none' }) {
   if (status === 'passing') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-950/60 px-2 py-0.5 text-[11px] font-mono text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
+      <span className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-lab-bg)] px-2 py-0.5 text-[11px] font-mono text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
         <ShieldCheck className="h-3 w-3" />
         CI: Passing
       </span>

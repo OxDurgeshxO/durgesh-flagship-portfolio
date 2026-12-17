@@ -49,7 +49,7 @@ export default function WebGLStats() {
   }, []);
 
   return (
-    <section className="glass rounded-2xl p-6 border border-border mb-10 bg-muted/60">
+    <section className="glass rounded-2xl p-6 border border-border transition-colors duration-300 hover:border-primary/50">
       <div className="flex items-center gap-2 mb-4 text-primary">
         <Cpu className="size-4" />
         <h3 className="text-xs font-mono uppercase tracking-wider text-ink font-bold">
@@ -58,21 +58,21 @@ export default function WebGLStats() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-        <div className="p-3.5 rounded-xl bg-muted/60 border border-border/60">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-primary)]/50 border border-border">
           <div className="text-[10px] text-muted-foreground uppercase">GPU Device / Renderer</div>
           <div className="text-ink font-semibold truncate mt-1" title={glInfo.renderer}>
             {glInfo.renderer}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-muted/60 border border-border/60">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-primary)]/50 border border-border">
           <div className="text-[10px] text-muted-foreground uppercase">Graphics Vendor</div>
           <div className="text-ink font-semibold truncate mt-1">
             {glInfo.vendor}
           </div>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-muted/60 border border-border/60">
+        <div className="p-3.5 rounded-xl bg-[var(--bg-primary)]/50 border border-border">
           <div className="text-[10px] text-muted-foreground uppercase">Max Texture Texture Dimension</div>
           <div className="text-ink font-semibold truncate mt-1">
             {glInfo.maxTextureSize} × {glInfo.maxTextureSize} px

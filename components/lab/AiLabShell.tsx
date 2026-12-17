@@ -2,14 +2,29 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Sparkles, FileText, Activity, Users, ArrowUpRight, ShieldCheck, Zap, Lock, Hash } from 'lucide-react';
+import { FileText, Activity, Users, ArrowUpRight, ShieldCheck, Zap, Lock, Hash } from 'lucide-react';
 import ResumeAnalyzerDemo from './ResumeAnalyzerDemo';
 import { FitTrackDemo } from './FitTrackDemo';
 import MarketMatchDemo from './MarketMatchDemo';
 import TokenCounterDemo from './TokenCounterDemo';
 import PrivacyNotice from './PrivacyNotice';
+import { cn } from '@/lib/utils';
+import { focusRing, Reveal, statCard, statLabel } from '@/components/redesign/ui';
 
 type TabKey = 'resume' | 'fittrack' | 'marketmatch' | 'tokenizer';
+
+const TABS = [
+  { id: 'resume' as TabKey, name: 'RoleRadar', subtitle: 'ATS Scoring & Skill Gaps', icon: FileText, caseStudy: '/work/roleradar' },
+  { id: 'fittrack' as TabKey, name: 'FitTrack Kinematics', subtitle: 'Pose Angle & Rep Counter', icon: Activity, caseStudy: '/work/fittrack' },
+  { id: 'marketmatch' as TabKey, name: 'MarketMatch AI', subtitle: 'RFM Clustering & 2D PCA', icon: Users, caseStudy: '/work/marketmatch-ai' },
+  { id: 'tokenizer' as TabKey, name: 'Subword Tokenizer', subtitle: 'BPE Segmentation & Pricing', icon: Hash, caseStudy: '/work/roleradar' },
+];
+
+const STATS = [
+  { label: 'Inference Latency', value: 'Sub-50ms Edge Target', icon: Zap, tone: 'bg-[var(--accent-lab-bg)] text-[var(--accent-lab)]' },
+  { label: 'Zero Persistence', value: 'Ephemeral In-Memory Only', icon: ShieldCheck, tone: 'bg-[var(--accent-signal-bg)] text-[var(--accent-signal)]' },
+  { label: 'Privacy First', value: 'Client-Side Edge Sandbox', icon: Lock, tone: 'bg-primary/10 text-primary' },
+];
 
 export function AiLabShell() {
   const [activeTab, setActiveTab] = useState<TabKey>('resume');
@@ -26,101 +41,48 @@ export function AiLabShell() {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  const tabs = [
-    {
-      id: 'resume' as TabKey,
-      name: 'RoleRadar',
-      subtitle: 'ATS Scoring & Skill Gaps',
-      icon: FileText,
-      badge: 'NLP / Regex Scoring',
-      caseStudy: '/work/roleradar',
-    },
-    {
-      id: 'fittrack' as TabKey,
-      name: 'FitTrack Kinematics',
-      subtitle: 'Pose Angle & Rep Counter',
-      icon: Activity,
-      badge: 'Edge Computer Vision',
-      caseStudy: '/work/fittrack',
-    },
-    {
-      id: 'marketmatch' as TabKey,
-      name: 'MarketMatch AI',
-      subtitle: 'RFM Clustering & 2D PCA',
-      icon: Users,
-      badge: 'Unsupervised ML',
-      caseStudy: '/work/marketmatch-ai',
-    },
-    {
-      id: 'tokenizer' as TabKey,
-      name: 'Subword Tokenizer',
-      subtitle: 'BPE Segmentation & Pricing',
-      icon: Hash,
-      badge: 'Client-Side Tokenizer',
-      caseStudy: '/work/roleradar',
-    },
-  ];
-
-  const activeTabMeta = tabs.find((t) => t.id === activeTab)!;
+  const activeTabMeta = TABS.find((t) => t.id === activeTab)!;
 
   return (
-    <div className="space-y-8">
-      {/* Top Banner & Telemetry highlights */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-border/80 bg-card/60 p-4 flex items-center gap-3">
-          <div className="rounded-lg bg-[var(--accent-lab-bg)] p-2.5 text-[var(--accent-lab)]">
-            <Zap className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xs text-muted-foreground uppercase font-mono">Inference Latency</div>
-            <div className="text-lg font-bold text-foreground">Sub-50ms Edge Target</div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-border/80 bg-card/60 p-4 flex items-center gap-3">
-          <div className="rounded-lg bg-[var(--accent-signal-bg)] p-2.5 text-[var(--accent-signal)]">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xs text-muted-foreground uppercase font-mono">Zero Persistence</div>
-            <div className="text-lg font-bold text-foreground">Ephemeral In-Memory Only</div>
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-border/80 bg-card/60 p-4 flex items-center gap-3">
-          <div className="rounded-lg bg-primary/10 p-2.5 text-primary">
-            <Lock className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xs text-muted-foreground uppercase font-mono">Privacy First</div>
-            <div className="text-lg font-bold text-foreground">Client-Side Edge Sandbox</div>
-          </div>
-        </div>
+    <div className="space-y-10">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {STATS.map((s, i) => (
+          <Reveal key={s.label} delay={i * 0.06} className={`${statCard} flex items-center gap-3.5`}>
+            <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${s.tone}`}>
+              <s.icon aria-hidden className="size-5" />
+            </span>
+            <div>
+              <div className={statLabel}>{s.label}</div>
+              <div className="font-display text-lg font-bold text-ink">{s.value}</div>
+            </div>
+          </Reveal>
+        ))}
       </div>
 
-      {/* Tabs Switcher */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-border/60 pb-4">
-        <div className="flex flex-wrap gap-2">
-          {tabs.map((tab) => {
+      <div className="flex flex-col items-stretch justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
+        <div role="group" aria-label="Choose a demo" className="flex flex-wrap gap-2">
+          {TABS.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-all ${
+                className={cn(
+                  'flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-[background-color,border-color,color,transform] duration-200',
                   isActive
-                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20 ring-1 ring-primary/40'
-                    : 'bg-card text-muted-foreground hover:bg-muted hover:text-foreground border border-border/60'
-                }`}
+                    ? 'bg-primary text-primary-foreground shadow-lg shadow-black/25'
+                    : 'glass border border-border text-body hover:border-primary/50 hover:text-ink motion-safe:hover:-translate-y-0.5',
+                  focusRing,
+                )}
               >
-                <Icon className={`h-4 w-4 ${isActive ? 'text-primary-foreground' : 'text-muted-foreground'}`} />
-                <div>
-                  <div className="font-semibold leading-none">{tab.name}</div>
-                  <div className={`text-[10px] mt-1 ${isActive ? 'text-primary-foreground/80' : 'text-muted-foreground'}`}>
-                    {tab.subtitle}
-                  </div>
-                </div>
+                <Icon aria-hidden className="size-4" />
+                <span>
+                  <span className="block font-semibold leading-none">{tab.name}</span>
+                  <span className={`mt-1 block text-[10px] ${isActive ? 'text-primary-foreground/85' : 'text-muted-foreground'}`}>{tab.subtitle}</span>
+                </span>
               </button>
             );
           })}
@@ -128,22 +90,20 @@ export function AiLabShell() {
 
         <Link
           href={activeTabMeta.caseStudy}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors self-start sm:self-auto"
+          className={`group inline-flex items-center gap-1.5 self-start rounded-lg border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/20 sm:self-auto ${focusRing}`}
         >
-          <span>Deep Case Study</span>
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          Deep Case Study
+          <ArrowUpRight aria-hidden className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
 
-      {/* Active Demo Canvas */}
-      <div className="transition-opacity duration-200">
+      <Reveal key={activeTab}>
         {activeTab === 'resume' && <ResumeAnalyzerDemo />}
         {activeTab === 'fittrack' && <FitTrackDemo />}
         {activeTab === 'marketmatch' && <MarketMatchDemo />}
         {activeTab === 'tokenizer' && <TokenCounterDemo />}
-      </div>
+      </Reveal>
 
-      {/* Privacy Notice Component */}
       <PrivacyNotice />
     </div>
   );

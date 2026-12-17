@@ -1,8 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowLeft, GitBranch, Sparkles, CheckCircle2, History } from 'lucide-react';
+import { GitBranch } from 'lucide-react';
 import { ChangelogTimeline } from '@/components/changelog/ChangelogTimeline';
+import PageBackdrop from '@/components/redesign/PageBackdrop'
+import { PageHeader, Reveal, statCard, statLabel } from '@/components/redesign/ui'
 
 export const metadata: Metadata = {
   title: 'Engineering Changelog | Durgesh Dutt Sinha (Portfolio Architecture)',
@@ -18,58 +19,38 @@ export const metadata: Metadata = {
   },
 };
 
+const STATS = [
+  { value: '5 Releases', label: 'Semantic Versioning', tone: 'text-ink' },
+  { value: '100% Verified', label: 'Automated CI Suites', tone: 'text-[var(--accent-lab)]' },
+  { value: '0 CLS', label: 'Zero Layout Shift', tone: 'text-[var(--accent-signal)]' },
+];
+
 export default function ChangelogPage() {
   return (
-    <main id="main-content" className="min-h-screen bg-background text-foreground py-12 px-4 sm:px-6 lg:px-8 selection:bg-purple-500/30 selection:text-white">
-      <div className="max-w-4xl mx-auto space-y-8">
-        {/* Navigation Breadcrumb */}
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors group"
-          >
-            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            <span>Back to Main Portfolio</span>
-          </Link>
+    <main id="main-content" className="relative isolate min-h-screen bg-transparent text-ink py-16 px-4 sm:px-6 lg:px-8 selection:bg-primary/30 selection:text-ink">
+      <PageBackdrop />
+      <div className="max-w-4xl mx-auto space-y-12">
+        <PageHeader
+          kicker="Continuous Architecture Log"
+          title="Public Engineering Changelog"
+          lead="A transparent, chronological record of every architectural evolution, performance optimization, and algorithm implementation, structured by Problem, Implementation, and Quantified Result."
+          aside={
+            <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-xs text-primary">
+              <GitBranch aria-hidden className="size-3" />
+              BRANCH: V2 (ACTIVE)
+            </span>
+          }
+        />
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-mono text-primary">
-            <GitBranch className="h-3 w-3" />
-            <span>BRANCH: V2 (ACTIVE)</span>
-          </div>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} delay={i * 0.06} className={`${statCard} text-center ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}>
+              <div className={`font-display text-2xl font-black ${s.tone}`}>{s.value}</div>
+              <div className={`mt-1 ${statLabel} text-[11px]`}>{s.label}</div>
+            </Reveal>
+          ))}
         </div>
 
-        {/* Header Section */}
-        <div className="space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-lg bg-primary/10 px-3 py-1 text-xs font-semibold text-primary border border-primary/20">
-            <History className="h-3.5 w-3.5" />
-            Continuous Architecture Log
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground">
-            Public Engineering Changelog
-          </h1>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
-            A transparent, chronological record of every architectural evolution, performance optimization, and
-            algorithm implementation—structured by Problem, Implementation, and Quantified Result.
-          </p>
-        </div>
-
-        {/* Quick Highlights Banner */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div className="rounded-xl border border-border/80 bg-card p-3 text-center">
-            <div className="text-2xl font-black text-foreground">5 Releases</div>
-            <div className="text-[11px] text-muted-foreground font-mono">Semantic Versioning</div>
-          </div>
-          <div className="rounded-xl border border-border/80 bg-card p-3 text-center">
-            <div className="text-2xl font-black text-[var(--accent-lab)]">100% Verified</div>
-            <div className="text-[11px] text-muted-foreground font-mono">Automated CI Suites</div>
-          </div>
-          <div className="col-span-2 sm:col-span-1 rounded-xl border border-border/80 bg-card p-3 text-center">
-            <div className="text-2xl font-black text-[var(--accent-signal)]">0 CLS</div>
-            <div className="text-[11px] text-muted-foreground font-mono">Zero Layout Shift</div>
-          </div>
-        </div>
-
-        {/* Timeline */}
         <ChangelogTimeline />
       </div>
     </main>

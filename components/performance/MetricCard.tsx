@@ -1,6 +1,7 @@
 import React from "react";
 import { PerformanceMetric } from "@/lib/performance";
 import { CheckCircle2, AlertCircle } from "lucide-react";
+import { cardLift } from "@/components/redesign/ui";
 
 interface Props {
   metric: PerformanceMetric;
@@ -8,37 +9,29 @@ interface Props {
 
 export default function PerformanceMetricCard({ metric }: Props) {
   return (
-    <div className="glass rounded-xl p-5 border border-border hover:border-primary/40 transition-all bg-muted/60">
-      <div className="flex items-center justify-between gap-2 mb-2">
-        <span className="text-xs font-mono uppercase text-muted-foreground tracking-wider">
-          {metric.category}
-        </span>
-        {metric.evidence === 'measured' ? (
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent-lab)]">
-            <CheckCircle2 className="size-3 text-[var(--accent-lab)]" />
-            <span>Measured</span>
+    <div className={`${cardLift} flex h-full flex-col p-5`}>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{metric.category}</span>
+        {metric.evidence === "measured" ? (
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-lab)]">
+            <CheckCircle2 aria-hidden className="size-3" />
+            Measured
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[var(--accent-warm)]">
-            <AlertCircle className="size-3 text-[var(--accent-warm)]" />
-            <span>Budget {metric.target}</span>
+          <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent-warm-border)] bg-[var(--accent-warm-bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-warm)]">
+            <AlertCircle aria-hidden className="size-3" />
+            Budget {metric.target}
           </span>
         )}
       </div>
 
-      <div className="text-2xl md:text-3xl font-black text-ink tracking-tight mb-1">
-        {metric.value}
-      </div>
+      <div className="mb-1 font-display text-3xl font-black tracking-tight text-ink">{metric.value}</div>
 
-      <h4 className="text-xs font-bold text-primary mb-1.5">{metric.name}</h4>
+      <h3 className="mb-1.5 text-sm font-bold text-primary">{metric.name}</h3>
 
-      <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-        {metric.description}
-      </p>
+      <p className="mb-3 flex-1 text-xs leading-relaxed text-muted-foreground">{metric.description}</p>
 
-      <div className="text-[10px] font-mono text-muted-foreground border-t border-border/60 pt-2">
-        Source: {metric.source}
-      </div>
+      <div className="border-t border-border pt-2 font-mono text-[10px] text-muted-foreground">Source: {metric.source}</div>
     </div>
   );
 }
