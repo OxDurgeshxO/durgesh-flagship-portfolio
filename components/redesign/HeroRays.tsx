@@ -27,7 +27,12 @@ export function HeroRaysFallback() {
   )
 }
 
-export default function HeroRays({ speed, lite }: { speed: number; lite: boolean }) {
+// Render size caps. Without them the shader draws at 2x DPR even on 1x screens (2560x1440 at 720p),
+// which software-GL machines can't keep up with.
+const MAX_PIXELS = { full: 1920 * 1440, light: 1280 * 720 }
+
+/** `light` (balanced mode) caps the canvas near 720p; pass speed 0 there to draw one still frame. */
+export default function HeroRays({ speed, lite, light = false }: { speed: number; lite: boolean; light?: boolean }) {
   const [palette, setPalette] = useState<Palette | null>(null)
 
   useEffect(() => {
@@ -57,6 +62,8 @@ export default function HeroRays({ speed, lite }: { speed: number; lite: boolean
         intensity={0.7}
         bloom={0.35}
         speed={speed}
+        minPixelRatio={1}
+        maxPixelCount={light ? MAX_PIXELS.light : MAX_PIXELS.full}
       />
     </SafeWebGL>
   )

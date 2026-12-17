@@ -63,7 +63,8 @@ export default function HeroV2() {
       className="relative isolate flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--bg-primary)] px-6 pb-20 pt-28"
     >
       <div className="absolute inset-0 -z-10">
-        <HeroRays speed={reduce ? 0 : 0.6} lite={lite} />
+        {/* Balanced mode draws one still frame (speed 0 stops the shader's render loop). */}
+        <HeroRays speed={reduce || perfMode === 'balanced' ? 0 : 0.6} lite={lite} light={perfMode === 'balanced'} />
       </div>
       {/* Fades the rays into the page and keeps body text contrast stable. */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/80 to-transparent" />
