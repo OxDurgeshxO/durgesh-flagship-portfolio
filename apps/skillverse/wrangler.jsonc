@@ -1,0 +1,8 @@
+{
+  // Static assets Worker, deployed by Cloudflare Workers Builds on push to main.
+  "name": "skillverse-3d",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
