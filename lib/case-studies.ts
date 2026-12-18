@@ -53,7 +53,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     role: 'Solo Developer',
     timeline: 'July 2026 – Present',
     githubUrl: 'https://github.com/OxDurgeshxO/RoleRadar',
-    demoUrl: 'https://rolefit-2.vercel.app',
+    demoUrl: 'https://roleradar.durgeshdsinha.workers.dev',
     accent: '#a78bfa',
     overview:
       'RoleRadar checks a resume against 16 tech roles or a pasted job description, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.',
@@ -145,7 +145,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     resultsAndImpact: [
       'Scores a resume against 16 role profiles or a pasted job description.',
-      'Deployed publicly on Vercel.',
+      'Deployed publicly on Cloudflare Workers (OpenNext), with Cloudflare KV storage.',
       'CI runs lint, typecheck, tests and build.',
     ],
     limitations: [
@@ -275,7 +275,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     role: 'Lead ML Engineer & Data Architect',
     timeline: 'July 2026 – Present',
     githubUrl: 'https://github.com/OxDurgeshxO/MarketMatch-AI',
-    demoUrl: 'https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/',
+    demoUrl: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
     accent: '#f43f5e',
     overview:
       'An enterprise customer segmentation and lookalike audience platform transforming 4,000 retail records into actionable marketing cohorts using log-transformed RFM feature engineering, K-Means ($K=5$), Gaussian Mixture Models (GMM), and DBSCAN anomaly detection.',
@@ -385,7 +385,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     role: 'Creator',
     timeline: 'August 2026 - Present',
     githubUrl: 'https://github.com/OxDurgeshxO/jarvis-realtime-assistant',
-    demoUrl: 'https://oxdurgeshxo.github.io/jarvis-realtime-assistant/',
+    demoUrl: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
     accent: '#38bdf8',
     overview:
       'A voice assistant with an Iron Man style HUD. The FastAPI backend transcribes speech with Whisper, sends the text to Google Gemini and speaks the reply with Edge-TTS over WebSockets. The online demo runs the front end only.',

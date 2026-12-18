@@ -162,7 +162,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         name: 'RoleRadar',
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
-        url: 'https://rolefit-2.vercel.app',
+        url: 'https://roleradar.durgeshdsinha.workers.dev',
         description: 'AI-powered resume analysis and career intelligence platform evaluating candidates across 16 industry roles with 8-point ATS scoring.',
         author: {
           '@id': `${SITE_URL}/#person`,
@@ -173,7 +173,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         name: 'jarvis-realtime-assistant',
         operatingSystem: 'Web',
         applicationCategory: 'MultimediaApplication',
-        url: 'https://oxdurgeshxo.github.io/jarvis-realtime-assistant/',
+        url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
         description: 'Realtime AI voice assistant and Iron Man HUD powered by Gemini 2.0 Flash, Whisper STT, and WebSockets.',
         author: {
           '@id': `${SITE_URL}/#person`,
@@ -184,7 +184,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         name: 'MarketMatch-AI',
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
-        url: 'https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/',
+        url: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
         description: 'End-to-end machine learning pipeline clustering retail consumer behaviors using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.',
         author: {
           '@id': `${SITE_URL}/#person`,
