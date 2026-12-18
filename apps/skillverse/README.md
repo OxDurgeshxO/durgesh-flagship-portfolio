@@ -29,8 +29,8 @@ Interactive 3D galaxy visualization of technical skills and architectural domain
 
 ### Installation
 ```bash
-git clone https://github.com/OxDurgeshxO/skillverse-3d.git
-cd skillverse-3d
+git clone https://github.com/OxDurgeshxO/durgesh-flagship-portfolio.git
+cd durgesh-flagship-portfolio/apps/skillverse
 npm install
 npm run dev
 ```
