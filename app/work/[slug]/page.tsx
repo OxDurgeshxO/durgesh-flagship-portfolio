@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!caseStudy) {
     return { title: "Case Study Not Found" };
   }
+  // fitness-platform is an alias of fittrack. Images come from scripts/generate-og-cards.mjs
+  const ogImage = `/images/og/${slug === 'fitness-platform' ? 'fittrack' : slug}.png`;
   return {
     title: `${caseStudy.title} — Deep Engineering Case Study | Durgesh Dutt Sinha`,
     alternates: {
@@ -43,9 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: 'Durgesh Dutt Sinha Flagship Portfolio',
       images: [
         {
-          url: '/og-image.png',
-          width: 1200,
-          height: 630,
+          url: ogImage,
+          width: 2400,
+          height: 1260,
           alt: caseStudy.title,
         },
       ],
@@ -55,7 +57,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: 'summary_large_image',
       title: `${caseStudy.title} — Technical Case Study`,
       description: caseStudy.overview,
-      images: ['/og-image.png'],
+      images: [ogImage],
     },
   };
 }

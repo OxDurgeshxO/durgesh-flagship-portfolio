@@ -50,4 +50,19 @@ test('Required Public Assets Verification', async (t) => {
     const stats = fs.statSync(ogPath);
     assert.ok(stats.size > 1000, 'og-image.png must not be empty');
   });
+
+  await t.test('Every case study and the resume have their own 2400x1260 PNG preview', () => {
+    const source = fs.readFileSync(path.join(ROOT_DIR, 'lib/case-studies.ts'), 'utf8');
+    const slugs = [...source.matchAll(/^  slug: '([^']+)'|^    slug: '([^']+)'/gm)]
+      .map((m) => m[1] ?? m[2])
+      .filter((slug) => slug !== 'fitness-platform'); // alias, shares the fittrack card
+    assert.ok(slugs.length >= 5, `expected at least 5 case studies, found ${slugs.length}`);
+    for (const slug of ['resume', ...slugs]) {
+      const file = path.join(ROOT_DIR, 'public/images/og', `${slug}.png`);
+      assert.ok(fs.existsSync(file), `${slug}.png is missing: run node scripts/generate-og-cards.mjs`);
+      const png = fs.readFileSync(file);
+      assert.equal(png.toString('latin1', 1, 4), 'PNG', `${slug}.png must be a PNG (LinkedIn ignores SVG)`);
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2400, 1260], `${slug}.png size`);
+    }
+  });
 });
