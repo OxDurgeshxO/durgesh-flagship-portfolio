@@ -45,7 +45,7 @@ export const TOP_5_CURATED_METADATA: Record<string, {
     category: 'Customer Analytics & Recommenders',
     description: 'End-to-end Machine Learning pipeline using K-Means and DBSCAN clustering with a Nearest Neighbors recommendation engine for retail customer targeting.',
     highlights: ['K-Means & DBSCAN', 'Nearest Neighbors', 'Targeted Marketing'],
-    live_url: 'https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/',
+    live_url: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
     language: 'Python',
   },
   'bank-churn-prediction-studio': {
@@ -61,7 +61,7 @@ export const TOP_5_CURATED_METADATA: Record<string, {
     category: 'Realtime AI Voice & WebSocket Systems',
     description: 'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 2.0 Flash, Edge-TTS & Whisper STT — built with FastAPI, WebSockets, React & TypeScript.',
     highlights: ['Gemini 2.0 Flash', 'Whisper STT', 'WebSockets HUD'],
-    live_url: 'https://oxdurgeshxo.github.io/jarvis-realtime-assistant/',
+    live_url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
     language: 'TypeScript',
   },
   'CNN-STREAMLIT': {
@@ -77,7 +77,7 @@ export const TOP_5_CURATED_METADATA: Record<string, {
     category: 'Full Stack & Career Tech',
     description: 'Rule-based resume analyzer that matches resumes to 16 tech roles and shows missing skills. Built with Next.js 16, TypeScript, Drizzle ORM and Tailwind CSS v4.',
     highlights: ['Next.js 16', 'Drizzle ORM', 'Tailwind CSS v4'],
-    live_url: 'https://rolefit-2.vercel.app',
+    live_url: 'https://roleradar.durgeshdsinha.workers.dev',
     language: 'TypeScript',
   },
 }
@@ -95,7 +95,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     updated_at: '2026-08-02',
     category: 'Customer Analytics & Recommenders',
     highlights: ['K-Means & DBSCAN', 'Nearest Neighbors', 'Targeted Marketing'],
-    live_url: 'https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/',
+    live_url: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
   },
   {
     id: 102,
@@ -123,7 +123,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     updated_at: '2026-09-10',
     category: 'Realtime AI Voice & WebSocket Systems',
     highlights: ['Gemini 2.0 Flash', 'Whisper STT', 'WebSockets HUD'],
-    live_url: 'https://oxdurgeshxo.github.io/jarvis-realtime-assistant/',
+    live_url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
   },
   {
     id: 104,
@@ -151,7 +151,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     updated_at: '2026-09-10',
     category: 'Full Stack & Career Tech',
     highlights: ['Next.js 16', 'Drizzle ORM', 'Tailwind CSS v4'],
-    live_url: 'https://rolefit-2.vercel.app',
+    live_url: 'https://roleradar.durgeshdsinha.workers.dev',
   },
 ]
 

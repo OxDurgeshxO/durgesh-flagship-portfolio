@@ -4,7 +4,7 @@ slug: roleradar
 name: RoleRadar
 status: live  # demo URL returned HTTP 200 on 2026-12-10
 repo_url: https://github.com/OxDurgeshxO/RoleRadar
-demo_url: https://rolefit-2.vercel.app
+demo_url: https://roleradar.durgeshdsinha.workers.dev
 
 problem: Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.
 users: Students and job seekers applying for tech roles.

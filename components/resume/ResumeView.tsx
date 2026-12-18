@@ -99,7 +99,7 @@ export default function ResumeView() {
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/jarvis-realtime-assistant" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
                   <span aria-hidden="true">|</span>
-                  <a href="https://oxdurgeshxo.github.io/jarvis-realtime-assistant/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+                  <a href="https://jarvis-assistant.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
@@ -107,7 +107,7 @@ export default function ResumeView() {
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.</li>
-                <li>Set up GitHub Actions to run pytest on the Python backend and deploy the React front end to GitHub Pages.</li>
+                <li>Set up GitHub Actions to run pytest on the Python backend and build the React front end; the front end is hosted on Cloudflare Workers.</li>
               </ul>
             </div>
 
@@ -120,7 +120,7 @@ export default function ResumeView() {
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/RoleRadar" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
                   <span aria-hidden="true">|</span>
-                  <a href="https://rolefit-2.vercel.app" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+                  <a href="https://roleradar.durgeshdsinha.workers.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
@@ -141,7 +141,7 @@ export default function ResumeView() {
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/MarketMatch-AI" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
                   <span aria-hidden="true">|</span>
-                  <a href="https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+                  <a href="https://marketmatch-ai.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
@@ -162,7 +162,7 @@ export default function ResumeView() {
                 <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
                   <a href="https://github.com/OxDurgeshxO/CNN-STREAMLIT" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
                   <span aria-hidden="true">|</span>
-                  <a href="https://cnn-app-dmfd7b76fxyrnvrhzpkgay.streamlit.app/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+                  <a href="https://cnn-fashion-classifier.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">

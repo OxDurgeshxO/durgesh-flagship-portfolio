@@ -198,7 +198,7 @@ export default function MarketMatchDemo() {
               </span>
             </div>
             <a
-              href="https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/"
+              href="https://marketmatch-ai.durgeshdsinha.workers.dev/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:text-ink underline"

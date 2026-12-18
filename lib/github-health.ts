@@ -113,7 +113,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     highlights: [
       'Rule-based skill matching across 16 role profiles',
       'In-memory fallback when the database is unreachable',
-      'Live production deployment on Vercel',
+      'Live on Cloudflare Workers with KV-backed storage',
     ],
   },
   {
@@ -173,7 +173,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     highlights: [
       'Whisper, Gemini and Edge-TTS voice pipeline over WebSockets',
       'Web Audio API interactive dynamic HUD visualizer',
-      'Live deployed on GitHub Pages with public repository',
+      'Frontend live on Cloudflare Workers with public repository',
     ],
   },
   {

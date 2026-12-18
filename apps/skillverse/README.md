@@ -2,7 +2,7 @@
 
 Interactive 3D galaxy visualization of technical skills and architectural domains built with **Three.js** and modern WebGL.
 
-🔗 **Live Demo:** [https://oxdurgeshxo.github.io/skillverse-3d/](https://oxdurgeshxo.github.io/skillverse-3d/)
+🔗 **Live Demo:** [https://skillverse-3d.durgeshdsinha.workers.dev/](https://skillverse-3d.durgeshdsinha.workers.dev/)
 
 ---
 

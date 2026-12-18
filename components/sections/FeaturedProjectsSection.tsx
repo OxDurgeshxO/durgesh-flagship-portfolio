@@ -58,7 +58,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     accent: "#a78bfa",
     icon: Trophy,
     githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
-    demoUrl: "https://rolefit-2.vercel.app",
+    demoUrl: "https://roleradar.durgeshdsinha.workers.dev",
     limitation: "Scanned image resumes require external OCR preprocessing before evaluation.",
     architecture: [
       "Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.",
@@ -86,7 +86,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     accent: "#38bdf8",
     icon: Mic,
     githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",
-    demoUrl: "https://oxdurgeshxo.github.io/jarvis-realtime-assistant/",
+    demoUrl: "https://jarvis-assistant.durgeshdsinha.workers.dev/",
     limitation: "The voice pipeline is turn-based, and the online demo does not run the Python backend.",
     architecture: [
       "React client: records microphone input and draws an audio-reactive HUD.",
@@ -114,7 +114,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     accent: "#f43f5e",
     icon: ShoppingBag,
     githubUrl: "https://github.com/OxDurgeshxO/MarketMatch-AI",
-    demoUrl: "https://oxdurgeshxo-marketmatch-ai-app-y8ysbm.streamlit.app/",
+    demoUrl: "https://marketmatch-ai.durgeshdsinha.workers.dev/",
     limitation: "Very large datasets (>100,000 rows) can experience memory slowdowns on free cloud tiers.",
     architecture: [
       "Dual Unsupervised Pipeline: Employs K-Means with Silhouette scoring alongside DBSCAN for noise anomaly removal.",
@@ -123,7 +123,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     impact: [
       "Validated 4 distinct high-converting customer personas on retail benchmark data.",
-      "Interactive cloud dashboard live with zero infrastructure hosting cost on Streamlit Cloud.",
+      "Interactive cloud dashboard runs fully in the browser (stlite) on Cloudflare Workers, with zero hosting cost.",
       "Real-time ingestion and instant clustering upon CSV file upload.",
     ],
   },

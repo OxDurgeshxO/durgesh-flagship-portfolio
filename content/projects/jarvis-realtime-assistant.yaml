@@ -2,9 +2,9 @@
 # Evidence: github.com/OxDurgeshxO/jarvis-realtime-assistant @ a77fda2, checked 2026-12-10.
 slug: jarvis-realtime-assistant
 name: Jarvis Realtime Assistant
-status: demo live (frontend only)  # GitHub Pages returned HTTP 200 on 2026-12-10; the Python backend is not deployed
+status: demo live (frontend only)  # Cloudflare Workers returned HTTP 200 on 2026-12-18; the Python backend is not deployed
 repo_url: https://github.com/OxDurgeshxO/jarvis-realtime-assistant
-demo_url: https://oxdurgeshxo.github.io/jarvis-realtime-assistant/
+demo_url: https://jarvis-assistant.durgeshdsinha.workers.dev/
 
 problem: Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.
 users: TODO - no stated audience in the repo. Likely developers and people who want a voice assistant in the browser.
@@ -42,7 +42,7 @@ do_not_claim:
 copy:
   resume_bullets:
     - Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.
-    - Set up GitHub Actions to run pytest on the Python backend and deploy the React front end to GitHub Pages.
+    - Set up GitHub Actions to run pytest on the Python backend and build the React front end; the front end is hosted on Cloudflare Workers.
   portfolio_card: >-
     Jarvis is a voice assistant you can talk to. The Python backend transcribes speech
     with Whisper, sends the text to Google Gemini and reads the answer aloud with
