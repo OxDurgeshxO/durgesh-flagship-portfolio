@@ -9,6 +9,19 @@
 [![Tests Passing](https://img.shields.io/badge/Tests-42%20Unit%20%7C%2082%20Playwright-emerald?style=for-the-badge&logo=githubactions&logoColor=white)](docs/testing.md)
 
 > 🚀 **Live Production Deployment**: **[https://durgesh-portfolio.pages.dev](https://durgesh-portfolio.pages.dev/)**  
+
+### Live project demos
+
+| Project | Live demo |
+| :--- | :--- |
+| RoleRadar | [roleradar.durgeshdsinha.workers.dev](https://roleradar.durgeshdsinha.workers.dev) |
+| TrendSprout | [trendsprout.durgeshdsinha.workers.dev](https://trendsprout.durgeshdsinha.workers.dev) |
+| J.A.R.V.I.S. | [jarvis-assistant.durgeshdsinha.workers.dev](https://jarvis-assistant.durgeshdsinha.workers.dev/) |
+| Skillverse 3D (`apps/skillverse`) | [skillverse-3d.durgeshdsinha.workers.dev](https://skillverse-3d.durgeshdsinha.workers.dev/) |
+| AI Fitness Coach | [fitness-coach.durgeshdsinha.workers.dev](https://fitness-coach.durgeshdsinha.workers.dev/) |
+| CNN Fashion Classifier | [cnn-fashion-classifier.durgeshdsinha.workers.dev](https://cnn-fashion-classifier.durgeshdsinha.workers.dev/) |
+| MarketMatch-AI | [marketmatch-ai.durgeshdsinha.workers.dev](https://marketmatch-ai.durgeshdsinha.workers.dev/) |
+| Bank Churn Prediction Studio | [Streamlit app](https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/) |
 > ⚡ Engineered for **Cloudflare Pages Anycast CDN** with sub-second global edge delivery, interactive WebGL shaders, client-side computer vision kinematics, and 0-WebGL graceful fallbacks.  
 > 📖 **Deep Technical Case Study**: Read the 3D GPU optimization analysis in [docs/CASE_STUDY_3D_CYBERBOT.md](docs/CASE_STUDY_3D_CYBERBOT.md) for WebGL shader pipeline design, batched buffer geometries, and zero-idle battery savings.
 
