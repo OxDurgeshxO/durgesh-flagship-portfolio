@@ -8,7 +8,7 @@ import ArchitectureDiagram from "@/components/case-study/ArchitectureDiagram";
 import MetricCard from "@/components/case-study/MetricCard";
 import TechnologyTags from "@/components/case-study/TechnologyTags";
 import CaseStudyActions from "@/components/case-study/CaseStudyActions";
-import { Target, Layers, ShieldCheck, AlertTriangle, TrendingUp, Cpu, RefreshCw, Compass, ArrowLeft, ArrowRight, Gauge } from "lucide-react";
+import { Target, Layers, ShieldCheck, AlertTriangle, TrendingUp, Cpu, RefreshCw, Compass, ArrowLeft, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import PageBackdrop from '@/components/redesign/PageBackdrop'
 import { card, cardLift, focusRing } from '@/components/redesign/ui'
@@ -277,14 +277,6 @@ export default async function CaseStudyPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-
-        {/* Telemetry & Benchmark Environment Callout */}
-        <div className="p-4 rounded-xl bg-primary/10 border border-primary/30 mb-8 flex items-start gap-3">
-          <Gauge className="size-4 text-primary mt-0.5 shrink-0" />
-          <div className="text-xs text-body leading-relaxed">
-            <span className="font-semibold text-ink">Measurement Environment &amp; Telemetry:</span> Evaluated on Cloudflare global edge network, modern Web Workers, and NVIDIA V100 GPU inference runner with sub-100ms response targets.
           </div>
         </div>
 
