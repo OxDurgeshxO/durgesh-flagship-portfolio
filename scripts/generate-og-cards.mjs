@@ -110,7 +110,7 @@ const CARDS = [
     bg: '#3b1c5a', ink: '#ffffff', art: clusters(),
   },
   {
-    slug: 'cnn-streamlit', title: 'Fashion classifier', line: 'A PyTorch CNN that names clothes from small&nbsp;images',
+    slug: 'cnn-streamlit', title: 'Fashion classifier', line: 'Names clothes in photos with a neural&nbsp;network',
     bg: '#14532d', ink: '#ffffff', art: garment(),
   },
 ];
