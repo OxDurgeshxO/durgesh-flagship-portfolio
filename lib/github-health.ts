@@ -230,7 +230,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       architectureType: 'TensorFlow/Keras CNN + Streamlit (stlite) Web App',
     },
     highlights: [
-      '91.4% test accuracy on 10,000 unseen test images',
+      '89.3% test accuracy on 10,000 unseen test images',
       'Interactive confidence probability distribution charts',
       'Verified open-source repository with reproduction steps',
     ],

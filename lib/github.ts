@@ -67,9 +67,9 @@ export const TOP_5_CURATED_METADATA: Record<string, {
   'CNN-STREAMLIT': {
     priority: 4,
     category: 'Computer Vision & Deep Learning',
-    description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion MNIST with 91.4% accuracy and interactive real-time Streamlit image classifier.',
-    highlights: ['CNN / TensorFlow-Keras', '91.4% Accuracy', 'In-Browser Inference'],
-    live_url: null,
+    description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion MNIST with 89.3% accuracy and interactive real-time Streamlit image classifier.',
+    highlights: ['CNN / TensorFlow-Keras', '89.3% Accuracy', 'In-Browser Inference'],
+    live_url: 'https://cnn-fashion-classifier.durgeshdsinha.workers.dev/',
     language: 'Python',
   },
   'RoleRadar': {
@@ -119,7 +119,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     forks_count: 0,
     language: 'TypeScript',
     html_url: `https://github.com/${USERNAME}/jarvis-realtime-assistant`,
-    topics: ['gemini-2-flash', 'whisper', 'websockets', 'voice-assistant', 'fastapi'],
+    topics: ['gemini-3-8-flash', 'gemini-live', 'whisper', 'websockets', 'voice-assistant', 'fastapi'],
     updated_at: '2026-09-10',
     category: 'Realtime AI Voice & WebSocket Systems',
     highlights: ['Gemini 3.8 Flash', 'Whisper STT', 'WebSockets HUD'],
@@ -136,8 +136,8 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     topics: ['deep-learning', 'cnn', 'tensorflow', 'computer-vision'],
     updated_at: '2026-07-25',
     category: 'Computer Vision & Deep Learning',
-    highlights: ['CNN / TensorFlow-Keras', '91.4% Accuracy', 'In-Browser Inference'],
-    live_url: null,
+    highlights: ['CNN / TensorFlow-Keras', '89.3% Accuracy', 'In-Browser Inference'],
+    live_url: 'https://cnn-fashion-classifier.durgeshdsinha.workers.dev/',
   },
   {
     id: 105,

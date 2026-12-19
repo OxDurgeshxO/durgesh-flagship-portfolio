@@ -479,7 +479,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     demoUrl: 'https://cnn-fashion-classifier.durgeshdsinha.workers.dev',
     accent: '#ec4899',
     overview:
-      'A deep learning Convolutional Neural Network (CNN) built with TensorFlow/Keras and trained on the Fashion-MNIST dataset, achieving ~91.4% test accuracy. The Streamlit classifier runs fully in the browser (stlite on Cloudflare Workers) using a pure NumPy forward pass.',
+      'A deep learning Convolutional Neural Network (CNN) built with TensorFlow/Keras and trained on the Fashion-MNIST dataset, achieving 89.3% test accuracy. The Streamlit classifier runs fully in the browser (stlite on Cloudflare Workers) using a pure NumPy forward pass.',
     problem:
       'Traditional machine learning classifiers struggle with image pixel data due to lack of spatial invariance and inability to capture hierarchical edge features. Deep learning models often remain locked in notebooks without an accessible interactive interface for non-technical verification.',
     targetUsers: [
@@ -488,7 +488,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'ML engineers exploring framework-free model inference in the browser',
     ],
     metrics: [
-      { label: 'Accuracy', value: '91.4%', detail: 'Test accuracy on Fashion-MNIST dataset' },
+      { label: 'Accuracy', value: '89.3%', detail: 'Test accuracy on Fashion-MNIST dataset' },
       { label: 'Classes', value: '10 Categories', detail: 'Shirts, Shoes, Bags, Coats, Dresses' },
       { label: 'Latency', value: '< 45ms', detail: 'CPU inference per single grayscale image' },
       { label: 'Architecture', value: '2x Conv2D + Pool', detail: 'Dropout regularization preventing overfitting' },
@@ -543,7 +543,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'Local CPU Execution: Inference runs in-memory without sending images to any external third-party API.',
     ],
     resultsAndImpact: [
-      '91.4% test accuracy on test set of 10,000 unseen apparel images.',
+      '89.3% test accuracy on test set of 10,000 unseen apparel images.',
       'Interactive UI enabling real-time testing of custom user images.',
     ],
     limitations: [
