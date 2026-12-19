@@ -23,7 +23,7 @@ const PROOF_ITEMS: ProofItem[] = [
   {
     icon: Code2,
     label: 'Main Technologies',
-    value: 'Next.js · TS · PyTorch',
+    value: 'Next.js · TS · Python',
   },
   {
     icon: Globe,

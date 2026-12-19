@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     'Realtime voice assistant developer',
     'Durgesh Dutt Sinha',
     'RoleRadar',
-    'PyTorch',
+    'TensorFlow',
     'Three.js',
   ],
   authors: [{ name: 'Durgesh Dutt Sinha', url: 'https://github.com/OxDurgeshxO' }],
