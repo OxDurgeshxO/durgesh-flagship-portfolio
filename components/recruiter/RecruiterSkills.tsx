@@ -6,7 +6,7 @@ import { card, Reveal, SectionHeading } from "@/components/redesign/ui";
 const SKILL_CATEGORIES = [
   {
     name: "AI & Machine Learning Engineering",
-    skills: ["Autonomous AI Agents", "LLM Pipelines & Prompt Engineering", "Deep Learning & CNNs", "Scikit-Learn (K-Means, GMM, DBSCAN)", "MediaPipe Computer Vision", "PyTorch"],
+    skills: ["Autonomous AI Agents", "LLM Pipelines & Prompt Engineering", "Deep Learning & CNNs", "Scikit-Learn (K-Means, GMM, DBSCAN)", "MediaPipe Computer Vision", "TensorFlow/Keras"],
   },
   {
     name: "Full-Stack & Systems Architecture",

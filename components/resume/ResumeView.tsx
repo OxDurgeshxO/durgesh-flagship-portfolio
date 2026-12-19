@@ -61,7 +61,7 @@ export default function ResumeView() {
         {/* Professional Summary */}
         <ResumeSection title="Professional Summary">
           <p className="leading-snug text-xs sm:text-[12px] text-slate-800">
-            Results-driven <strong className="font-semibold text-slate-950">AI/ML Engineer & Full-Stack Developer</strong> with practical experience building and deploying intelligent web applications, computer vision tools, and machine learning pipelines. Creator of open-source projects including real-time multimodal voice assistants, e-commerce customer segmentation systems, and deep learning image classifiers. Proficient in Python, TypeScript, React, Next.js, FastAPI, and PyTorch, with a track record of delivering clean architectures from concept to live production.
+            Results-driven <strong className="font-semibold text-slate-950">AI/ML Engineer & Full-Stack Developer</strong> with practical experience building and deploying intelligent web applications, computer vision tools, and machine learning pipelines. Creator of open-source projects including real-time multimodal voice assistants, e-commerce customer segmentation systems, and deep learning image classifiers. Proficient in Python, TypeScript, React, Next.js, FastAPI, and TensorFlow/Keras, with a track record of delivering clean architectures from concept to live production.
           </p>
         </ResumeSection>
 
@@ -74,7 +74,7 @@ export default function ResumeView() {
             </div>
             <div>
               <span className="font-bold text-slate-950">AI & Machine Learning: </span>
-              <span className="text-slate-800">TensorFlow/Keras, PyTorch, Scikit-Learn, Computer Vision (MediaPipe, CNN), Whisper STT, Gemini API, Pandas, NumPy, K-Means, DBSCAN</span>
+              <span className="text-slate-800">TensorFlow/Keras, Scikit-Learn, Computer Vision (MediaPipe, CNN), Whisper STT, Gemini API, Pandas, NumPy, K-Means, DBSCAN</span>
             </div>
             <div>
               <span className="font-bold text-slate-950">Full-Stack & Backend: </span>

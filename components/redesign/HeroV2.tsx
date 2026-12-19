@@ -112,7 +112,7 @@ export default function HeroV2() {
 
         <motion.p {...rise(3)} className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-body sm:text-lg">
           I design and ship AI applications, ML systems and fast, accessible web experiences, from
-          PyTorch models to realtime voice and vision agents.
+          TensorFlow models to realtime voice and vision agents.
         </motion.p>
 
         <motion.div {...rise(4)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
