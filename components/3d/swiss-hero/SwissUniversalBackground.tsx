@@ -97,7 +97,7 @@ export function SwissUniversalBackground() {
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none print:hidden"
       aria-hidden="true"
     >
       {/* 3D WebGL Studio Cyclorama */}
