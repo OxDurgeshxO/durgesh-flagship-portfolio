@@ -468,7 +468,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   'cnn-streamlit': {
     slug: 'cnn-streamlit',
-    contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST with data augmentation and dropout, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
+    contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
     title: 'CNN-STREAMLIT',
     tagline: 'Deep Learning Convolutional Neural Network Image Classifier',
     category: 'Computer Vision & Deep Learning',
@@ -491,7 +491,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { label: 'Accuracy', value: '89.3%', detail: 'Test accuracy on Fashion-MNIST dataset' },
       { label: 'Classes', value: '10 Categories', detail: 'Shirts, Shoes, Bags, Coats, Dresses' },
       { label: 'Latency', value: '< 45ms', detail: 'CPU inference per single grayscale image' },
-      { label: 'Architecture', value: '2x Conv2D + Pool', detail: 'Dropout regularization preventing overfitting' },
+      { label: 'Architecture', value: '2x Conv2D + Pool', detail: '121,930 parameters with a 64-unit dense layer' },
     ],
     technologies: [
       { name: 'Python 3.10', category: 'Language' },
@@ -499,16 +499,16 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { name: 'stlite (Pyodide)', category: 'In-Browser Runtime' },
       { name: 'Streamlit', category: 'Web App' },
       { name: 'PIL & NumPy', category: 'Image Processing' },
-      { name: 'Matplotlib', category: 'Model Analytics' },
+      { name: 'Plotly', category: 'Prediction Charts' },
     ],
     architecture: {
       summary:
-        'A multi-layer convolutional neural network architecture featuring Conv2D filters, ReLU activation and Max Pooling feeding a dense classification head, with Dropout(0.5) and data augmentation during training.',
+        'A multi-layer convolutional neural network architecture featuring Conv2D filters, ReLU activation and Max Pooling feeding a dense classification head.',
       nodes: [
         { name: 'Input Normalizer', type: 'service', description: 'Resizes, converts to grayscale, and normalizes pixel values to [0, 1].' },
         { name: 'Conv Block 1', type: 'engine', description: 'Conv2D (1->32 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
         { name: 'Conv Block 2', type: 'engine', description: 'Conv2D (32->64 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
-        { name: 'Dense Classifier', type: 'engine', description: 'Flatten (1600) + Dense(64, ReLU) + Dense(10, softmax); Dropout(0.5) is applied only during training.' },
+        { name: 'Dense Classifier', type: 'engine', description: 'Flatten (1600) + Dense(64, ReLU) + Dense(10, softmax).' },
         { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser; users upload a clothing photo or pick a sample image for live predictions.' },
       ],
       dataFlowSteps: [
@@ -517,9 +517,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         'The 28x28 array is passed through a NumPy re-implementation of the trained Keras forward pass (weights from model_weights.npz).',
         'Conv2D layers extract hierarchical edges, textures, and apparel shape contours.',
         'Softmax layer calculates confidence distribution across all 10 target categories.',
-        'Streamlit interface renders top-3 predictions with visual confidence percentage bars.',
+        'Streamlit interface shows the predicted class and a bar chart of confidence for all 10 categories.',
       ],
-      diagramAscii: '[Image Upload] -> [28x28 Grayscale] -> [Conv2D Block 1] -> [Conv2D Block 2] -> [Dense Classifier] -> [Softmax Top-3 Predictions]',
+      diagramAscii: '[Image Upload] -> [28x28 Grayscale] -> [Conv2D Block 1] -> [Conv2D Block 2] -> [Dense Classifier] -> [Softmax over 10 Classes]',
     },
     tradeoffs: [
       {
@@ -536,8 +536,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     failureHandling: [
-      'Dynamic Channel Conversion: Handles RGB, RGBA, and CMYK image uploads by automatically stripping alpha channels and converting to single-channel luminance.',
-      'Out-of-Bounds Resizing: Uses anti-aliased bicubic interpolation to preserve shape integrity when downsampling high-res images.',
+      'Dynamic Channel Conversion: Handles RGB, RGBA, and CMYK image uploads by compositing transparency onto white and converting to single-channel luminance.',
+      'Out-of-Bounds Resizing: Uses anti-aliased Lanczos resampling to preserve shape integrity when downsampling high-res images.',
     ],
     securityPrivacy: [
       'Local CPU Execution: Inference runs in-memory without sending images to any external third-party API.',
