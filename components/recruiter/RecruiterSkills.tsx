@@ -14,7 +14,7 @@ const SKILL_CATEGORIES = [
   },
   {
     name: "Cloud, DevOps & Tooling",
-    skills: ["AWS Cloud Foundations", "Cloudflare Pages & Edge Anycast", "Docker & DevContainers", "Git / GitHub Actions CI", "REST & WebSocket APIs", "Vite & Turbopack"],
+    skills: ["AWS Cloud Foundations", "Cloudflare Workers & Pages", "Docker & DevContainers", "Git / GitHub Actions CI", "REST & WebSocket APIs", "Vite & Turbopack"],
   },
 ];
 
