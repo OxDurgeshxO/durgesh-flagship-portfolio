@@ -74,7 +74,7 @@ export default function ResumeView() {
             </div>
             <div>
               <span className="font-bold text-slate-950">AI & Machine Learning: </span>
-              <span className="text-slate-800">PyTorch, Scikit-Learn, Computer Vision (MediaPipe, CNN), Whisper STT, Gemini API, Pandas, NumPy, K-Means, DBSCAN</span>
+              <span className="text-slate-800">TensorFlow/Keras, PyTorch, Scikit-Learn, Computer Vision (MediaPipe, CNN), Whisper STT, Gemini API, Pandas, NumPy, K-Means, DBSCAN</span>
             </div>
             <div>
               <span className="font-bold text-slate-950">Full-Stack & Backend: </span>
@@ -82,7 +82,7 @@ export default function ResumeView() {
             </div>
             <div>
               <span className="font-bold text-slate-950">Cloud, Database & Tools: </span>
-              <span className="text-slate-800">PostgreSQL (Neon), Drizzle ORM, Docker, Cloudflare Pages, Git & GitHub, AWS Educate</span>
+              <span className="text-slate-800">PostgreSQL (Neon), Drizzle ORM, Docker, Cloudflare Workers &amp; Pages, Git &amp; GitHub, AWS Educate</span>
             </div>
           </div>
         </ResumeSection>
@@ -103,7 +103,7 @@ export default function ResumeView() {
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI | Python | WebSockets | React | TypeScript | Whisper STT | Gemini 2.0 Flash | Edge-TTS
+                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI | Python | WebSockets | React | TypeScript | Whisper STT | Gemini 3.8 Flash + Live | Edge-TTS
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.</li>
@@ -166,10 +166,10 @@ export default function ResumeView() {
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> PyTorch | Python | Streamlit | Computer Vision | NumPy
+                <span className="font-semibold text-slate-900">Tech Stack:</span> TensorFlow/Keras | Python | Streamlit | Computer Vision | NumPy
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Trained a custom multi-layer CNN in PyTorch on Fashion-MNIST dataset, achieving 89.3% test accuracy with dropout regularization.</li>
+                <li>Trained a custom multi-layer CNN in TensorFlow/Keras on the Fashion-MNIST dataset, achieving 89.3% test accuracy with dropout regularization.</li>
                 <li>Deployed the Streamlit app to run fully in the browser (stlite on Cloudflare Workers), letting users upload clothing images and get real-time predictions.</li>
               </ul>
             </div>

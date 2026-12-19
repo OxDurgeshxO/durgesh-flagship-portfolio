@@ -76,7 +76,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { name: 'Drizzle ORM', category: 'Database Layer' },
       { name: 'PostgreSQL (Neon)', category: 'Database' },
       { name: 'Tailwind CSS v4', category: 'Styling' },
-      { name: 'pdf-parse & mammoth', category: 'Document Ingestion' },
+      { name: 'unpdf & mammoth', category: 'Document Ingestion' },
     ],
     architecture: {
       summary:
@@ -154,7 +154,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     futureRoadmap: [
       'Direct PDF export with ATS-validated single-column typography templates.',
-      'Live Gemini 2.0 Flash voice interview simulation based on generated skill gaps.',
+      'Gemini Live voice interview simulation based on generated skill gaps.',
     ],
   },
 
@@ -377,9 +377,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   'jarvis-realtime-assistant': {
     slug: 'jarvis-realtime-assistant',
-    contribution: "Engineered FastAPI WebSocket backend streaming audio with Gemini 2.0 Flash, Edge-TTS synthesis pipeline, and React Web Audio visualizer HUD.",
+    contribution: "Engineered FastAPI WebSocket backend streaming audio with Gemini 3.8 Flash, Edge-TTS synthesis pipeline, and React Web Audio visualizer HUD.",
     title: 'jarvis-realtime-assistant',
-    tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 2.0 Flash',
+    tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 3.8 Flash',
     category: 'Realtime AI Voice & WebSocket Systems',
     badge: 'Voice Assistant',
     role: 'Creator',
@@ -405,7 +405,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { name: 'FastAPI', category: 'Backend Engine' },
       { name: 'Python 3.11', category: 'Backend Language' },
       { name: 'WebSockets', category: 'Realtime Protocol' },
-      { name: 'Gemini 2.0 Flash', category: 'Frontier AI' },
+      { name: 'Gemini 3.8 Flash', category: 'Frontier AI' },
       { name: 'Whisper STT', category: 'Speech-to-Text' },
       { name: 'Edge-TTS', category: 'Speech Synthesis' },
       { name: 'React & TypeScript', category: 'Frontend Client' },
@@ -468,24 +468,24 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   'cnn-streamlit': {
     slug: 'cnn-streamlit',
-    contribution: "Trained custom PyTorch CNN architecture on Fashion-MNIST dataset with data augmentations, built Streamlit inference app, and documented evaluation results.",
+    contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST with data augmentation and dropout, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
     title: 'CNN-STREAMLIT',
     tagline: 'Deep Learning Convolutional Neural Network Image Classifier',
     category: 'Computer Vision & Deep Learning',
-    badge: 'PyTorch Vision',
+    badge: 'TensorFlow/Keras Vision',
     role: 'Deep Learning Engineer',
     timeline: 'July 2026 - Present',
     githubUrl: 'https://github.com/OxDurgeshxO/CNN-STREAMLIT',
-    demoUrl: undefined,
+    demoUrl: 'https://cnn-fashion-classifier.durgeshdsinha.workers.dev',
     accent: '#ec4899',
     overview:
-      'A deep learning Convolutional Neural Network (CNN) built with PyTorch and trained on the Fashion-MNIST dataset, achieving 89.3% test classification accuracy with an interactive real-time Streamlit image classifier interface.',
+      'A deep learning Convolutional Neural Network (CNN) built with TensorFlow/Keras and trained on the Fashion-MNIST dataset, achieving 89.3% test accuracy. The Streamlit classifier runs fully in the browser (stlite on Cloudflare Workers) using a pure NumPy forward pass.',
     problem:
       'Traditional machine learning classifiers struggle with image pixel data due to lack of spatial invariance and inability to capture hierarchical edge features. Deep learning models often remain locked in notebooks without an accessible interactive interface for non-technical verification.',
     targetUsers: [
       'Computer vision students and researchers studying CNN architecture design',
       'Retail catalog managers categorizing fashion apparel imagery automatically',
-      'ML engineers evaluating PyTorch model inference speed on CPU runtimes',
+      'ML engineers exploring framework-free model inference in the browser',
     ],
     metrics: [
       { label: 'Accuracy', value: '89.3%', detail: 'Test accuracy on Fashion-MNIST dataset' },
@@ -495,26 +495,26 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     technologies: [
       { name: 'Python 3.10', category: 'Language' },
-      { name: 'PyTorch', category: 'Deep Learning' },
-      { name: 'Torchvision', category: 'Computer Vision' },
+      { name: 'TensorFlow / Keras', category: 'Deep Learning' },
+      { name: 'stlite (Pyodide)', category: 'In-Browser Runtime' },
       { name: 'Streamlit', category: 'Web App' },
       { name: 'PIL & NumPy', category: 'Image Processing' },
       { name: 'Matplotlib', category: 'Model Analytics' },
     ],
     architecture: {
       summary:
-        'A multi-layer convolutional neural network architecture featuring Conv2D filters, ReLU activation, Batch Normalization, Max Pooling, and Dropout layers feeding into fully-connected classification heads.',
+        'A multi-layer convolutional neural network architecture featuring Conv2D filters, ReLU activation and Max Pooling feeding a dense classification head, with Dropout(0.5) and data augmentation during training.',
       nodes: [
         { name: 'Input Normalizer', type: 'service', description: 'Resizes, converts to grayscale, and normalizes pixel values to [0, 1].' },
-        { name: 'Conv Block 1', type: 'engine', description: 'Conv2D (1->32 channels, 3x3 kernel) + BatchNorm + ReLU + MaxPool(2x2).' },
-        { name: 'Conv Block 2', type: 'engine', description: 'Conv2D (32->64 channels, 3x3 kernel) + BatchNorm + ReLU + MaxPool(2x2) + Dropout(0.25).' },
-        { name: 'Dense Classifier', type: 'engine', description: 'Flatten + Linear(64*7*7 -> 128) + Dropout(0.5) + Linear(128 -> 10).' },
-        { name: 'Streamlit Canvas UI', type: 'client', description: 'Allows users to upload custom images or sketch directly on a canvas for live predictions.' },
+        { name: 'Conv Block 1', type: 'engine', description: 'Conv2D (1->32 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
+        { name: 'Conv Block 2', type: 'engine', description: 'Conv2D (32->64 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
+        { name: 'Dense Classifier', type: 'engine', description: 'Flatten (1600) + Dense(64, ReLU) + Dense(10, softmax); Dropout(0.5) is applied only during training.' },
+        { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser; users upload a clothing photo or pick a sample image for live predictions.' },
       ],
       dataFlowSteps: [
-        'User uploads an image file or draws an apparel silhouette on the digital canvas.',
-        'Image preprocessor converts input to 28x28 grayscale, inverts colors if needed, and applies standard tensor transforms.',
-        'Preprocessed tensor is passed through the trained PyTorch forward pass.',
+        'User uploads a clothing photo or picks one of the bundled sample images.',
+        'Image preprocessor converts input to 28x28 grayscale, inverts colors if needed, and scales pixels to [0, 1].',
+        'The 28x28 array is passed through a NumPy re-implementation of the trained Keras forward pass (weights from model_weights.npz).',
         'Conv2D layers extract hierarchical edges, textures, and apparel shape contours.',
         'Softmax layer calculates confidence distribution across all 10 target categories.',
         'Streamlit interface renders top-3 predictions with visual confidence percentage bars.',
@@ -523,10 +523,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     },
     tradeoffs: [
       {
-        decision: 'PyTorch Native vs ONNX Runtime',
-        chosen: 'Direct PyTorch model weights (.pth) loaded with torch.no_grad()',
-        alternative: 'Exporting to ONNX runtime',
-        rationale: 'Using direct PyTorch weights simplified the codebase and avoided extra dependencies while achieving <45ms CPU latency.',
+        decision: 'TensorFlow at runtime vs NumPy forward pass',
+        chosen: 'Exported Keras weights to model_weights.npz and re-implemented the forward pass in NumPy',
+        alternative: 'Loading the Keras model with TensorFlow at inference time',
+        rationale: 'Dropping TensorFlow from the runtime keeps installs light and lets the same app run fully in the browser via stlite (Pyodide).',
       },
       {
         decision: 'Fashion-MNIST vs Standard MNIST',

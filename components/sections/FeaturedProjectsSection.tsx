@@ -54,7 +54,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     challenge:
       "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
     metrics: "16 Role Profiles · 8 ATS Checks · In-Memory Fallback",
-    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "pdf-parse"],
+    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "unpdf"],
     accent: "#a78bfa",
     icon: Trophy,
     githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
@@ -82,7 +82,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     challenge:
       "Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.",
     metrics: "Whisper STT · Gemini · Edge-TTS over WebSockets",
-    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 2.0 Flash", "Whisper STT", "Edge-TTS", "React"],
+    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 3.8 Flash", "Whisper STT", "Edge-TTS", "React"],
     accent: "#38bdf8",
     icon: Mic,
     githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",
@@ -134,25 +134,25 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: "89.3% Test Accuracy",
     role: "Deep Learning Engineer",
     description:
-      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.",
+      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring a Streamlit image classifier that runs fully in the browser with photo upload and sample images.",
     challenge:
       "Traditional machine learning classifiers fail on visual pixel data due to lack of spatial invariance; vision models often remain locked in notebooks without accessible test tools.",
-    metrics: "89.3% Test Accuracy · 10 Classes · < 45ms CPU Inference",
-    tags: ["PyTorch", "Python", "Torchvision", "Streamlit", "PIL", "Computer Vision"],
+    metrics: "89.3% Test Accuracy · 10 Classes · Vectorized NumPy",
+    tags: ["TensorFlow/Keras", "Python", "NumPy", "Streamlit", "stlite", "Computer Vision"],
     accent: "#ec4899",
     icon: Eye,
     githubUrl: "https://github.com/OxDurgeshxO/CNN-STREAMLIT",
-    demoUrl: undefined,
+    demoUrl: "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
     limitation: "Input images must be tightly cropped to garment to match Fashion-MNIST distribution.",
     architecture: [
-      "Conv2D Feature Extractor: 2 convolutional blocks (32 & 64 filters) with BatchNorm and ReLU activations.",
-      "Regularization Layer: Dropout (0.25 and 0.5) prevents overfitting across 60,000 training images.",
-      "Interactive Canvas: Allows real-time drawing and upload with automatic 28x28 grayscale normalization.",
+      "Conv2D Feature Extractor: 2 convolutional blocks (32 & 64 filters) with ReLU activations and MaxPool2D.",
+      "Regularization Layer: Dropout during training prevents overfitting across 60,000 training images.",
+      "In-Browser Streamlit UI: Runs via stlite (Pyodide) with photo upload, sample gallery, and 28x28 grayscale normalization.",
     ],
     impact: [
       "89.3% test accuracy on test set of 10,000 unseen apparel images.",
       "Interactive UI enabling real-time verification of custom user images.",
-      "Lightweight deployment executing forward passes in < 45ms on CPU.",
+      "Lightweight pure-NumPy forward pass (121,930 parameters) executing fully in the browser.",
     ],
   },
   {

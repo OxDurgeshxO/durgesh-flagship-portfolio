@@ -177,10 +177,10 @@ export default function CommandPalette() {
         id: "case-cnn",
         category: "Case Studies",
         title: "Case Study: CNN-STREAMLIT Suite",
-        subtitle: "Deep learning image classification suite with PyTorch and Streamlit",
+        subtitle: "Deep learning image classification suite with TensorFlow/Keras and Streamlit",
         icon: FlaskConical,
         shortcut: "/cnn",
-        aliases: ["cnn", "streamlit", "pytorch", "classification", "vision"],
+        aliases: ["cnn", "streamlit", "tensorflow", "keras", "classification", "vision"],
         perform: () => {
           router.push("/work/cnn-streamlit");
         },

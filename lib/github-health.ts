@@ -84,7 +84,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     highlights: [
       'Multi-algorithm clustering (K-Means & DBSCAN)',
       'Dimensionality reduction and cohort visualization',
-      'Live deployed on Streamlit Community Cloud',
+      'Runs in the browser (stlite) on Cloudflare Workers',
     ],
   },
   {
@@ -139,7 +139,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       // Measured from the production build output (`next build`, 2026-09-22):
       // home route First Load JS = 177 kB; shared by all routes = 87.6 kB.
       bundleSizeKb: 177,
-      architectureType: 'Next.js 14 App Router (Static Export) + Cloudflare Pages Functions',
+      architectureType: 'Next.js 15 App Router (Static Export) + Cloudflare Pages Functions',
     },
     highlights: [
       'Automated test validation suite in CI',
@@ -152,7 +152,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     name: 'jarvis-realtime-assistant',
     fullName: 'OxDurgeshxO/jarvis-realtime-assistant',
     description:
-      'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 2.0 Flash, Edge-TTS, and Whisper STT.',
+      'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 3.8 Flash, Edge-TTS, and Whisper STT.',
     category: 'agent',
     status: 'production',
     stars: 0,
@@ -227,7 +227,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     caseStudyUrl: '/work/cnn-streamlit',
     asOfDate: GITHUB_HEALTH_SNAPSHOT_DATE,
     metrics: {
-      architectureType: 'PyTorch CNN + Streamlit Web App',
+      architectureType: 'TensorFlow/Keras CNN + Streamlit (stlite) Web App',
     },
     highlights: [
       '89.3% test accuracy on 10,000 unseen test images',

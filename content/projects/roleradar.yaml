@@ -10,7 +10,7 @@ problem: Applicants cannot tell how well a resume matches a role or a job postin
 users: Students and job seekers applying for tech roles.
 role: Solo developer (git log; all non-bot commits are the owner's).
 
-stack: [Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL, Drizzle ORM, pdf-parse, mammoth, GitHub Actions]
+stack: [Next.js 16, React 19, TypeScript, Tailwind CSS v4, PostgreSQL, Drizzle ORM, unpdf, mammoth, GitHub Actions]
 
 architecture:
   - Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.
