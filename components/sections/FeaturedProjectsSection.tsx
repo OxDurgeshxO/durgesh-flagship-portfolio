@@ -146,7 +146,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     limitation: "Input images must be tightly cropped to garment to match Fashion-MNIST distribution.",
     architecture: [
       "Conv2D Feature Extractor: 2 convolutional blocks (32 & 64 filters) with ReLU activations and MaxPool2D.",
-      "Regularization Layer: Dropout during training prevents overfitting across 60,000 training images.",
+      "Dense Classifier: 1,600 flattened features feed a 64-unit ReLU layer and a 10-class softmax output.",
       "In-Browser Streamlit UI: Runs via stlite (Pyodide) with photo upload, sample gallery, and 28x28 grayscale normalization.",
     ],
     impact: [

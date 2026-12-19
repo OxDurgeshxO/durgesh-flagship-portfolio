@@ -169,7 +169,7 @@ export default function ResumeView() {
                 <span className="font-semibold text-slate-900">Tech Stack:</span> TensorFlow/Keras | Python | Streamlit | Computer Vision | NumPy
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Trained a custom multi-layer CNN in TensorFlow/Keras on the Fashion-MNIST dataset, achieving 89.3% test accuracy with dropout regularization.</li>
+                <li>Trained a custom multi-layer CNN in TensorFlow/Keras on the Fashion-MNIST dataset, achieving 89.3% test accuracy.</li>
                 <li>Deployed the Streamlit app to run fully in the browser (stlite on Cloudflare Workers), letting users upload clothing images and get real-time predictions.</li>
               </ul>
             </div>
