@@ -41,7 +41,7 @@
 
   <!-- Subtitle -->
   <text x="80" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="400" fill="#94a3b8">
-    Convolutional Neural Networks for Medical Image Classification
+    Fashion-MNIST Apparel Image Classification
   </text>
 
   <!-- Metrics Badges -->
@@ -51,21 +51,21 @@
       <rect width="290" height="74" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
       <rect x="16" y="18" width="6" height="38" rx="3" fill="#f59e0b"/>
       <text x="34" y="47" font-family="monospace" font-size="16" font-weight="700" fill="#f8fafc">
-        PyTorch ResNet-50
+        TensorFlow/Keras CNN
       </text>
     </g>
     <g transform="translate(320, 0)">
       <rect width="290" height="74" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
       <rect x="16" y="18" width="6" height="38" rx="3" fill="#f59e0b"/>
       <text x="34" y="47" font-family="monospace" font-size="16" font-weight="700" fill="#f8fafc">
-        94.2% Validation
+        91.4% Test Accuracy
       </text>
     </g>
     <g transform="translate(640, 0)">
       <rect width="290" height="74" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
       <rect x="16" y="18" width="6" height="38" rx="3" fill="#f59e0b"/>
       <text x="34" y="47" font-family="monospace" font-size="16" font-weight="700" fill="#f8fafc">
-        Streamlit UI
+        In-Browser Streamlit
       </text>
     </g>
   </g>

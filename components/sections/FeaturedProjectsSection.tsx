@@ -134,11 +134,11 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     badge: "91.4% Test Accuracy",
     role: "Deep Learning Engineer",
     description:
-      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 91.4% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.",
+      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 91.4% accuracy, featuring a Streamlit image classifier that runs fully in the browser with photo upload and sample images.",
     challenge:
       "Traditional machine learning classifiers fail on visual pixel data due to lack of spatial invariance; vision models often remain locked in notebooks without accessible test tools.",
     metrics: "91.4% Test Accuracy · 10 Classes · < 45ms CPU Inference",
-    tags: ["PyTorch", "Python", "Torchvision", "Streamlit", "PIL", "Computer Vision"],
+    tags: ["TensorFlow/Keras", "Python", "NumPy", "Streamlit", "stlite", "Computer Vision"],
     accent: "#ec4899",
     icon: Eye,
     githubUrl: "https://github.com/OxDurgeshxO/CNN-STREAMLIT",

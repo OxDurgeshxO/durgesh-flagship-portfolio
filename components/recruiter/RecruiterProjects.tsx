@@ -6,7 +6,7 @@ import { cardLift, focusRing, iconBtn, Reveal, SectionHeading } from "@/componen
 
 const MORE = [
   { href: "/work/jarvis-realtime-assistant", title: "jarvis-realtime-assistant", sub: "Voice AI • Whisper, Gemini & Edge-TTS Pipeline" },
-  { href: "/work/cnn-streamlit", title: "CNN-STREAMLIT Suite", sub: "Deep Learning • PyTorch Multiclass Vision Engine" },
+  { href: "/work/cnn-streamlit", title: "CNN-STREAMLIT Suite", sub: "Deep Learning • TensorFlow/Keras Multiclass Vision Engine" },
 ];
 
 export default function RecruiterProjects() {

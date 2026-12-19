@@ -227,7 +227,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     caseStudyUrl: '/work/cnn-streamlit',
     asOfDate: GITHUB_HEALTH_SNAPSHOT_DATE,
     metrics: {
-      architectureType: 'PyTorch CNN + Streamlit Web App',
+      architectureType: 'TensorFlow/Keras CNN + Streamlit (stlite) Web App',
     },
     highlights: [
       '91.4% test accuracy on 10,000 unseen test images',

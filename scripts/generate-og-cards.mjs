@@ -44,8 +44,8 @@ const CARDS = [
   {
     slug: 'cnn-streamlit',
     title: 'CNN Deep Learning Suite',
-    subtitle: 'Convolutional Neural Networks for Medical Image Classification',
-    metrics: ['PyTorch ResNet-50', '94.2% Validation', 'Streamlit UI'],
+    subtitle: 'Fashion-MNIST Apparel Image Classification',
+    metrics: ['TensorFlow/Keras CNN', '91.4% Test Accuracy', 'In-Browser Streamlit'],
     accent: '#f59e0b',
     accentName: 'Amber',
   },
