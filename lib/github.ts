@@ -59,8 +59,8 @@ export const TOP_5_CURATED_METADATA: Record<string, {
   'jarvis-realtime-assistant': {
     priority: 3,
     category: 'Realtime AI Voice & WebSocket Systems',
-    description: 'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 2.0 Flash, Edge-TTS & Whisper STT — built with FastAPI, WebSockets, React & TypeScript.',
-    highlights: ['Gemini 2.0 Flash', 'Whisper STT', 'WebSockets HUD'],
+    description: 'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 3.8 Flash, Edge-TTS & Whisper STT — built with FastAPI, WebSockets, React & TypeScript.',
+    highlights: ['Gemini 3.8 Flash', 'Whisper STT', 'WebSockets HUD'],
     live_url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
     language: 'TypeScript',
   },
@@ -122,7 +122,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     topics: ['gemini-2-flash', 'whisper', 'websockets', 'voice-assistant', 'fastapi'],
     updated_at: '2026-09-10',
     category: 'Realtime AI Voice & WebSocket Systems',
-    highlights: ['Gemini 2.0 Flash', 'Whisper STT', 'WebSockets HUD'],
+    highlights: ['Gemini 3.8 Flash', 'Whisper STT', 'WebSockets HUD'],
     live_url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
   },
   {

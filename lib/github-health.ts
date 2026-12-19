@@ -152,7 +152,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     name: 'jarvis-realtime-assistant',
     fullName: 'OxDurgeshxO/jarvis-realtime-assistant',
     description:
-      'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 2.0 Flash, Edge-TTS, and Whisper STT.',
+      'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 3.8 Flash, Edge-TTS, and Whisper STT.',
     category: 'agent',
     status: 'production',
     stars: 0,

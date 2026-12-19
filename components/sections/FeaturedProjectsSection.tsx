@@ -82,7 +82,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     challenge:
       "Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.",
     metrics: "Whisper STT · Gemini · Edge-TTS over WebSockets",
-    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 2.0 Flash", "Whisper STT", "Edge-TTS", "React"],
+    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 3.8 Flash", "Whisper STT", "Edge-TTS", "React"],
     accent: "#38bdf8",
     icon: Mic,
     githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",

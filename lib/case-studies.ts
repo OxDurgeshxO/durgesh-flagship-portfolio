@@ -154,7 +154,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     futureRoadmap: [
       'Direct PDF export with ATS-validated single-column typography templates.',
-      'Live Gemini 2.0 Flash voice interview simulation based on generated skill gaps.',
+      'Gemini Live voice interview simulation based on generated skill gaps.',
     ],
   },
 
@@ -377,9 +377,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   'jarvis-realtime-assistant': {
     slug: 'jarvis-realtime-assistant',
-    contribution: "Engineered FastAPI WebSocket backend streaming audio with Gemini 2.0 Flash, Edge-TTS synthesis pipeline, and React Web Audio visualizer HUD.",
+    contribution: "Engineered FastAPI WebSocket backend streaming audio with Gemini 3.8 Flash, Edge-TTS synthesis pipeline, and React Web Audio visualizer HUD.",
     title: 'jarvis-realtime-assistant',
-    tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 2.0 Flash',
+    tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 3.8 Flash',
     category: 'Realtime AI Voice & WebSocket Systems',
     badge: 'Voice Assistant',
     role: 'Creator',
@@ -405,7 +405,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       { name: 'FastAPI', category: 'Backend Engine' },
       { name: 'Python 3.11', category: 'Backend Language' },
       { name: 'WebSockets', category: 'Realtime Protocol' },
-      { name: 'Gemini 2.0 Flash', category: 'Frontier AI' },
+      { name: 'Gemini 3.8 Flash', category: 'Frontier AI' },
       { name: 'Whisper STT', category: 'Speech-to-Text' },
       { name: 'Edge-TTS', category: 'Speech Synthesis' },
       { name: 'React & TypeScript', category: 'Frontend Client' },

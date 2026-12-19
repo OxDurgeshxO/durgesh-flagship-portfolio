@@ -174,7 +174,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         operatingSystem: 'Web',
         applicationCategory: 'MultimediaApplication',
         url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
-        description: 'Realtime AI voice assistant and Iron Man HUD powered by Gemini 2.0 Flash, Whisper STT, and WebSockets.',
+        description: 'Realtime AI voice assistant and Iron Man HUD powered by Gemini 3.8 Flash, Whisper STT, and WebSockets.',
         author: {
           '@id': `${SITE_URL}/#person`,
         },

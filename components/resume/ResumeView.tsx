@@ -103,7 +103,7 @@ export default function ResumeView() {
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI | Python | WebSockets | React | TypeScript | Whisper STT | Gemini 2.0 Flash | Edge-TTS
+                <span className="font-semibold text-slate-900">Tech Stack:</span> FastAPI | Python | WebSockets | React | TypeScript | Whisper STT | Gemini 3.8 Flash + Live | Edge-TTS
               </div>
               <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
                 <li>Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.</li>
