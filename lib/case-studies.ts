@@ -490,7 +490,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     metrics: [
       { label: 'Accuracy', value: '89.3%', detail: 'Test accuracy on Fashion-MNIST dataset' },
       { label: 'Classes', value: '10 Categories', detail: 'Shirts, Shoes, Bags, Coats, Dresses' },
-      { label: 'Latency', value: '< 45ms', detail: 'CPU inference per single grayscale image' },
+      { label: 'Inference Time', value: '~3.5 ms', detail: 'Median per image, measured in a desktop browser' },
       { label: 'Architecture', value: '2x Conv2D + Pool', detail: '121,930 parameters with a 64-unit dense layer' },
     ],
     technologies: [

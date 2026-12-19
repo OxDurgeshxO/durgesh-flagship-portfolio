@@ -20,6 +20,7 @@ This registry records every externally verifiable public claim, metric, reposito
 | CLM-14 | Repo | OxDurgeshxO/durgesh-flagship-portfolio | `lib/github-health.ts` | https://github.com/OxDurgeshxO/durgesh-flagship-portfolio | Grounded |
 | CLM-15 | AI Lab | Deterministic Heuristic Cluster | `functions/api/lab/marketmatch.ts` | In-memory RFM segment distribution | Demonstration (labelled) |
 | CLM-16 | AI Lab | ATS Keyword Match Rule Engine | `functions/api/lab/resume.ts` | Deterministic taxonomy matching | Demonstration (labelled) |
+| CLM-17 | Model Metric | ~3.5 ms Inference Time | `CNN-STREAMLIT` Case Study | Measured 2026-12-19: slowest median of three runs (2.9, 3.4, 3.5 ms; highest p95 6.5 ms, slowest first call 25 ms), 700 `predict_fashion` calls each over 7 sample images, using the live `app.py` and `model_weights.npz` in Pyodide 314.0.3 / Chromium 153 on an Intel Core Ultra 5 226V. Model forward pass only; excludes app startup, image resizing and chart drawing | Grounded |
 
 ---
 
