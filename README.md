@@ -1,9 +1,9 @@
 # Durgesh Dutt Sinha — Flagship AI & Full-Stack Digital Portfolio
 
 [![Live Production](https://img.shields.io/badge/Live-durgesh--portfolio.pages.dev-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://durgesh-portfolio.pages.dev/)
-[![Version](https://img.shields.io/badge/Version-2.0.0-purple?style=for-the-badge)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-2.1.0-purple?style=for-the-badge)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-14.2.35-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5.29-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
 [![A11y: WCAG 2.1 AA](https://img.shields.io/badge/A11y-WCAG%202.1%20AA-success?style=for-the-badge&logo=w3c&logoColor=white)](docs/testing.md)
 [![Tests Passing](https://img.shields.io/badge/Tests-42%20Unit%20%7C%2082%20Playwright-emerald?style=for-the-badge&logo=githubactions&logoColor=white)](docs/testing.md)
@@ -76,9 +76,9 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 | :--- | :--- | :--- | :--- | :--- |
 | **RoleRadar** | Career Tech | Rule-based resume-to-role matching with skill gaps and ATS checks | Next.js 16, TypeScript, Tailwind, Drizzle ORM | [Deep Dive](app/work/[slug]/page.tsx) |
 | **FitTrack AI** | Real-Time Computer Vision | 33-point skeletal landmark tracking with client-side joint angle kinematics (<45ms) | MediaPipe, Web Workers, HTML5 Canvas | [Deep Dive](app/work/[slug]/page.tsx) |
-| **MarketMatch AI** | Unsupervised ML | RFM customer segmentation and behavioral clustering with 2D PCA projections | Python, FastAPI, Scikit-learn, React | [Deep Dive](app/work/[slug]/page.tsx) |
-| **Jarvis Voice Assistant** | Voice AI | Voice assistant with Iron Man HUD visual feedback | FastAPI, Whisper, Gemini, Edge-TTS, React | [Deep Dive](app/work/[slug]/page.tsx) |
-| **CNN Kidney Tumor Classifier** | Deep Learning Diagnostics | Robust classification of CT kidney scans with automated DVC/MLflow pipelines | PyTorch, MLflow, DVC, Streamlit, Docker | [Deep Dive](app/work/[slug]/page.tsx) |
+| **MarketMatch AI** | Unsupervised ML | RFM customer segmentation, K-Means (K=5), GMM, and DBSCAN clustering with 3D Plotly projections | Python, Streamlit (stlite on Cloudflare Workers), Scikit-Learn, Plotly | [Deep Dive](app/work/[slug]/page.tsx) |
+| **Jarvis Voice Assistant** | Voice AI | Voice assistant with Iron Man HUD visual feedback and owner-only Gemini Live voice | FastAPI, Whisper, Gemini 3.8 Flash + Live, Edge-TTS, React 19 | [Deep Dive](app/work/[slug]/page.tsx) |
+| **Fashion-MNIST CNN Classifier** | Deep Learning / Computer Vision | Apparel image classifier (89.3% test accuracy on 10,000 test images) running in the browser via stlite | TensorFlow/Keras, vectorized NumPy, Streamlit, Cloudflare Workers | [Deep Dive](app/work/[slug]/page.tsx) |
 
 ---
 
@@ -104,7 +104,7 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 - **Typography**: Self-hosted [Google Fonts](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (`next/font/google` with Inter & JetBrains Mono).
 - **Styling & Design System**: [Tailwind CSS 3](https://tailwindcss.com), curated HSL tokens, glassmorphism, responsive OLED dark default.
 - **3D Graphics & Visuals**: [Three.js](https://threejs.org), [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber), [@react-three/drei](https://github.com/pmndrs/drei).
-- **Animation & Motion**: [Framer Motion 11](https://www.framer.com/motion/) with `html.a11y-reduced-motion` instant-rendering suppressors.
+- **Animation & Motion**: [Framer Motion 12](https://www.framer.com/motion/) with `html.a11y-reduced-motion` instant-rendering suppressors.
 - **Edge Functions**: [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) with a KV-backed rate limiter that is implemented but **inactive** (no `RATE_LIMIT` binding is provisioned).
 - **Testing & Quality**: Node.js native test runner, [Playwright](https://playwright.dev), [@axe-core/playwright](https://github.com/dequelabs/axe-core-npm); a Lighthouse CI config (`.lighthouserc.json`) is committed but no workflow runs it.
 
