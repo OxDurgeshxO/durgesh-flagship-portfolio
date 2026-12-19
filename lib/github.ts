@@ -67,8 +67,8 @@ export const TOP_5_CURATED_METADATA: Record<string, {
   'CNN-STREAMLIT': {
     priority: 4,
     category: 'Computer Vision & Deep Learning',
-    description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion MNIST with 89.3% accuracy and interactive real-time Streamlit image classifier.',
-    highlights: ['CNN / PyTorch', '89.3% Accuracy', 'Interactive Inference'],
+    description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion MNIST with 91.4% accuracy and interactive real-time Streamlit image classifier.',
+    highlights: ['CNN / PyTorch', '91.4% Accuracy', 'Interactive Inference'],
     live_url: null,
     language: 'Python',
   },
@@ -136,7 +136,7 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     topics: ['deep-learning', 'cnn', 'pytorch', 'computer-vision'],
     updated_at: '2026-07-25',
     category: 'Computer Vision & Deep Learning',
-    highlights: ['CNN / PyTorch', '89.3% Accuracy', 'Interactive Inference'],
+    highlights: ['CNN / PyTorch', '91.4% Accuracy', 'Interactive Inference'],
     live_url: null,
   },
   {

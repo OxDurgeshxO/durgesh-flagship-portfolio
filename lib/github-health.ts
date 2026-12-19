@@ -84,7 +84,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     highlights: [
       'Multi-algorithm clustering (K-Means & DBSCAN)',
       'Dimensionality reduction and cohort visualization',
-      'Live deployed on Streamlit Community Cloud',
+      'Runs in the browser (stlite) on Cloudflare Workers',
     ],
   },
   {
@@ -139,7 +139,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       // Measured from the production build output (`next build`, 2026-09-22):
       // home route First Load JS = 177 kB; shared by all routes = 87.6 kB.
       bundleSizeKb: 177,
-      architectureType: 'Next.js 14 App Router (Static Export) + Cloudflare Pages Functions',
+      architectureType: 'Next.js 15 App Router (Static Export) + Cloudflare Pages Functions',
     },
     highlights: [
       'Automated test validation suite in CI',
@@ -230,7 +230,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
       architectureType: 'PyTorch CNN + Streamlit Web App',
     },
     highlights: [
-      '89.3% test accuracy on 10,000 unseen test images',
+      '91.4% test accuracy on 10,000 unseen test images',
       'Interactive confidence probability distribution charts',
       'Verified open-source repository with reproduction steps',
     ],

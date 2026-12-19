@@ -10,7 +10,7 @@ This registry records every externally verifiable public claim, metric, reposito
 | CLM-04 | Stat | 10 AI Projects | `AboutSection`, `ProofStrip` | Repositories with AI/ML classifications | NOT GROUNDED — the account has only 9 public repositories in total, so 10 AI *repositories* is impossible; the figure is not supported by any committed artifact |
 | CLM-05 | Release | v2.0.0 Release | `app/changelog/page.tsx` | ~~Semantic version in `package.json` / git tag `v2.0.0`~~ | NOT GROUNDED / REMOVED as a release claim — `git ls-remote --tags origin` returns nothing, so no `v2.0.0` tag exists. The string `2.0.0` exists only as the `package.json` version and the CHANGELOG heading; there is no tagged release |
 | CLM-06 | Performance | <0.01 CLS (0.002) | `app/changelog/page.tsx` | Reported local/synthetic profile | NOT GROUNDED as "measured" — no committed artifact captures CLS. The only measured build figures are shared First Load JS 87.6 kB, home First Load JS 177 kB and 20 static pages |
-| CLM-07 | Model Metric | 89.3% Accuracy | `CNN-STREAMLIT` Case Study | PyTorch evaluation on 10,000 unseen Fashion-MNIST test images | Grounded |
+| CLM-07 | Model Metric | 91.4% Accuracy | `CNN-STREAMLIT` Case Study | PyTorch evaluation on 10,000 unseen Fashion-MNIST test images | Grounded |
 | CLM-08 | Repo | OxDurgeshxO/RoleRadar | `lib/github-health.ts`, `lib/github.ts` | https://github.com/OxDurgeshxO/RoleRadar | Grounded |
 | CLM-09 | Repo | OxDurgeshxO/MarketMatch-AI | `lib/github-health.ts`, `lib/github.ts` | https://github.com/OxDurgeshxO/MarketMatch-AI | Grounded |
 | CLM-10 | Repo | OxDurgeshxO/fitness-platform-architecture | `lib/github-health.ts` | https://github.com/OxDurgeshxO/fitness-platform-architecture | Grounded |

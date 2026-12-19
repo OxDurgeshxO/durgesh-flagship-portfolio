@@ -195,7 +195,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         name: 'CNN-STREAMLIT',
         operatingSystem: 'Web',
         applicationCategory: 'MultimediaApplication',
-        description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.',
+        description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 91.4% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.',
         author: {
           '@id': `${SITE_URL}/#person`,
         },

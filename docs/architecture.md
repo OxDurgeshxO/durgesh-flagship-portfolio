@@ -2,7 +2,7 @@
 
 ## Architectural Overview
 
-`durgesh-flagship-portfolio` is an enterprise-grade AI and full-stack engineering showcase built on **Next.js 14 (App Router)**, **React 18**, **TypeScript 5**, and **Tailwind CSS**. It is deployed globally on **Cloudflare Pages** via edge Anycast network distribution.
+`durgesh-flagship-portfolio` is an enterprise-grade AI and full-stack engineering showcase built on **Next.js 15 (App Router)**, **React 19**, **TypeScript 5**, and **Tailwind CSS**. It is deployed globally on **Cloudflare Pages** via edge Anycast network distribution.
 
 The application is architected around two core personas:
 1. **Recruiters & Engineering Managers**: Require sub-second access to verified credentials, ATS-ready resume downloads, and architectural summaries without heavy rendering overhead.

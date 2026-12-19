@@ -54,7 +54,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     challenge:
       "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
     metrics: "16 Role Profiles · 8 ATS Checks · In-Memory Fallback",
-    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "pdf-parse"],
+    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "unpdf"],
     accent: "#a78bfa",
     icon: Trophy,
     githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
@@ -131,13 +131,13 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "cnn-streamlit",
     title: "CNN-STREAMLIT — Deep Learning Computer Vision Classifier",
     category: "Computer Vision",
-    badge: "89.3% Test Accuracy",
+    badge: "91.4% Test Accuracy",
     role: "Deep Learning Engineer",
     description:
-      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.",
+      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 91.4% accuracy, featuring an interactive real-time Streamlit image classifier with sketch canvas and photo upload.",
     challenge:
       "Traditional machine learning classifiers fail on visual pixel data due to lack of spatial invariance; vision models often remain locked in notebooks without accessible test tools.",
-    metrics: "89.3% Test Accuracy · 10 Classes · < 45ms CPU Inference",
+    metrics: "91.4% Test Accuracy · 10 Classes · < 45ms CPU Inference",
     tags: ["PyTorch", "Python", "Torchvision", "Streamlit", "PIL", "Computer Vision"],
     accent: "#ec4899",
     icon: Eye,
@@ -150,7 +150,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Interactive Canvas: Allows real-time drawing and upload with automatic 28x28 grayscale normalization.",
     ],
     impact: [
-      "89.3% test accuracy on test set of 10,000 unseen apparel images.",
+      "91.4% test accuracy on test set of 10,000 unseen apparel images.",
       "Interactive UI enabling real-time verification of custom user images.",
       "Lightweight deployment executing forward passes in < 45ms on CPU.",
     ],

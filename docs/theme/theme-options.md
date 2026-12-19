@@ -15,7 +15,7 @@ These come from the codebase as it actually is, and they are what separate a the
 3. **Glassmorphism is structural** — one `.glass` class powers nav, cards, drawers, toasts and dialogs.
 4. **Gradient text is the brand headline treatment** (`.gradient-text` on the `h1`).
 5. **Ten routes must pass axe with `color-contrast` enabled** — including `/resume` (ATS-critical, already light-on-dark "paper"), `/lab`, `/github-health`, `/performance`.
-6. **The stack is fixed**: Next.js 14 static export, Tailwind with CSS-variable tokens, `next/font/google`, Framer Motion + GSAP, lucide-react. All typefaces below load through the existing `next/font` setup.
+6. **The stack is fixed**: Next.js 15 static export, Tailwind with CSS-variable tokens, `next/font/google`, Framer Motion + GSAP, lucide-react. All typefaces below load through the existing `next/font` setup.
 7. **The toggle itself is shared plumbing** — `data-theme` on `<html>`, an anti-FOUC inline script, a real `role="switch"` control. That work is identical for all six options (see §9 of the plan).
 
 **Verification note.** Every ratio in this document was computed with the WCAG 2.1 relative-luminance formula against the actual surfaces — including a full ramp sweep for gradient text (`t = 0.00 → 1.00`, step 0.02) so the *worst point* of a gradient is reported, not the friendly midpoint. Scripts: `theme_catalogue_check.py`, `gradient_check.py`, `gradient_ramp_sweep.py`.

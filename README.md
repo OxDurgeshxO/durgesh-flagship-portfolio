@@ -43,7 +43,7 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 │                          User Browser Session                          │
 │                                                                        │
 │   ┌─────────────────────┐   ┌──────────────────┐   ┌────────────────┐  │
-│   │  Three.js Canvas    │   │ Next.js 14 SSG   │   │  AI Lab Kinema │  │
+│   │  Three.js Canvas    │   │ Next.js 15 SSG   │   │  AI Lab Kinema │  │
 │   │  (WebGL / Shaders)  │   │ (App Router HTML)│   │  (MediaPipe CV)│  │
 │   └──────────┬──────────┘   └────────┬─────────┘   └────────┬───────┘  │
 │              │                       │                      │          │
@@ -99,7 +99,7 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 
 ## 🛠️ Tech Stack Breakdown
 
-- **Core Framework**: [Next.js 14 (App Router)](https://nextjs.org) with static HTML pre-rendering (`output: "export"`).
+- **Core Framework**: [Next.js 15 (App Router)](https://nextjs.org) with static HTML pre-rendering (`output: "export"`).
 - **Languages & Types**: [TypeScript 5](https://www.typescriptlang.org) under strict mode.
 - **Typography**: Self-hosted [Google Fonts](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) (`next/font/google` with Inter & JetBrains Mono).
 - **Styling & Design System**: [Tailwind CSS 3](https://tailwindcss.com), curated HSL tokens, glassmorphism, responsive OLED dark default.
