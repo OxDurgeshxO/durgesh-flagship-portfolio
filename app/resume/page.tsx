@@ -11,6 +11,20 @@ export const metadata: Metadata = {
   },
   description:
     "Official resume of Durgesh Dutt Sinha. MCA in AIML at Sri Balaji University Pune. UNLOX AI Fellow, Autonomous AI systems, computer vision, and modern full-stack.",
+  openGraph: {
+    title: "Resume | Durgesh Dutt Sinha",
+    description: "One-page resume with live demo links and a PDF download.",
+    url: "/resume",
+    siteName: "Durgesh Dutt Sinha Portfolio",
+    images: [{ url: "/images/og/resume.png", width: 2400, height: 1260, alt: "Resume of Durgesh Dutt Sinha" }],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Resume | Durgesh Dutt Sinha",
+    description: "One-page resume with live demo links and a PDF download.",
+    images: ["/images/og/resume.png"],
+  },
 };
 
 export default function ResumePage() {
