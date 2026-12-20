@@ -28,7 +28,7 @@ export const onRequestGet = async () => {
 };
 
 
-function isAllowedOrigin(origin: string | null): boolean {
+function isAllowedOrigin(origin: string | null, requestHost: string): boolean {
   if (!origin) return true;
   try {
     const url = new URL(origin);
@@ -36,7 +36,7 @@ function isAllowedOrigin(origin: string | null): boolean {
     return (
       hostname === 'localhost' ||
       hostname === '127.0.0.1' ||
-      hostname.endsWith('.pages.dev') ||
+      hostname === requestHost ||
       hostname === 'durgeshdsinha.com' ||
       hostname.endsWith('.durgeshdsinha.com')
     );
@@ -49,7 +49,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   try {
     // 0. Origin verification (reject untrusted cross-site POSTs)
     const origin = context.request.headers.get('origin');
-    if (!isAllowedOrigin(origin)) {
+    if (!isAllowedOrigin(origin, new URL(context.request.url).hostname)) {
       return jsonError('Untrusted request origin.', 403);
     }
     // 1. IP Rate Limiting (KV-backed — see lib/api/guards.ts for why in-memory fails here)
