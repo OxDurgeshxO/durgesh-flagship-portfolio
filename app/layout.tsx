@@ -13,7 +13,6 @@ import '../styles/globals.css'
 import '../styles/theme.css'
 // Cyber Ronin // Neural Edges hero background layer (own namespaced stylesheet).
 import '../components/cyber-ronin/cyber-ronin.css'
-import '../components/space/space-background.css'
 import { THEME_BOOT_SCRIPT } from '@/lib/themes/boot'
 import { ThemeProvider } from '@/lib/themes/provider'
 import { SwissStudioProvider, SwissUniversalBackground } from '@/components/3d/swiss-hero/SwissUniversalBackground'
