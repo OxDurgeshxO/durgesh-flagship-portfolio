@@ -25,7 +25,7 @@ The application is architected around two core personas:
 +-----------------------+                           +-------------------+
 |  Static SSR Shell     |                           |  Edge API Routes  |
 |  - / (Portfolio Home) |                           |  - /api/contact   |
-|  - /resume            |                           |  - /api/lab/*     |
+|  - /resume            |                           |                   |
 |  - /recruiter         |                           +-------------------+
 |  - /work/[slug]       |                                     |
 |  - /privacy           |                                     v

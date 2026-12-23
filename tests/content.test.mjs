@@ -123,8 +123,6 @@ test('Content Hygiene & Security Scan', async (t) => {
 
   await t.test('No deceptive confidence strings in lab endpoints or components', () => {
     const labFiles = [
-      path.join(ROOT_DIR, 'functions/api/lab/marketmatch.ts'),
-      path.join(ROOT_DIR, 'functions/api/lab/resume.ts'),
       path.join(ROOT_DIR, 'components/lab/ResumeAnalyzerDemo.tsx'),
       path.join(ROOT_DIR, 'components/lab/MarketMatchDemo.tsx'),
     ];

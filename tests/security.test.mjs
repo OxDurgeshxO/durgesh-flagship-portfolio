@@ -41,11 +41,7 @@ test('Security Guardrails & Input Validation Specification', async (t) => {
   });
 
   await t.test('Functions never echo internal error details to the caller', () => {
-    for (const file of [
-      'functions/api/contact.ts',
-      'functions/api/lab/resume.ts',
-      'functions/api/lab/marketmatch.ts',
-    ]) {
+    for (const file of ['functions/api/contact.ts']) {
       const content = readSource(file);
       assert.ok(
         !/error:\s*err\?\.message/.test(content),
@@ -54,14 +50,12 @@ test('Security Guardrails & Input Validation Specification', async (t) => {
     }
   });
 
-  await t.test('AI Lab endpoints apply the shared validators (length caps, allowed algorithms)', () => {
-    const resume = readSource('functions/api/lab/resume.ts');
-    assert.ok(resume.includes('validateResumeInput'), 'resume function must use validateResumeInput (enforces the 15,000 char cap)');
-    assert.ok(resume.includes('checkRateLimit'), 'resume function must enforce checkRateLimit');
-
-    const marketmatch = readSource('functions/api/lab/marketmatch.ts');
-    assert.ok(marketmatch.includes('validateMarketMatchParams'), 'marketmatch function must validate algorithm and cluster count');
-    assert.ok(marketmatch.includes('checkRateLimit'), 'marketmatch function must enforce checkRateLimit');
+  await t.test('AI Lab demos run in the browser and call no endpoint', () => {
+    assert.ok(!fs.existsSync(path.join(ROOT_DIR, 'functions', 'api', 'lab')), 'the lab endpoints were removed');
+    for (const demo of ['ResumeAnalyzerDemo', 'MarketMatchDemo', 'FitTrackDemo']) {
+      assert.ok(!readSource(`components/lab/${demo}.tsx`).includes('fetch('), `${demo} must not send data to a server`);
+    }
+    assert.ok(readSource('lib/lab/resume-score.ts').includes('validateResumeInput'), 'resume scoring must keep the length limits');
   });
 
   await t.test('Rate limiting is not implemented with a per-isolate in-memory Map', () => {

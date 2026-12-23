@@ -1,18 +1,5 @@
 const USERNAME = process.env.NEXT_PUBLIC_GITHUB_USERNAME || 'OxDurgeshxO'
 
-export interface GitHubProfile {
-  login: string
-  name: string
-  bio: string | null
-  avatar_url: string
-  public_repos: number
-  followers: number
-  following: number
-  html_url: string
-  location: string | null
-  blog: string | null
-}
-
 export interface GitHubRepo {
   id: number
   name: string
@@ -154,14 +141,6 @@ export const FALLBACK_TOP_5_REPOS: GitHubRepo[] = [
     live_url: 'https://roleradar.durgeshdsinha.workers.dev',
   },
 ]
-
-export async function fetchGitHubProfile(): Promise<GitHubProfile> {
-  const res = await fetch(`https://api.github.com/users/${USERNAME}`, {
-    next: { revalidate: 3600 },
-  })
-  if (!res.ok) throw new Error('Failed to fetch GitHub profile')
-  return res.json()
-}
 
 export async function fetchGitHubRepos(): Promise<GitHubRepo[]> {
   try {
