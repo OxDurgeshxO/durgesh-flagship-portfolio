@@ -49,7 +49,7 @@ export default function RecruiterHero() {
       </motion.p>
 
       <motion.p {...rise(3)} className="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-body">
-        MCA (AIML) scholar at Sri Balaji University Pune building production-grade AI systems, multi-modal computer vision pipelines, and resilient full-stack web platforms with sub-50ms inference.
+        MCA (AIML) scholar at Sri Balaji University Pune building AI applications, machine learning projects and full-stack web apps.
       </motion.p>
 
       <motion.ul {...rise(4)} aria-label="Candidate details" className="mt-6 flex flex-wrap gap-2.5">
@@ -60,7 +60,7 @@ export default function RecruiterHero() {
           <MapPin aria-hidden className="size-3.5 text-primary" /> Pune, Maharashtra, India (Open to Relocation &amp; Remote)
         </li>
         <li className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] px-3 py-1 font-mono text-xs text-[var(--accent-lab)]">
-          <CheckCircle2 aria-hidden className="size-3.5" /> Available Immediately for 2026 Opportunities
+          <CheckCircle2 aria-hidden className="size-3.5" /> Available Immediately
         </li>
       </motion.ul>
 

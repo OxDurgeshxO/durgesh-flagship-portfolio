@@ -104,12 +104,12 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     title: "MarketMatch-AI — Customer Segmentation & Recommender",
     category: "Machine Learning",
     badge: "Unsupervised ML",
-    role: "Lead ML Engineer",
+    role: "ML Developer",
     description:
-      "End-to-end machine learning pipeline clustering retail consumer behaviors using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.",
+      "End-to-end machine learning pipeline clustering synthetic retail customers using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.",
     challenge:
       "Retail customer transaction datasets contain high-dimensional noise and outliers; blasting generic promotions burns ad budget with low conversion.",
-    metrics: "High Silhouette Clustering · 2D/3D PCA Visuals · Instant CSV Inference",
+    metrics: "0.507 Silhouette (K=5) · 2D/3D PCA Visuals · Synthetic Data",
     tags: ["Python 3.10", "Scikit-Learn", "K-Means", "DBSCAN", "Streamlit", "Pandas", "Plotly"],
     accent: "#f43f5e",
     icon: ShoppingBag,
@@ -122,7 +122,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Nearest Neighbors Engine: Instant cosine distance similarity queries recommending targeted promotional campaigns.",
     ],
     impact: [
-      "Validated 4 distinct high-converting customer personas on retail benchmark data.",
+      "Five customer personas from 4,000 synthetic records.",
       "Interactive cloud dashboard runs fully in the browser (stlite) on Cloudflare Workers, with zero hosting cost.",
       "Real-time ingestion and instant clustering upon CSV file upload.",
     ],
@@ -157,30 +157,30 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
   },
   {
     id: "fittrack",
-    title: "FitTrack AI — Computer Vision Fitness Platform",
-    category: "Computer Vision",
-    badge: "9-Page Architecture",
-    role: "Lead Full-Stack & Computer Vision Engineer",
+    title: "FitTrack — Fitness App Demo",
+    category: "Full Stack",
+    badge: "Prototype",
+    role: "Developer",
     description:
-      "Production-grade 9-page fitness engineering platform featuring real-time MediaPipe pose estimation, kinematic joint angle tracking, exercise rep counting, wearable sensor telemetry, and workout analytics.",
+      "A front-end demo of a fitness app with a calorie planner, heart rate zones and an exercise guide, plus a tested TypeScript library that counts reps from body landmarks. The two are not connected yet, and the demo's pose data is sample data.",
     challenge:
-      "Executing computer vision pose estimation inside browser runtimes blocks the main JavaScript thread, causing dropped video frames and erratic rep counting.",
-    metrics: "Sub-50ms Pose Inference · 60 FPS UI Thread · 9 Core Platform Modules",
-    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "MediaPipe Pose", "Web Workers", "WebSockets"],
+      "Noisy joint angles near a threshold can count one rep twice, so the counting rules need to be clear and testable.",
+    metrics: "3 Exercise Counters · Tested Library · No Backend",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
     accent: "#fb7185",
     icon: Activity,
     githubUrl: "https://github.com/OxDurgeshxO/fitness-platform-architecture",
-    demoUrl: undefined,
-    limitation: "Loose or baggy clothing can occasionally distort precise knee angle kinematics.",
+    demoUrl: "https://fitness-coach.durgeshdsinha.workers.dev/",
+    limitation: "No pose detection yet. Reps, angles and heart rate in the demo are sample values.",
     architecture: [
-      "Web Worker Offloading: MediaPipe 33-point body landmark inference executes in background workers to keep UI at 60 FPS.",
-      "Kinematics Math Engine: Calculates hip-knee-ankle vector dot products for exercise form scoring.",
-      "WebSocket Telemetry Hub: Real-time bi-directional streaming between wearable sensors and coaching UI.",
+      "Web Demo: Calorie planner, heart rate zones, exercise list and a coach with prepared answers.",
+      "Joint Angles: Calculates the angle at a joint from three body landmarks.",
+      "Rep Counter: A state machine for squats, push-ups and Romanian deadlifts.",
     ],
     impact: [
-      "Sub-50ms pose inference latency achieved across standard laptop webcams.",
-      "9 Comprehensive Architecture Pages spanning workouts, analytics, nutrition, and telemetry.",
-      "Multi-Agent coaching with contextual posture feedback and form correction tips.",
+      "Live front-end demo on Cloudflare Workers.",
+      "Rep counting and workout sessions covered by automated tests.",
+      "Calorie targets never go below 1200 kcal.",
     ],
   },
 ];
@@ -271,7 +271,7 @@ export default function FeaturedProjectsSection() {
               }}
               className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? "bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-lg shadow-purple-500/25 border border-purple-400/50 scale-105"
+                  ? "bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-lg shadow-purple-500/25 border border-purple-400/50 scale-105"
                   : "glass text-body hover:text-ink hover:border-primary/40 border border-border/60"
               }`}
             >
@@ -397,7 +397,7 @@ export default function FeaturedProjectsSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={() => trackEvent("project_view", { project_id: proj.id, url: proj.demoUrl })}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] px-5 py-3 text-xs md:text-sm font-semibold text-white shadow-lg shadow-black/20 hover:opacity-90 transition-all w-full sm:w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
+                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] px-5 py-3 text-xs md:text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 hover:opacity-90 transition-all w-full sm:w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
                           >
                             <ExternalLink className="size-4" />
                             Live Demo
@@ -566,7 +566,7 @@ export default function FeaturedProjectsSection() {
                       href={selectedProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
                     >
                       <ExternalLink className="size-3.5" />
                       Live Demo

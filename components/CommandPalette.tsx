@@ -140,11 +140,11 @@ export default function CommandPalette() {
       {
         id: "case-fittrack",
         category: "Case Studies",
-        title: "Case Study: FitTrack AI Platform",
-        subtitle: "Realtime computer vision kinematics and rep counter pipeline",
+        title: "Case Study: FitTrack Fitness App",
+        subtitle: "Fitness app demo and a tested rep counting library",
         icon: Activity,
         shortcut: "/fittrack",
-        aliases: ["fittrack", "fitness", "cv", "mediapipe", "kinematics"],
+        aliases: ["fittrack", "fitness", "reps"],
         perform: () => {
           router.push("/work/fittrack");
         },
@@ -236,7 +236,7 @@ export default function CommandPalette() {
         perform: async () => {
           const text = `${OWNER.name} - ${OWNER.title}
 MCA (AIML) at Sri Balaji University Pune (2025-2027) | UNLOX® AI Fellow | Be10x AI Cohort Member.
-Autonomous AI systems, Real-Time MediaPipe (<50ms), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
+Autonomous AI systems, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
 Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
           await copyToClipboard(text);
           triggerToast("✓ Candidate summary copied to clipboard!");
@@ -270,7 +270,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         id: "ai-lab",
         category: "Quick Actions",
         title: "Interactive AI Engineering Lab",
-        subtitle: "Live ATS scoring, pose kinematics, and PCA clustering",
+        subtitle: "Resume keyword match, rep counting and customer segments",
         icon: FlaskConical,
         shortcut: "/lab",
         aliases: ["lab", "ai", "demos", "fittrack", "marketmatch", "experiments"],
@@ -541,11 +541,11 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
       {
         id: "cs-fitness",
         category: "Case Studies",
-        title: "FitTrack AI — Pose Architecture Study",
-        subtitle: "MediaPipe 33-point pose kinematics & Web Workers",
+        title: "FitTrack Fitness App",
+        subtitle: "Prototype: web demo and rep counting library",
         icon: Cpu,
         shortcut: "STUDY",
-        aliases: ["fittrack", "fitness", "pose", "mediapipe", "computer vision", "case study", "work"],
+        aliases: ["fittrack", "fitness", "reps", "case study", "work"],
         perform: () => {
           router.push("/work/fittrack");
         },
@@ -742,7 +742,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                         <div
                           className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                             isSelected
-                              ? "bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-md shadow-purple-500/30"
+                              ? "bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-md shadow-purple-500/30"
                               : "bg-muted text-primary border border-border"
                           }`}
                         >

@@ -6,7 +6,7 @@ export const OWNER = {
   location: 'Pune, Maharashtra, India',
   github: 'https://github.com/OxDurgeshxO',
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || 'https://www.linkedin.com/in/durgesh-dutt-s-4ba74924b',
-  bio: 'MCA (AIML) student at Sri Balaji University, Pune. AI Program Fellow at UNLOX® & Be10x AI Cohort Member. Building autonomous AI systems, full-stack platforms, and production-grade ML pipelines.',
+  bio: 'MCA (AIML) student at Sri Balaji University, Pune. AI Program Fellow at UNLOX® & Be10x AI Cohort Member. Building AI applications, machine learning projects and full-stack web apps.',
 }
 
 export const SKILLS = [

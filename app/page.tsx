@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { fetchGitHubProfile, fetchGitHubRepos, GitHubRepo } from '@/lib/github'
+import { fetchGitHubRepos, GitHubRepo } from '@/lib/github'
 import Navbar from '@/components/sections/Navbar'
 import HeroV2 from '@/components/redesign/HeroV2'
 import { PortfolioShell } from '@/components/PortfolioShell'
@@ -20,11 +20,9 @@ export const metadata: Metadata = {
 
 
 export default async function Home() {
-  let profile = null
   let repos: GitHubRepo[] = []
 
   try {
-    profile = await fetchGitHubProfile()
     repos = await fetchGitHubRepos()
   } catch {
     console.warn('GitHub API unavailable - using fallback data')
@@ -45,7 +43,7 @@ export default async function Home() {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_30rem_at_50%_30rem,rgb(var(--gradient-start-rgb)/0.10),transparent_70%),radial-gradient(ellipse_70%_60rem_at_50%_100%,rgb(var(--gradient-end-rgb)/0.08),transparent_70%)]"
           />
           <div className="relative z-10">
-            <AboutSection profile={profile} />
+            <AboutSection />
             <ExperienceSection />
             <EducationSection />
             <FeaturedProjectsSection />

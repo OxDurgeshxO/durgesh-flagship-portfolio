@@ -160,108 +160,82 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   fittrack: {
     slug: 'fittrack',
-    contribution: "Engineered client-side MediaPipe landmark ingestion pipeline, trigonometric joint angle calculations, and real-time state machine for rep tracking.",
-    title: 'FitTrack AI Fitness Platform',
-    tagline: 'Edge Computer Vision & Real-Time Biomechanical Feedback Platform',
-    category: 'Computer Vision & Wearable IoT',
-    badge: 'Enterprise Multi-Modal Spec',
-    role: 'Computer Vision & Systems Architect',
+    contribution: 'Built the web demo and the rep counting library, including the joint angle math and the state machine that counts a rep.',
+    title: 'FitTrack Fitness App',
+    tagline: 'Fitness App Demo and a Tested Rep Counting Library',
+    category: 'Full Stack & Fitness',
+    badge: 'Prototype',
+    role: 'Developer',
     timeline: 'August 2026 – Present',
     githubUrl: 'https://github.com/OxDurgeshxO/fitness-platform-architecture',
+    demoUrl: 'https://fitness-coach.durgeshdsinha.workers.dev/',
     accent: '#fb7185',
     overview:
-      'FitTrack is a production-grade 9-page multi-modal fitness architecture utilizing Google MediaPipe 33-point skeletal landmark detection, trigonometric joint-angle vector kinematics, and web worker isolation to provide real-time form correction under 50ms latency.',
+      "A front-end demo of a fitness app with a calorie planner, heart rate zones and an exercise guide, plus a tested TypeScript library that counts reps from body landmarks. The two are not connected yet, and the demo's pose data is sample data.",
     problem:
-      'Running deep learning computer vision models directly in client web browsers typically saturates the main JavaScript UI thread, dropping frame rates below 15 FPS and rendering real-time form correction feedback unusable on standard consumer laptops.',
+      'Counting reps from body landmarks sounds simple, but noisy angles near a threshold can count one rep twice. The counting rules need to be clear and testable.',
     targetUsers: [
-      'Athletes and gym members requiring real-time squat and deadlift biomechanical validation',
-      'Physical therapy patients monitoring range-of-motion recovery',
-      'Personal trainers managing distributed client telemetry across wearable sensors',
+      'People planning calories and training heart rate zones',
+      'Developers who want rep counting logic they can read and test',
     ],
     metrics: [
-      { label: 'Pose Inference', value: '< 45ms Latency', detail: '33-point skeletal landmark computation in background thread' },
-      { label: 'UI Responsiveness', value: '60 FPS Solid', detail: 'Zero main-thread jank achieved via Web Worker offloading' },
-      { label: 'Platform Scope', value: '9 Core Modules', detail: 'Workouts, telemetry, AI coach, diet, analytics, and IoT' },
-      { label: 'Camera Privacy', value: '100% Client-Side', detail: 'Zero video stream upload to external cloud servers' },
+      { label: 'Status', value: 'Prototype', detail: 'Front end only, with no backend' },
+      { label: 'Rep Counters', value: '3 Exercises', detail: 'Squats, push-ups and Romanian deadlifts' },
+      { label: 'Calorie Floor', value: '1200 kcal', detail: 'The planner never suggests less' },
+      { label: 'Data', value: 'Not Saved', detail: 'Nothing you enter is stored or sent' },
     ],
     technologies: [
+      { name: 'Next.js 16', category: 'Framework' },
+      { name: 'React 19', category: 'Frontend' },
       { name: 'TypeScript', category: 'Language' },
-      { name: 'Google MediaPipe Pose', category: 'Computer Vision' },
-      { name: 'Web Workers API', category: 'Concurrency' },
-      { name: 'WebSockets', category: 'Realtime Telemetry' },
-      { name: 'Canvas 2D / WebGL', category: 'Rendering' },
-      { name: 'Tailwind CSS', category: 'UI' },
+      { name: 'Tailwind CSS', category: 'Styling' },
+      { name: 'pnpm workspaces', category: 'Monorepo' },
     ],
     architecture: {
       summary:
-        'A decoupled multi-threaded pipeline where camera frames are transferred via OffscreenCanvas to a dedicated Web Worker running MediaPipe, while the main thread renders 60 FPS visual telemetry.',
+        'A static Next.js app for the demo, next to separate TypeScript packages for joint angles, rep counting and workout sessions.',
       nodes: [
-        { name: 'Camera Stream Capturer', type: 'client', description: 'Requests 720p 30fps webcam feed with explicit user consent.' },
-        { name: 'Offscreen Web Worker', type: 'engine', description: 'Executes MediaPipe 33 landmark inference without blocking UI.' },
-        { name: 'Joint Kinematics Engine', type: 'engine', description: 'Computes dot-product cosine angles across hip, knee, and ankle.' },
-        { name: 'Form Validation State Machine', type: 'service', description: 'Tracks repetition ascent/descent states and depth flags.' },
-        { name: 'Audio Speech Feedback', type: 'client', description: 'Synthesizes real-time posture adjustments via Web Speech API.' },
+        { name: 'Web Demo', type: 'client', description: 'Calorie planner, heart rate zones, exercise list and a coach with prepared answers.' },
+        { name: 'Joint Angles', type: 'engine', description: 'Calculates the angle at a joint from three body landmarks.' },
+        { name: 'Rep Counter', type: 'engine', description: 'Moves between phases of an exercise and counts completed reps.' },
+        { name: 'Workout Session', type: 'service', description: 'Groups reps into sets and sessions.' },
       ],
       dataFlowSteps: [
-        'User grants webcam permission; video element acquires 720p feed.',
-        'Frames are captured and piped into a dedicated Web Worker via transferable ImageBitmap.',
-        'MediaPipe predicts 33 3D skeletal coordinates with sub-50ms inference.',
-        'Kinematics engine calculates joint vectors (e.g., knee flexion angle θ = arccos(v1 · v2)).',
-        'State machine validates rep completion (e.g., squat depth < 90°) and identifies valgus collapse.',
-        'Telemetry dispatched to main thread for HUD overlay and voice synthesis feedback.',
+        'The library receives body landmarks as input.',
+        'Three landmarks give the angle at a joint, such as the knee.',
+        'The angle moves a state machine between the top and bottom of the exercise.',
+        'A rep is counted when the full movement is complete.',
       ],
-      diagramAscii: `
-[Webcam Feed (720p)] ──> [ImageBitmap Transfer]
-                                │
-                                ▼ (Background Thread)
-                       [MediaPipe Web Worker]
-                                │
-                                ▼
-                    [Joint-Angle Trigonometry]
-                                │
-                                ▼
-                    [Form State & Rep Machine]
-                                │
-                                ▼ (Dispatched to UI)
-         [Canvas 60 FPS HUD] + [Web Audio Speech Feedback]
-      `,
+      diagramAscii: '[Body Landmarks] -> [Joint Angle] -> [Phase State Machine] -> [Rep Count]',
     },
     tradeoffs: [
       {
-        decision: 'Web Worker Landmark Inference vs Main Thread',
-        chosen: 'Web Worker with Transferable ImageBitmaps',
-        alternative: 'Direct Canvas Processing on Main Thread',
-        rationale:
-          'MediaPipe inference consumes 15–25ms of CPU time per frame. Keeping it on the main thread causes UI stuttering and unresponsiveness. Workers guarantee a smooth 60 FPS user experience.',
-      },
-      {
-        decision: 'Trigonometric Heuristic Validation vs End-to-End Deep Learning Classifier',
-        chosen: 'Geometric Joint Angle Heuristics',
-        alternative: 'End-to-End Video Action Recognition Transformer',
-        rationale:
-          'Biomechanical exercise rules (e.g. knee depth past parallel) are mathematically well-defined. Geometric heuristics are 100x faster, fully explainable, and execute with zero server GPU cost.',
+        decision: 'Angle rules vs a trained classifier',
+        chosen: 'Angle rules',
+        alternative: 'A model that classifies video clips',
+        rationale: 'Rules can be read, tested and adjusted per exercise, and they need no training data.',
       },
     ],
     failureHandling: [
-      'Low Light / Partial Occlusion: When landmark confidence drops below 0.65, the system flags a "Step Back into Frame" toast and pauses rep incrementing.',
-      'Thermal Throttle Detection: If frame processing exceeds 80ms consecutively, downscales resolution dynamically from 720p to 480p to preserve hardware stability.',
+      'The calorie planner keeps targets at or above 1200 kcal.',
+      'The demo coach checks for warning signs such as chest pain before anything else.',
     ],
     securityPrivacy: [
-      'Absolute Video Isolation: All image frames remain inside browser RAM and are immediately garbage collected. No video is ever sent over the network.',
-      'Opt-In Device Authorization: Camera hardware is only accessed after an explicit button click with clear indicator LEDs.',
+      'There is no backend. Everything in the demo runs in the browser.',
+      'The camera view only shows your own video. Nothing is recorded or sent.',
     ],
     resultsAndImpact: [
-      'Stable 60 FPS telemetry overlay on standard laptop hardware.',
-      'Deterministic biomechanical angle-threshold heuristic verified across standard squat and push-up exercise routines.',
-      'Zero cloud video processing costs.',
+      'Live demo on Cloudflare Workers.',
+      'Rep counting and workout sessions are covered by automated tests.',
     ],
     limitations: [
-      'Baggy clothing can introduce 5–10% variance in joint coordinate estimation.',
-      'Requires adequate room lighting and full-body framing.',
+      'No pose detection: reps, angle and accuracy in the demo are sample values.',
+      'Heart rate, leaderboard and badges are sample data.',
+      'The rep counting library is not connected to the web app yet.',
     ],
     futureRoadmap: [
-      'Wearable BLE heart rate telemetry integration.',
-      'Apple Watch & Wear OS companion sensor sync.',
+      'Connect a pose detection model to the rep counting library.',
+      'Measure its speed and accuracy on real videos.',
     ],
   },
 
@@ -269,16 +243,16 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'marketmatch-ai',
     contribution: "Designed the RFM feature extraction pipeline, K-Means and DBSCAN clustering models in Python, PCA 2D/3D projection, and interactive Streamlit UI.",
     title: 'MarketMatch-AI',
-    tagline: 'Enterprise E-Commerce RFM Customer Intelligence & Lookalike Studio',
+    tagline: 'Customer Segmentation and Lookalike Search',
     category: 'Applied AI & Customer Intelligence',
-    badge: 'Tier-S Showcase',
-    role: 'Lead ML Engineer & Data Architect',
+    badge: 'Live Demo',
+    role: 'ML Developer',
     timeline: 'July 2026 – Present',
     githubUrl: 'https://github.com/OxDurgeshxO/MarketMatch-AI',
     demoUrl: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
     accent: '#f43f5e',
     overview:
-      'An enterprise customer segmentation and lookalike audience platform transforming 4,000 retail records into actionable marketing cohorts using log-transformed RFM feature engineering, K-Means ($K=5$), Gaussian Mixture Models (GMM), and DBSCAN anomaly detection.',
+      'A customer segmentation app that groups 4,000 synthetic customer records by recency, frequency and spend, using K-Means (K=5), Gaussian Mixture Models (GMM) and DBSCAN.',
     problem:
       'Retail organizations frequently execute uniform marketing campaigns that burn capital on inactive customers while failing to nurture high-spending VIPs. High-dimensional transaction logs contain non-linear spend distributions and extreme outliers that distort traditional segmentation.',
     targetUsers: [
@@ -287,10 +261,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'Data Analysts modeling customer lifetime value (CLV) and churn probabilities',
     ],
     metrics: [
-      { label: 'Customer Cohort', value: '4,000 Records', detail: 'Verified real-world e-commerce purchase logs' },
-      { label: 'Cluster Quality', value: '0.507 Silhouette', detail: 'Optimized K-Means inertia and GMM BIC validation' },
-      { label: 'Audience Export', value: '1-Click CSV', detail: 'Formatted for Meta Ads & Google Customer Match' },
-      { label: 'Inference Speed', value: '< 10ms', detail: 'Pre-serialized .joblib pipelines in memory' },
+      { label: 'Customer Cohort', value: '4,000 Records', detail: 'Synthetic data created for this project' },
+      { label: 'Cluster Quality', value: '0.507 Silhouette', detail: 'K-Means at K=5, on the synthetic data' },
+      { label: 'Audience Export', value: '1-Click CSV', detail: 'Download the labelled customers' },
+      { label: 'Methods', value: '3 Algorithms', detail: 'K-Means, GMM and DBSCAN' },
     ],
     technologies: [
       { name: 'Python 3.11', category: 'Language' },
@@ -311,10 +285,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         { name: 'k-NN Lookalike Engine', type: 'service', description: 'Calculates cosine similarity to match new leads to top cohorts.' },
       ],
       dataFlowSteps: [
-        'Raw transaction ledger ingested via CSV (Customer ID, Invoice Date, Quantity, Price).',
-        'RFM feature transformation computes Recency, Frequency, and Monetary Value per customer.',
+        'Customer records are loaded from the bundled data or an uploaded CSV.',
+        'Recency, frequency and monetary value describe each customer.',
         'Log1p scaling and StandardScaler normalize skewed monetary distributions.',
-        'K-Means ($K=5$) classifies customers into 5 strategic persona tiers.',
+        'K-Means (K=5) groups customers into 5 personas.',
         'GMM computes soft cluster assignment probabilities; DBSCAN separates high-value outliers.',
         'Interactive Streamlit studio renders 3D Plotly visual coordinates and ROI marketing simulators.',
       ],
@@ -353,20 +327,18 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
     failureHandling: [
-      'Missing Value Imputation: Automatically flags and filters negative order quantities (returns/cancellations) into an isolated audit track.',
-      'Dataset Drift Warning: If new incoming CSV data shifts feature standard deviations by > 25%, triggers a retrain notification.',
+      'If the dataset is missing, the app shows an error message instead of an empty dashboard.',
     ],
     securityPrivacy: [
-      'Customer Anonymization: Hashes customer email and IDs with SHA-256 before model ingestion.',
-      'Ephemeral Processing: In-memory Pandas processing without persisting customer PII to disk.',
+      'The bundled data is synthetic, so it contains no real customers.',
+      'The hosted demo runs in the browser with stlite.',
     ],
     resultsAndImpact: [
-      'Validated RFM behavioral cohort segmentation with higher conversion potential in targeted campaign simulations.',
-      '5 distinct, interpretable customer personas validated by business leadership.',
-      '1-click export compatible with Meta Ads Custom Audiences and Klaviyo email lists.',
+      'Five readable customer personas, with a silhouette score of 0.507.',
+      'CSV export of the results.',
     ],
     limitations: [
-      'Requires at least 1,000 transaction records for statistically stable GMM covariance convergence.',
+      'Results come from synthetic data and have not been tested on real customers.',
       'Does not incorporate qualitative customer review sentiment.',
     ],
     futureRoadmap: [
@@ -459,7 +431,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     limitations: [
       'The voice pipeline is turn-based: the reply is synthesized after the full response is ready.',
-      'The online demo does not run the Python backend.',
+      'The online demo does not run the Python backend. Its chat uses the public Pollinations text service instead of Gemini.',
     ],
     futureRoadmap: [
       'WebRTC direct data channel support for ultra-low latency mobile streaming.',

@@ -9,11 +9,11 @@ import { card, focusRing, Reveal } from "@/components/redesign/ui";
 const CANDIDATE_SUMMARY = `Durgesh Dutt Sinha — AIML Engineer & Full-Stack Architect
 • Master of Computer Applications (AIML) at Sri Balaji University Pune (2025–2027) | BCA Graduate.
 • Fellowships: UNLOX® AI Program Fellow, Be10x AI Cohort Member.
-• Core Competencies: Autonomous AI Agents, Real-Time MediaPipe Computer Vision (<50ms latency), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn (K-Means/GMM/DBSCAN), AWS Cloud Pipelines.
+• Core Competencies: Autonomous AI Agents, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn (K-Means/GMM/DBSCAN), AWS Cloud Pipelines.
 • Featured Platforms:
   - RoleRadar: resume-to-role matching with skill gaps and 8 ATS readiness checks.
-  - AI Fitness Ecosystem: Edge pose estimation & biomechanical form validation.
-  - MarketMatch-AI: Retail RFM segmentation & lookalike recommendation engine.
+  - CNN-STREAMLIT: Fashion-MNIST image classifier (89.3% test accuracy) running in the browser.
+  - MarketMatch-AI: RFM customer segmentation and lookalike search on synthetic data.
 • Contact: ${OWNER.email} | ${OWNER.github} | ${OWNER.linkedin}`;
 
 export default function RecruiterSummary() {

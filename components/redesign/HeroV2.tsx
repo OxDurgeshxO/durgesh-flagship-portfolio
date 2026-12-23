@@ -83,7 +83,7 @@ export default function HeroV2() {
             onClick={togglePerf}
             aria-pressed={lite}
             aria-label={lite ? 'Lite visuals on. Switch to full visuals' : 'Full visuals on. Switch to lite visuals'}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-[var(--bg-primary)]/60 px-3 py-1 font-mono text-xs tracking-wider text-body backdrop-blur-md transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-[var(--bg-primary)] px-3 py-1 font-mono text-xs tracking-wider text-body backdrop-blur-md transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <Zap aria-hidden className={`size-3 ${lite ? 'text-muted-foreground' : 'text-primary'}`} />
             Visuals: {lite ? 'Lite' : 'Full'}
@@ -97,7 +97,7 @@ export default function HeroV2() {
           <span className="gradient-text">{OWNER.name}</span>
         </motion.h1>
 
-        <motion.p {...rise(2)} className="mt-5 flex min-h-[1.75rem] items-center justify-center font-mono text-base text-ink sm:text-lg">
+        <motion.p {...rise(2)} className="mt-5 flex min-h-[3rem] items-start justify-center sm:min-h-[1.75rem] font-mono text-base text-ink sm:text-lg">
           {!typing ? (
             ROLES[0]
           ) : (

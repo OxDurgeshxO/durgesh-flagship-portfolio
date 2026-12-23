@@ -17,7 +17,7 @@ const PROOF_ITEMS: ProofItem[] = [
   {
     icon: FolderGit2,
     label: 'Shipped Projects',
-    value: <><CountUp to={STATS.aiProjects} />+ AI &amp; OSS Projects</>,
+    value: <><CountUp to={STATS.aiProjects} /> AI &amp; OSS Projects</>,
     href: '#projects',
   },
   {
@@ -28,7 +28,7 @@ const PROOF_ITEMS: ProofItem[] = [
   {
     icon: Globe,
     label: 'Live Deployments',
-    value: <><CountUp to={STATS.verifiedDeployments} /> Verified Production</>,
+    value: <><CountUp to={STATS.verifiedDeployments} /> Live Sites</>,
     href: '#featured-projects',
   },
   {

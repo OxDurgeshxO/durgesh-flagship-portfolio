@@ -67,7 +67,7 @@ Every architectural concept, mathematical model, and implementation detail from 
   * **Interactive AI Labs (`components/lab/*`)**:
     * `VectorEmbeddingSandbox.tsx` & `lib/vector-math.ts`: Live 2D cosine similarity cluster sandbox calculating exact dot-product projections in the browser:
       $$\text{similarity} = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\|_2 \|\mathbf{B}\|_2}$$
-    * `FitTrackDemo.tsx`: Webcam kinematic mirror running joint angle trigonometry on hip-knee-ankle vectors.
+    * `FitTrackDemo.tsx`: Animation that shows how a joint angle becomes a rep count.
   * **Automated Asset Generators (`scripts/*`)**:
     * `scripts/generate-og-cards.mjs`: Programmatic script that generates 1200x630 SVG/PNG preview banners for LinkedIn, Twitter, and WhatsApp sharing.
     * `scripts/generate-resume-pdf.mjs`: Automated Puppeteer headless browser script that compiles `public/resume.pdf` directly from the web route.

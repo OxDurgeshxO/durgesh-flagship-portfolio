@@ -38,7 +38,7 @@ export default function ErrorBoundary({
           <div className="flex flex-wrap gap-3.5 justify-center items-center">
             <button
               onClick={() => reset()}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white font-semibold hover:opacity-95 transition-all inline-flex items-center gap-2 shadow-lg shadow-black/20 text-sm cursor-pointer"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground font-semibold hover:opacity-95 transition-all inline-flex items-center gap-2 shadow-lg shadow-black/20 text-sm cursor-pointer"
             >
               <RefreshCw className="size-4" />
               <span>Try Again</span>

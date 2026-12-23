@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Play, Pause, RotateCcw, Activity, ShieldAlert, Cpu, Video, CheckCircle2, Zap, Info } from 'lucide-react';
+import { Play, Pause, RotateCcw, Activity, ShieldAlert } from 'lucide-react';
 
 interface Landmark {
   x: number;
@@ -20,17 +20,12 @@ interface PoseFrame {
 export function FitTrackDemo() {
   const [exercise, setExercise] = useState<'squat' | 'bicep_curl'>('squat');
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [useCamera, setUseCamera] = useState<boolean>(false);
   const [repCount, setRepCount] = useState<number>(0);
   const [currentAngle, setCurrentAngle] = useState<number>(170);
   const [currentPhase, setCurrentPhase] = useState<string>('Standing Lockout');
   const [activeWarning, setActiveWarning] = useState<string | null>(null);
-  const [fps, setFps] = useState<number>(60);
-  const [latencyMs, setLatencyMs] = useState<number>(31);
-  const [cameraError, setCameraError] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const frameIndexRef = useRef<number>(0);
   const repStateRef = useRef<{ inRep: boolean; reachedBottom: boolean }>({ inRep: false, reachedBottom: false });
@@ -123,22 +118,8 @@ export function FitTrackDemo() {
 
   const drawFrame = useCallback(
     (ctx: CanvasRenderingContext2D, width: number, height: number, frame: PoseFrame) => {
-      // Clear background or render active camera feed
-      if (useCamera && videoRef.current && videoRef.current.readyState >= 2) {
-        ctx.save();
-        // Mirror video horizontally for natural webcam interaction
-        ctx.translate(width, 0);
-        ctx.scale(-1, 1);
-        ctx.drawImage(videoRef.current, 0, 0, width, height);
-        ctx.restore();
-
-        // Dark contrast veil so neon joint markers pop
-        ctx.fillStyle = 'rgba(9, 13, 22, 0.65)';
-        ctx.fillRect(0, 0, width, height);
-      } else {
-        ctx.fillStyle = '#090d16';
-        ctx.fillRect(0, 0, width, height);
-      }
+      ctx.fillStyle = '#090d16';
+      ctx.fillRect(0, 0, width, height);
 
       // Grid overlay
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
@@ -258,19 +239,8 @@ export function FitTrackDemo() {
       ctx.font = '10px monospace';
       ctx.fillText(`PHASE: ${frame.phase.toUpperCase()}`, 24, 74);
     },
-    [exercise, useCamera]
+    [exercise]
   );
-
-  // Clean up camera stream on unmount
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    return () => {
-      if (videoEl && videoEl.srcObject) {
-        const stream = videoEl.srcObject as MediaStream;
-        stream.getTracks().forEach((t) => t.stop());
-      }
-    };
-  }, []);
 
   // Animation Loop
   useEffect(() => {
@@ -308,10 +278,6 @@ export function FitTrackDemo() {
         );
         setActiveWarning(frame.warning || null);
 
-        // Latency jitter for realistic edge telemetry
-        setLatencyMs(28 + Math.floor(Math.sin(time / 400) * 5) + 3);
-        setFps(59 + Math.round(Math.sin(time / 200)));
-
         const canvas = canvasRef.current;
         if (canvas) {
           const ctx = canvas.getContext('2d');
@@ -330,33 +296,6 @@ export function FitTrackDemo() {
     };
   }, [isPlaying, exercise, drawFrame]);
 
-  // Handle camera opt-in
-  const toggleCamera = async () => {
-    if (useCamera) {
-      // Turn off
-      setUseCamera(false);
-      if (videoRef.current && videoRef.current.srcObject) {
-        const tracks = (videoRef.current.srcObject as MediaStream).getTracks();
-        tracks.forEach((t) => t.stop());
-        videoRef.current.srcObject = null;
-      }
-      return;
-    }
-
-    try {
-      setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        videoRef.current.play().catch(() => {});
-      }
-      setUseCamera(true);
-    } catch {
-      setCameraError('Webcam permission was not granted or camera is unavailable. Fallback to synthetic kinematics active.');
-      setUseCamera(false);
-    }
-  };
-
   const resetSession = () => {
     setRepCount(0);
     frameIndexRef.current = 0;
@@ -370,16 +309,12 @@ export function FitTrackDemo() {
           <div className="flex items-center gap-2 mb-2">
             <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-lab-bg)] px-3 py-1 text-xs font-semibold text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
               <Activity className="h-3.5 w-3.5" />
-              FitTrack Kinematics Engine
+              FitTrack example
             </div>
-            <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/40 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-mono font-bold text-cyan-400">
-              <span className="size-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              BETA • KINEMATICS MIRROR
-            </span>
           </div>
-          <h2 className="text-2xl font-bold tracking-tight text-foreground">Computer Vision Pose & Rep Counter</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">How rep counting works</h2>
           <p className="text-sm text-muted-foreground">
-            Sub-50ms Edge pose estimation with real-time joint angle trigonometry and kinematic form correction.
+            An animated example with generated movement. It shows how a joint angle turns into phases and a rep count. It does not use a camera or a pose model.
           </p>
         </div>
 
@@ -400,52 +335,19 @@ export function FitTrackDemo() {
           </button>
           <button
             onClick={resetSession}
-            title="Reset Reps"
+            title="Reset reps" aria-label="Reset reps"
             className="rounded-lg border border-border bg-background p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
-          <button
-            onClick={toggleCamera}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
-              useCamera
-                ? 'border-red-500/30 bg-red-500/10 text-[var(--accent-critical)] hover:bg-red-500/20'
-                : 'border-border bg-background text-foreground hover:bg-muted'
-            }`}
-          >
-            <Video className="h-3.5 w-3.5" />
-            {useCamera ? 'Stop Cam' : 'Enable Cam'}
-          </button>
         </div>
       </div>
-
-      {cameraError && (
-        <div className="rounded-lg border border-[var(--accent-warm-border)] bg-[var(--accent-warm-bg)] p-3 text-xs text-[var(--accent-warm)] flex items-center gap-2">
-          <Info className="h-4 w-4 shrink-0" />
-          {cameraError}
-        </div>
-      )}
 
       {/* Main Visualizer + Stats Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Canvas Visualizer */}
         <div className="lg:col-span-2 relative aspect-[4/3] rounded-xl overflow-hidden border border-border/80 bg-[#090d16] flex items-center justify-center shadow-inner">
           <canvas ref={canvasRef} width={640} height={480} className="w-full h-full object-contain" />
-
-          {/* Hidden video element for opt-in webcam */}
-          <video ref={videoRef} playsInline muted className="hidden" />
-
-          {/* Real-time telemetry badges on canvas */}
-          <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-black/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
-              <Zap className="h-3 w-3" />
-              {latencyMs}ms LATENCY
-            </div>
-            <div className="inline-flex items-center gap-1.5 rounded-md bg-black/60 backdrop-blur-md px-2.5 py-1 text-[11px] font-mono text-[var(--accent-signal)] border border-[var(--accent-signal-border)]">
-              <Cpu className="h-3 w-3" />
-              {fps} FPS (EDGE)
-            </div>
-          </div>
 
           {/* Live Warning Banner */}
           {activeWarning && (
@@ -461,11 +363,8 @@ export function FitTrackDemo() {
           <div className="space-y-4">
             {/* Rep Counter Card */}
             <div className="rounded-xl border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] p-4 text-center">
-              <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-lab)]">Validated Repetitions</span>
+              <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-lab)]">Reps in this animation</span>
               <div className="text-5xl font-black text-foreground tracking-tight my-1">{repCount}</div>
-              <div className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-lab)]" /> Complete ROM Verified
-              </div>
             </div>
 
             {/* Real-time Angles & Phase */}
@@ -490,24 +389,8 @@ export function FitTrackDemo() {
               </div>
             </div>
 
-            {/* Architecture Details */}
-            <div className="rounded-xl border border-border/80 bg-background/50 p-4 text-xs space-y-2">
-              <div className="font-semibold text-foreground flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 text-[var(--accent-signal)]" />
-                Pipeline Architecture
-              </div>
-              <ul className="space-y-1.5 text-muted-foreground list-disc list-inside text-[11px]">
-                <li>Zero video transmission: frames evaluated strictly client-side.</li>
-                <li>Trigonometric angle extraction via 3D coordinates.</li>
-                <li>Hysteresis state machine eliminates rep stutter/flicker.</li>
-              </ul>
-            </div>
           </div>
 
-          <div className="rounded-lg border border-border/40 bg-muted/20 p-3 text-[11px] text-muted-foreground flex items-center gap-2">
-            <Info className="h-4 w-4 shrink-0 text-[var(--accent-signal)]" />
-            <span>Camera stream runs 100% locally in WebAssembly/WebGL memory; no frames or images leave your device.</span>
-          </div>
         </div>
       </div>
     </div>

@@ -49,7 +49,7 @@ export default function PerformanceModeToggle() {
       label: "Low-Bandwidth",
       description: "All 3D WebGL canvases unmounted. Zero audio overhead. Fast content-first layout with zero layout shift.",
       icon: Zap,
-      badge: "Instant < 80 KB",
+      badge: "No WebGL",
     },
   ];
 
