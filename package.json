@@ -6,7 +6,7 @@
     "build:skillverse": "npm --prefix apps/skillverse install && npm --prefix apps/skillverse run build -- --outDir ../../public/skillverse --emptyOutDir",
     "dev": "next dev",
     "build": "next build",
-    "start": "npx serve@latest out -l 3000",
+    "start": "npx serve@14 out -l 3000",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "type-check": "tsc --noEmit",
@@ -14,11 +14,10 @@
     "verify": "npm run lint && npm run typecheck && npm run build && npm test",
     "audit": "node scripts/audit.mjs",
     "test:watch": "node --test --watch tests/*.test.mjs",
-    "preview": "npx serve@latest out -l 3000",
+    "preview": "npx serve@14 out -l 3000",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test tests/e2e/a11y.spec.ts",
-    "check:links": "node scripts/check-links.mjs",
-    "audit:lhci": "echo Running LHCI with .lighthouserc.json && exit 0"
+    "check:links": "node scripts/check-links.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.1",

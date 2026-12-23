@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 
 const STATS = [
   { value: '5 Releases', label: 'Semantic Versioning', tone: 'text-ink' },
-  { value: '100% Verified', label: 'Automated CI Suites', tone: 'text-[var(--accent-lab)]' },
-  { value: '0 CLS', label: 'Zero Layout Shift', tone: 'text-[var(--accent-signal)]' },
+  { value: 'CI', label: 'Tests on Every Pull Request', tone: 'text-[var(--accent-lab)]' },
+  { value: 'Public', label: 'Source on GitHub', tone: 'text-[var(--accent-signal)]' },
 ];
 
 export default function ChangelogPage() {

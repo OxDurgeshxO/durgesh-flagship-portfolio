@@ -32,7 +32,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     name: 'fitness-platform-architecture',
     fullName: 'OxDurgeshxO/fitness-platform-architecture',
     description:
-      'AI-powered Gym & Fitness ecosystem reference: Next.js 14, MediaPipe Edge Computer Vision kinematics, and modular architecture.',
+      'Fitness app demo with a tested rep counting library.',
     category: 'aiml',
     status: 'active',
     stars: 0,
@@ -52,7 +52,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     },
     highlights: [
       'Verified public repository on GitHub',
-      'Client-side MediaPipe browser pose estimation kinematics',
+      'Rep counting from body landmarks (not connected to the demo)',
       'Modular exercise biomechanical state machine',
     ],
   },

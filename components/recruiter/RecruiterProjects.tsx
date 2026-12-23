@@ -1,18 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, Github, ArrowRight, Trophy, Activity, ShoppingBag } from "lucide-react";
+import { ExternalLink, Github, ArrowRight, Trophy, Eye, ShoppingBag } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { cardLift, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
 
 const MORE = [
   { href: "/work/jarvis-realtime-assistant", title: "jarvis-realtime-assistant", sub: "Voice AI • Whisper, Gemini & Edge-TTS Pipeline" },
-  { href: "/work/cnn-streamlit", title: "CNN-STREAMLIT Suite", sub: "Deep Learning • TensorFlow/Keras Multiclass Vision Engine" },
+  { href: "/work/fittrack", title: "FitTrack Fitness App", sub: "Prototype • Web demo and a tested rep counting library" },
 ];
 
 export default function RecruiterProjects() {
   const projects = [
     { ...CASE_STUDIES.roleradar, icon: Trophy },
-    { ...CASE_STUDIES.fittrack, icon: Activity },
+    { ...CASE_STUDIES["cnn-streamlit"], icon: Eye },
     { ...CASE_STUDIES["marketmatch-ai"], icon: ShoppingBag },
   ];
 
@@ -22,7 +22,7 @@ export default function RecruiterProjects() {
         id="recruiter-projects"
         kicker="Selected work"
         title="Top 3 Flagship Engineering Showcases"
-        sub="Selected platforms with full architecture specs, tradeoffs, and verified metrics"
+        sub="Selected platforms with full architecture specs, tradeoffs and limitations"
       />
 
       <div className="space-y-5">

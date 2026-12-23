@@ -1,9 +1,24 @@
 "use client"
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { OWNER } from '@/lib/data'
 import { copyToClipboard } from '@/lib/clipboard'
+
+// Spam check. Off until this key is set at build time, together with TURNSTILE_SECRET_KEY on the server.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
+const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+
+type Turnstile = {
+  render: (el: HTMLElement, options: Record<string, unknown>) => string
+  reset: (id: string) => void
+  remove: (id: string) => void
+}
+declare global {
+  interface Window {
+    turnstile?: Turnstile
+  }
+}
 
 const SUBJECT_OPTIONS = [
   '💼 Job Opportunity',
@@ -20,6 +35,40 @@ export default function ContactSection() {
   const [status, setStatus] = useState<'idle' | 'sent'>('idle')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const [formTouched, setFormTouched] = useState(false)
+  const turnstileBox = useRef<HTMLDivElement>(null)
+  const turnstileId = useRef<string | null>(null)
+
+  // Load the check only once someone starts the form, so other visitors never contact it.
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !formTouched || status === 'sent') return
+    const mount = () => {
+      if (!window.turnstile || !turnstileBox.current || turnstileId.current) return
+      turnstileId.current = window.turnstile.render(turnstileBox.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'dark',
+        callback: setTurnstileToken,
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken(''),
+      })
+    }
+    let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SCRIPT}"]`)
+    if (!script) {
+      script = document.createElement('script')
+      script.src = TURNSTILE_SCRIPT
+      script.async = true
+      document.head.appendChild(script)
+    }
+    script.addEventListener('load', mount)
+    mount()
+    return () => {
+      script.removeEventListener('load', mount)
+      if (turnstileId.current) window.turnstile?.remove(turnstileId.current)
+      turnstileId.current = null
+      setTurnstileToken('')
+    }
+  }, [formTouched, status])
 
   const handleCopyEmail = async () => {
     const ok = await copyToClipboard(OWNER.email)
@@ -61,6 +110,7 @@ export default function ContactSection() {
           subject: form.subject,
           message: form.message,
           _gotcha: gotcha,
+          turnstileToken,
         }),
       })
       let data: any = null
@@ -80,6 +130,9 @@ export default function ContactSection() {
       setError(err.message || 'Transmission failed. You can copy the draft or use your email client directly.')
     } finally {
       setLoading(false)
+      // Tokens are single-use, so a retry needs a new one.
+      if (turnstileId.current) window.turnstile?.reset(turnstileId.current)
+      setTurnstileToken('')
     }
   }
 
@@ -184,6 +237,7 @@ export default function ContactSection() {
         >
           <form
             onSubmit={handleSubmit}
+            onFocus={() => setFormTouched(true)}
             className="glass rounded-3xl p-6 sm:p-8 border border-border shadow-2xl relative overflow-hidden space-y-5"
           >
             {status === 'sent' ? (
@@ -191,7 +245,7 @@ export default function ContactSection() {
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-[var(--accent-lab)] border border-[var(--accent-lab-border)] flex items-center justify-center text-3xl mx-auto mb-4">
                   ✓
                 </div>
-                <h3 className="text-xl font-bold text-ink mb-2">Message Dispatched!</h3>
+                <h3 className="text-xl font-bold text-ink mb-2">Message sent</h3>
                 <p className="text-body text-sm max-w-md mx-auto mb-4">
                   Your message was sent successfully. Durgesh will respond within 24 hours.
                 </p>
@@ -237,7 +291,7 @@ export default function ContactSection() {
                         aria-pressed={form.subject === sub}
                         className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
                           form.subject === sub
-                            ? 'bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white shadow-md shadow-black/20'
+                            ? 'bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-md shadow-black/20'
                             : 'bg-muted text-muted-foreground hover:text-ink border border-border/60 hover:border-border-strong'
                         }`}
                       >
@@ -317,12 +371,14 @@ export default function ContactSection() {
                   </div>
                 )}
 
+                {TURNSTILE_SITE_KEY && <div ref={turnstileBox} className="min-h-[65px]" />}
+
                 {/* Dual Submit Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 pt-2">
                   <button
                     type="submit"
-                    disabled={loading}
-                    className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] via-indigo-600 to-[var(--gradient-end)] text-white font-semibold hover:opacity-95 active:scale-[0.99] transition-all shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    disabled={loading || (TURNSTILE_SITE_KEY !== '' && !turnstileToken)}
+                    className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground font-semibold hover:opacity-95 active:scale-[0.99] transition-all shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <span>{loading ? 'Sending...' : 'Send Message'}</span>
                     <span>✉️</span>

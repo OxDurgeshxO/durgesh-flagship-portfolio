@@ -14,15 +14,15 @@ The portfolio incorporates defense-in-depth measures against common web applicat
 ---
 
 ## 2. API Abuse & Denial of Service Protection
-- **Fixed-Window IP Rate Limiting (IMPLEMENTED BUT INACTIVE)**: The limiter in `lib/api/guards.ts` uses a **fixed** window (`Math.floor(Date.now() / window)`), not a sliding window. It is **not enforcing anything in production**: the `RATE_LIMIT` KV binding is commented out in `wrangler.toml` (lines 19-21), so `checkRateLimit` fails open — it logs a warning and returns `{ allowed: true, degraded: true }` while allowing the request through.
-- **Configured Limits (apply only once the binding is provisioned)**: `/api/contact` = 5 requests/minute (`HTTP 429 Too Many Requests` when exceeded); the AI Lab endpoints (`/api/lab/resume`, `/api/lab/marketmatch`) = 20 requests/minute (`LAB_RATE_LIMIT = { limit: 20, windowSeconds: 60 }`).
+- **Rate limiting**: `lib/api/guards.ts` counts requests per IP address in the `RATE_LIMIT` KV store, about 5 per minute for `/api/contact`. If the counter cannot run, the contact form refuses the message and offers email instead.
+- **Spam check**: optional Cloudflare Turnstile, on when `TURNSTILE_SECRET_KEY` and `NEXT_PUBLIC_TURNSTILE_SITE_KEY` are set.
 - **Honeypot Trapping**: A hidden `_gotcha` form field silently captures bot spiders without executing external API calls.
 - **Payload Sanitization**: Inbound JSON payloads are strictly bounded (e.g. name ≤ 100 characters, message ≤ 2,500 characters, regex email validation).
 
 ---
 
 ## 3. Client Hardware Isolation
-- **Camera Access**: Strictly opt-in for the FitTrack AI Lab demo. Video streams run in local browser memory and never leave the device.
+- **Camera**: never used. `public/_headers` blocks it.
 - **Microphone**: Zero microphone access across all components.
 - **Web Audio**: CyberBot companion sound synthesis generates non-persistent sine waves through the HTML5 AudioContext API.
 

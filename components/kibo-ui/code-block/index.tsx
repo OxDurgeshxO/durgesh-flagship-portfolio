@@ -255,7 +255,7 @@ const codeBlockClassName = cn(
   "[&_.shiki]:!bg-transparent",
   "[&_code]:w-full",
   "[&_code]:grid",
-  "[&_code]:overflow-x-auto",
+  "[&_pre]:overflow-x-auto",
   "[&_code]:bg-transparent",
   "[&_.line]:px-4",
   "[&_.line]:w-full",
@@ -532,7 +532,7 @@ type CodeBlockFallbackProps = HTMLAttributes<HTMLDivElement>;
 
 const CodeBlockFallback = ({ children, ...props }: CodeBlockFallbackProps) => (
   <div {...props}>
-    <pre className="w-full">
+    <pre className="w-full" tabIndex={0}>
       <code>
         {children
           ?.toString()

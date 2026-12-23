@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Sparkles, ArrowRight, CheckCircle2, AlertCircle, RefreshCw, FileText } from "lucide-react";
+import { Sparkles, CheckCircle2, AlertCircle, FileText } from "lucide-react";
+import { scoreResume, type ResumeScore } from "@/lib/lab/resume-score";
 
 const SAMPLE_RESUMES = {
   aiml: `AI Engineer with experience building deep learning computer vision models in PyTorch. Trained convolutional neural networks on medical imagery with 89% accuracy. Designed machine learning data preprocessing pipelines in Python. Deployed model inference APIs on AWS EC2.`,
@@ -11,26 +12,16 @@ const SAMPLE_RESUMES = {
 export default function ResumeAnalyzerDemo() {
   const [role, setRole] = useState("AIML Engineer");
   const [resumeText, setResumeText] = useState(SAMPLE_RESUMES.aiml);
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<ResumeScore | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleAnalyze = async () => {
-    setLoading(true);
+  const handleAnalyze = () => {
     setError(null);
     try {
-      const res = await fetch("/api/lab/resume", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: resumeText, role }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Analysis failed.");
-      setResult(data);
-    } catch (err: any) {
-      setError(err.message || "Failed to analyze resume excerpt.");
-    } finally {
-      setLoading(false);
+      setResult(scoreResume(resumeText, role));
+    } catch (err) {
+      setResult(null);
+      setError(err instanceof Error ? err.message : "Could not read this text.");
     }
   };
 
@@ -50,7 +41,7 @@ export default function ResumeAnalyzerDemo() {
         <div>
           <h3 className="text-lg md:text-xl font-bold text-ink tracking-tight flex items-center gap-2">
             <FileText className="size-5 text-primary" />
-            <span>Interactive Resume & ATS Intelligence Demo</span>
+            <span>Resume Keyword Match Demo</span>
           </h3>
           <p className="text-xs text-muted-foreground">
             A keyword-match demo of resume scoring and skill gaps, in the style of RoleRadar
@@ -114,11 +105,10 @@ export default function ResumeAnalyzerDemo() {
 
           <button
             onClick={handleAnalyze}
-            disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-white font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
           >
-            {loading ? <RefreshCw className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-            <span>{loading ? "Evaluating ATS Vectors..." : "Analyze Resume Match"}</span>
+            <Sparkles aria-hidden className="size-4" />
+            <span>Analyze Resume Match</span>
           </button>
         </div>
 
@@ -178,12 +168,12 @@ export default function ResumeAnalyzerDemo() {
                   <Sparkles className="size-3" /> Bullet Formula Template (XYZ)
                 </div>
                 <p className="text-[11px] text-ink leading-relaxed font-mono">
-                  &ldquo;{result.bulletAudit.suggestedRewrite}&rdquo;
+                  &ldquo;Accomplished [X], as measured by [Y], by doing [Z].&rdquo;
                 </p>
               </div>
 
               <div className="text-[10px] font-mono text-muted-foreground border-t border-border/60 pt-2">
-                {result.engine || "Deterministic Rule Engine (Demonstration)"}
+                Keyword matching only. No AI model is used, and your text stays in this browser.
               </div>
             </div>
           ) : (

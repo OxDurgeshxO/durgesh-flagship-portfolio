@@ -1,7 +1,7 @@
 name: Lighthouse
 
-# Weekly speed, accessibility and SEO check of the live site. Low scores only
-# warn; full reports are attached to each run.
+# Weekly speed, accessibility and SEO check of the live site. The run fails
+# if the median performance score drops below 0.70; other low scores only warn. Full reports are attached to each run.
 on:
   schedule:
     - cron: "0 7 * * 1"
@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # 12.6.2
         with:
           urls: https://durgesh-portfolio.pages.dev/

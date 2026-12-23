@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import { fetchGitHubProfile, fetchGitHubRepos, GitHubRepo } from '@/lib/github'
+import { fetchGitHubRepos, GitHubRepo } from '@/lib/github'
 import Navbar from '@/components/sections/Navbar'
 import HeroV2 from '@/components/redesign/HeroV2'
 import { PortfolioShell } from '@/components/PortfolioShell'
 import ProofStrip from '@/components/sections/ProofStrip'
-import SpaceClientWrapper from '@/components/space/SpaceClientWrapper'
 import AboutSection from '@/components/sections/AboutSection'
 import ExperienceSection from '@/components/sections/ExperienceSection'
 import EducationSection from '@/components/sections/EducationSection'
@@ -21,11 +20,9 @@ export const metadata: Metadata = {
 
 
 export default async function Home() {
-  let profile = null
   let repos: GitHubRepo[] = []
 
   try {
-    profile = await fetchGitHubProfile()
     repos = await fetchGitHubRepos()
   } catch {
     console.warn('GitHub API unavailable - using fallback data')
@@ -39,11 +36,14 @@ export default async function Home() {
         <HeroV2 />
         <ProofStrip />
 
-        {/* SpaceEdu Cosmic Planetary Atmosphere — extends from About Me through Footer */}
-        <div className="space-cosmos-wrapper relative">
-          <SpaceClientWrapper />
+        {/* Static CSS backdrop from About through the footer. Theme tokens only: no media, no WebGL. */}
+        <div className="relative bg-[var(--bg-primary)]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_30rem_at_50%_30rem,rgb(var(--gradient-start-rgb)/0.10),transparent_70%),radial-gradient(ellipse_70%_60rem_at_50%_100%,rgb(var(--gradient-end-rgb)/0.08),transparent_70%)]"
+          />
           <div className="relative z-10">
-            <AboutSection profile={profile} />
+            <AboutSection />
             <ExperienceSection />
             <EducationSection />
             <FeaturedProjectsSection />

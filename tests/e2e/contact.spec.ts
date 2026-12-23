@@ -31,7 +31,7 @@ test.describe('Contact Form Interaction & Resilience', () => {
     await submitBtn.click();
 
     // Verify success banner and updated copy
-    await expect(page.getByText('Message Dispatched!')).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText('Message sent')).toBeVisible({ timeout: 10000 });
     await expect(
       page.getByText('Your message was sent successfully. Durgesh will respond within 24 hours.')
     ).toBeVisible();

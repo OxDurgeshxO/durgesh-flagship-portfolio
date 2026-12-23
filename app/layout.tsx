@@ -11,9 +11,6 @@ import '../styles/globals.css'
 // Portfolio theme trials: 10 selectable themes, dark only (Neural Signal default).
 // Flat token sheet scoped to :root and [data-theme]. See styles/theme.css.
 import '../styles/theme.css'
-// Cyber Ronin // Neural Edges hero background layer (own namespaced stylesheet).
-import '../components/cyber-ronin/cyber-ronin.css'
-import '../components/space/space-background.css'
 import { THEME_BOOT_SCRIPT } from '@/lib/themes/boot'
 import { ThemeProvider } from '@/lib/themes/provider'
 import { SwissStudioProvider, SwissUniversalBackground } from '@/components/3d/swiss-hero/SwissUniversalBackground'
@@ -152,7 +149,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: 'Durgesh Dutt Sinha - AI/ML Engineering Portfolio',
-        description: 'Flagship engineering portfolio featuring production AI SaaS, real-time voice assistants, and unsupervised ML pipelines.',
+        description: 'Portfolio of AI, machine learning and full-stack web projects.',
         publisher: {
           '@id': `${SITE_URL}/#person`,
         },
@@ -163,7 +160,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
         url: 'https://roleradar.durgeshdsinha.workers.dev',
-        description: 'AI-powered resume analysis and career intelligence platform evaluating candidates across 16 industry roles with 8-point ATS scoring.',
+        description: 'Rule-based resume matching against 16 tech roles, with eight ATS readiness checks.',
         author: {
           '@id': `${SITE_URL}/#person`,
         },
@@ -185,7 +182,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         operatingSystem: 'Web',
         applicationCategory: 'BusinessApplication',
         url: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
-        description: 'End-to-end machine learning pipeline clustering retail consumer behaviors using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.',
+        description: 'End-to-end machine learning pipeline clustering synthetic retail customers using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.',
         author: {
           '@id': `${SITE_URL}/#person`,
         },
@@ -202,10 +199,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       },
       {
         '@type': 'SoftwareApplication',
-        name: 'FitTrack AI Fitness Platform',
+        name: 'FitTrack Fitness App',
         operatingSystem: 'Web',
         applicationCategory: 'HealthApplication',
-        description: 'Production-grade 9-page fitness engineering platform featuring real-time MediaPipe pose estimation, kinematic joint angle tracking, exercise rep counting, wearable sensor telemetry, and workout analytics.',
+        description: "A front-end demo of a fitness app with a calorie planner, heart rate zones and an exercise guide, plus a tested TypeScript library that counts reps from body landmarks. The two are not connected yet, and the demo's pose data is sample data.",
         author: {
           '@id': `${SITE_URL}/#person`,
         },
