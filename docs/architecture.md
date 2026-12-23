@@ -40,9 +40,9 @@ The application is architected around two core personas:
 |                                                                         |
 |  +---------------------------+   +-----------------------------------+  |
 |  | Experience Mode Controller|   | Interactive AI Lab Engine         |  |
-|  | - Immersive: R3F Canvas   |   | - FitTrack: MediaPipe Web Worker  |  |
-|  | - Balanced: 1.0 DPR clamp |   | - RoleRadar: Client Regex / NLP   |  |
-|  | - Light: Static SVG Mesh  |   | - MarketMatch: 2D PCA & K-Means   |  |
+|  | - Immersive: R3F Canvas   |   | - FitTrack: rep count animation   |  |
+|  | - Balanced: 1.0 DPR clamp |   | - RoleRadar: keyword match        |  |
+|  | - Light: Static SVG Mesh  |   | - MarketMatch: saved segments     |  |
 |  +---------------------------+   +-----------------------------------+  |
 |                                                                         |
 |  +---------------------------+   +-----------------------------------+  |
@@ -64,12 +64,8 @@ The application is architected around two core personas:
   - In Low-Bandwidth Mode, WebGL canvases are not mounted at all, replaced by the zero-JS CSS/SVG `StaticHeroFallback`.
 
 ### 2. Interactive AI Lab Sandbox
-- **FitTrack Biomechanical Kinematics**:
-  - Employs MediaPipe 33-point pose landmark estimation.
-  - Video feeds are strictly processed in-browser via HTML5 Canvas; frames never leave the client device.
-  - Trigonometric joint angle calculation (`θ = arccos((a·b) / (|a||b|))`) computes joint extensions in real-time under 45ms latency.
-- **MarketMatch RFM Clustering**:
-  - Client-side implementation of K-Means and DBSCAN clustering on normalized Recency, Frequency, and Monetary (RFM) feature vectors with 2D PCA projection scatter rendering.
+- **FitTrack**: an animation with generated movement that shows how a joint angle becomes a rep count. No camera and no pose model.
+- **MarketMatch**: saved segment results from the K=5 model, trained on synthetic data. The page does not run the model.
 - **RoleRadar ATS Scorer**:
   - Real-time token extraction and missing keyword detection evaluated against industry role vectors.
 

@@ -1,19 +1,9 @@
 "use client"
 import { STATS } from '@/lib/stats';
-import Image from 'next/image'
-import { GitHubProfile } from '@/lib/github'
 import { OWNER } from '@/lib/data'
 import { motion } from 'framer-motion'
 
-interface Props { profile: GitHubProfile | null }
-
-export default function AboutSection({ profile }: Props) {
-  const avatar = profile?.avatar_url || `https://avatars.githubusercontent.com/u/146377023?v=4`
-  // NOTE: a hardcoded `public_repos ?? 18` fallback used to live here. It rendered a fabricated
-  // repository count whenever the GitHub fetch failed, and both variables were unused by the JSX
-  // below (the stat grid reads STATS). Removed rather than corrected, so no unverified number can
-  // be displayed. Live counts come from `profile` where a component actually needs them.
-
+export default function AboutSection() {
   const stats = [
     { label: 'Public Repos', value: STATS.publicRepos },
     { label: 'Live Deployments', value: STATS.verifiedDeployments },
@@ -23,27 +13,15 @@ export default function AboutSection({ profile }: Props) {
 
   return (
     <section id="about" className="section-padding max-w-7xl mx-auto">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
-        {/* Avatar */}
-        <motion.div initial={{ x: -25 }} whileInView={{ x:0 }}
-          viewport={{ once:true }} transition={{ duration:0.7 }} className="flex justify-center">
-          <div className="relative">
-            <div className="w-64 h-64 rounded-full overflow-hidden border-2 border-[var(--space-cyan,#79dce8)]/60 shadow-[0_0_30px_rgba(121,220,232,0.25)] animate-float">
-              <Image src={avatar} alt={OWNER.name} width={256} height={256} priority className="w-full h-full object-cover" />
-            </div>
-            <div className="absolute -bottom-4 -right-4 glass px-4 py-2 rounded-xl border border-[var(--space-cyan,#79dce8)]/40 text-[var(--space-cyan,#79dce8)] text-sm shadow-lg shadow-black/40 backdrop-blur-md font-medium">
-              ✅ Open to Opportunities
-            </div>
-          </div>
-        </motion.div>
-
+      <div className="mx-auto max-w-4xl">
         {/* Info */}
         <motion.div initial={{ x: 25 }} whileInView={{ x:0 }}
           viewport={{ once:true }} transition={{ duration:0.7 }}>
+          <p className="mb-4 inline-block rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1 text-sm font-medium text-primary">Open to opportunities</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-2 text-ink">About <span className="gradient-text">Me</span></h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[var(--space-cyan,#79dce8)] via-[var(--gradient-start)] to-[var(--gradient-end)] rounded mb-6" />
           <p className="text-body leading-relaxed mb-6">
-            I am an AIML Engineer and Full-Stack Architect completing my Master of Computer Applications (AIML) at Sri Balaji University, Pune. As an AI Program Fellow at UNLOXr and Be10x AI Cohort Member, I specialize in building autonomous agents, sub-50ms computer vision pipelines, and resilient full-stack platforms with failover architecture.
+            I am an AIML Engineer and Full-Stack Architect completing my Master of Computer Applications (AIML) at Sri Balaji University, Pune. As an AI Program Fellow at UNLOX® and Be10x AI Cohort Member, I build autonomous agents, computer vision projects and resilient full-stack platforms with failover architecture.
           </p>
           <div className="flex flex-wrap gap-3 mb-8">
             {['🤖 AI Engineering', '⚡ Prompt Engineering', '🏗️ System Architecture', '☁️ AWS ML', '💻 Full-Stack Dev'].map(tag => (
@@ -53,7 +31,7 @@ export default function AboutSection({ profile }: Props) {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             {stats.map(s => (
               <div key={s.label} className="glass rounded-xl p-4 text-center border border-[var(--space-cyan,#79dce8)]/20 hover:border-[var(--space-cyan,#79dce8)]/40 transition-colors shadow-lg shadow-black/20">
-                <div className="text-2xl font-bold gradient-text">{s.value}+</div>
+                <div className="text-2xl font-bold gradient-text">{s.value}</div>
                 <div className="text-muted-foreground text-xs mt-1">{s.label}</div>
               </div>
             ))}

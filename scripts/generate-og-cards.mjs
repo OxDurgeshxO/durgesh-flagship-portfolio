@@ -102,7 +102,7 @@ const CARDS = [
     art: shot('jarvis', 'width:760px;left:540px;top:-65px;-webkit-mask:radial-gradient(circle,#000 55%,transparent 69%)'),
   },
   {
-    slug: 'fittrack', title: 'FitTrack', line: 'Counts reps from your webcam by tracking joint&nbsp;angles',
+    slug: 'fittrack', title: 'FitTrack', line: 'A fitness app demo with a tested rep&nbsp;counter',
     bg: '#a3173f', ink: '#ffffff', art: pose(),
   },
   {

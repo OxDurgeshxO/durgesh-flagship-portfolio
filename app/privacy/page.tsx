@@ -11,56 +11,56 @@ export const metadata: Metadata = {
     canonical: '/privacy',
   },
   description:
-    'Comprehensive disclosure of local browser-only processing, zero-persistence AI execution, camera isolation, and telemetry transparency.',
+    'What this site sends, stores and never asks for.',
   openGraph: {
     title: 'Privacy Center | Durgesh Dutt Sinha Portfolio',
     description:
-      'Zero server persistence, client-side MediaPipe kinematics, and strict ephemeral compute guarantees.',
+      'What this site sends, stores and never asks for.',
   },
 };
 
 const POLICIES = [
   {
     icon: Camera,
-    title: 'Camera & Vision Access',
-    badge: 'Client-Isolated',
+    title: 'Camera',
+    badge: 'Never Used',
     description:
-      'Camera access is requested exclusively inside the FitTrack AI Lab module after explicit user opt-in ("Enable Camera"). Video frames are processed entirely in local memory via HTML5 Canvas and MediaPipe Web Workers. Zero frames, recordings, or biometric embeddings are transmitted or persisted to any cloud server.',
+      'This site never asks for your camera. The browser is told to block camera and microphone access on every page.',
   },
   {
     icon: Mic,
-    title: 'Audio & Companion Synthesis',
-    badge: 'Zero Microphone Access',
+    title: 'Microphone and Sound',
+    badge: 'Never Recorded',
     description:
-      'This application never requests, accesses, or records audio through your microphone. Audio synthesis in the 3D CyberBot companion is generated dynamically in-browser via the Web Audio API (sine-wave oscillators). Audio is muted by default and can be toggled at any time.',
+      'This site never asks for your microphone. The robot guide makes its sounds in your browser, and they are muted until you turn them on.',
   },
   {
     icon: Cpu,
-    title: 'AI Input Handling & Ephemeral Compute',
-    badge: 'Zero State Retention',
+    title: 'AI Lab Demos',
+    badge: 'Browser Only',
     description:
-      'Resume excerpts in the RoleRadar analyzer and customer metrics in the MarketMatch sandbox are evaluated either directly in your browser or within stateless Edge serverless functions. Text inputs are discarded from memory immediately after scoring.',
+      'The lab demos run in your browser. Resume text you paste is not sent to a server or saved.',
   },
   {
     icon: Database,
-    title: 'Data Retention & Databases',
-    badge: 'No Persistent Database',
+    title: 'What Is Stored',
+    badge: 'No Database',
     description:
-      'The portfolio website does not connect to any tracking databases or profile storage. User preferences (such as dark mode, experience mode, or audio mute) are stored strictly in your browser’s localStorage and never leave your machine.',
+      'Your settings, such as theme and visual mode, stay in your own browser. When you use the contact form, your IP address is kept for about two minutes to stop spam.',
   },
   {
     icon: Server,
-    title: 'Third-Party APIs & Cloud Providers',
-    badge: 'Minimal Surface',
+    title: 'Other Services',
+    badge: 'Short List',
     description:
-      'External communications are restricted to: Cloudflare Pages (hosting and CDN edge delivery), GitHub REST API (fetching public repository star counts with fallback cache), and Resend (dispatching direct contact form submissions).',
+      'Cloudflare hosts the site and can check contact form submissions for spam. GitHub provides repository data and images. Resend delivers contact form messages by email.',
   },
   {
     icon: Lock,
-    title: 'Contact Form Transmission',
-    badge: 'Encrypted In-Flight',
+    title: 'Contact Form',
+    badge: 'Sent by Email',
     description:
-      'Messages submitted via the contact form are validated against strict length and schema limits, rate-limited by IP, and dispatched directly over TLS-encrypted HTTPS to the email provider. Message contents are not logged or stored in intermediary databases.',
+      'Your name, email address and message are sent over HTTPS and delivered to me by email through Resend. They are not kept in a database.',
   },
   {
     icon: EyeOff,
@@ -71,10 +71,10 @@ const POLICIES = [
   },
   {
     icon: Terminal,
-    title: 'Local Processing Guarantees',
-    badge: 'Edge & Browser Native',
+    title: 'Numbers in the Demos',
+    badge: 'Labelled',
     description:
-      'All interactive ML demonstrations (33-point pose landmark trigonometry, 2D PCA vector projections, DBSCAN clustering) are executed client-side using JavaScript math libraries and Web Workers.',
+      'The rep counting demo is an animation with generated movement. The customer segments are saved results from a model trained on synthetic data.',
   },
 ];
 
@@ -84,13 +84,13 @@ export default function PrivacyPage() {
       <PageBackdrop />
       <div className="max-w-4xl mx-auto space-y-12">
         <PageHeader
-          kicker="Security & Privacy Architecture"
-          title="Privacy Center & Zero-Persistence Policy"
-          lead="Every interactive feature in this portfolio is engineered with strict data minimization principles. We do not collect, sell, or retain personal data."
+          kicker="Privacy"
+          title="Privacy Center"
+          lead="The only personal data this site receives is what you type into the contact form. There is no tracking and no database."
           aside={
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] px-3 py-1 font-mono text-xs text-[var(--accent-lab)]">
               <ShieldCheck aria-hidden className="size-3.5" />
-              ZERO PERSISTENCE AUDITED
+              NO TRACKING
             </span>
           }
         />
@@ -116,10 +116,9 @@ export default function PrivacyPage() {
         <Reveal className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl border border-primary/40 bg-primary/10 p-6 sm:flex-row sm:items-center md:p-8">
           <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-primary/20 blur-3xl" />
           <div>
-            <h2 className="mb-1 font-display text-lg font-bold text-ink">Explicit User Consent Rule</h2>
+            <h2 className="mb-1 font-display text-lg font-bold text-ink">No Camera or Microphone</h2>
             <p className="text-sm text-body">
-              Camera, microphone, and heavy WebGL processing will <strong>never</strong> activate automatically without an intentional user
-              click or preference selection.
+              Nothing on this site asks for your camera or microphone. If a page here ever does, please tell me.
             </p>
           </div>
           <Link href="/lab" className={`${ctaShine} shrink-0`}>

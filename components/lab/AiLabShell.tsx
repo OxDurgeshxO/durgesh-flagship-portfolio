@@ -14,16 +14,16 @@ import { focusRing, Reveal, statCard, statLabel } from '@/components/redesign/ui
 type TabKey = 'resume' | 'fittrack' | 'marketmatch' | 'tokenizer';
 
 const TABS = [
-  { id: 'resume' as TabKey, name: 'RoleRadar', subtitle: 'ATS Scoring & Skill Gaps', icon: FileText, caseStudy: '/work/roleradar' },
-  { id: 'fittrack' as TabKey, name: 'FitTrack Kinematics', subtitle: 'Pose Angle & Rep Counter', icon: Activity, caseStudy: '/work/fittrack' },
-  { id: 'marketmatch' as TabKey, name: 'MarketMatch AI', subtitle: 'RFM Clustering & 2D PCA', icon: Users, caseStudy: '/work/marketmatch-ai' },
+  { id: 'resume' as TabKey, name: 'RoleRadar', subtitle: 'Keyword match and skill gaps', icon: FileText, caseStudy: '/work/roleradar' },
+  { id: 'fittrack' as TabKey, name: 'FitTrack', subtitle: 'How rep counting works', icon: Activity, caseStudy: '/work/fittrack' },
+  { id: 'marketmatch' as TabKey, name: 'MarketMatch AI', subtitle: 'Customer segments', icon: Users, caseStudy: '/work/marketmatch-ai' },
   { id: 'tokenizer' as TabKey, name: 'Subword Tokenizer', subtitle: 'BPE Segmentation & Pricing', icon: Hash, caseStudy: '/work/roleradar' },
 ];
 
 const STATS = [
-  { label: 'Inference Latency', value: 'Sub-50ms Edge Target', icon: Zap, tone: 'bg-[var(--accent-lab-bg)] text-[var(--accent-lab)]' },
-  { label: 'Zero Persistence', value: 'Ephemeral In-Memory Only', icon: ShieldCheck, tone: 'bg-[var(--accent-signal-bg)] text-[var(--accent-signal)]' },
-  { label: 'Privacy First', value: 'Client-Side Edge Sandbox', icon: Lock, tone: 'bg-primary/10 text-primary' },
+  { label: 'Runs in', value: 'Your browser', icon: Zap, tone: 'bg-[var(--accent-lab-bg)] text-[var(--accent-lab)]' },
+  { label: 'Your text', value: 'Not sent or stored', icon: ShieldCheck, tone: 'bg-[var(--accent-signal-bg)] text-[var(--accent-signal)]' },
+  { label: 'Camera and microphone', value: 'Never used', icon: Lock, tone: 'bg-primary/10 text-primary' },
 ];
 
 export function AiLabShell() {

@@ -9,6 +9,8 @@ import {
 interface Env extends RateLimitEnv {
   RESEND_API_KEY?: string;
   CONTACT_TO_EMAIL?: string;
+  /** When set, every submission needs a valid Turnstile token. Set it together with NEXT_PUBLIC_TURNSTILE_SITE_KEY. */
+  TURNSTILE_SECRET_KEY?: string;
 }
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -20,6 +22,21 @@ const MAX_BODY_BYTES = 20_000;
 
 /** Upper bound for the optional subject line, which is echoed into the notification email. */
 const MAX_SUBJECT_LENGTH = 120;
+
+const PROVIDER_TIMEOUT_MS = 10_000;
+
+const SEND_FAILED = 'Your message could not be sent. Please email me directly instead.';
+
+async function isHuman(secret: string, token: string, ip: string): Promise<boolean> {
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret, response: token, remoteip: ip }),
+    signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
+  });
+  const result = (await res.json()) as { success?: boolean };
+  return result.success === true;
+}
 
 export const onRequestGet = async () => {
   return new Response(JSON.stringify({ status: 'ok', endpoint: '/api/contact' }), {
@@ -36,9 +53,7 @@ function isAllowedOrigin(origin: string | null, requestHost: string): boolean {
     return (
       hostname === 'localhost' ||
       hostname === '127.0.0.1' ||
-      hostname === requestHost ||
-      hostname === 'durgeshdsinha.com' ||
-      hostname.endsWith('.durgeshdsinha.com')
+      hostname === requestHost
     );
   } catch {
     return false;
@@ -68,14 +83,24 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    // Reject oversized bodies before parsing. Without this a caller can post an arbitrarily
-    // large JSON document and the isolate pays to parse it.
+    // The limiter lets requests through when KV fails, and KV rejects a second write to the same
+    // key within a second, so a burst would bypass it. Email costs quota: refuse instead.
+    if (rate.degraded) {
+      return jsonError(SEND_FAILED, 503);
+    }
+
+    // Reject oversized bodies before parsing. The header is checked first because it is free,
+    // then the real size, because the header can be missing.
     const contentLength = Number(context.request.headers.get('content-length') ?? 0);
     if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
       return jsonError('Request body too large.', 413);
     }
+    const rawBody = await context.request.text();
+    if (rawBody.length > MAX_BODY_BYTES) {
+      return jsonError('Request body too large.', 413);
+    }
 
-    const parsed: unknown = await context.request.json();
+    const parsed: unknown = JSON.parse(rawBody);
     if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
       return jsonError('Request body must be a JSON object.', 400);
     }
@@ -135,11 +160,24 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const apiKey = context.env?.RESEND_API_KEY || '';
     const toEmail = context.env?.CONTACT_TO_EMAIL || 'durgeshdsinha@gmail.com';
 
-    // 5. Send via Resend REST API if key is available, or gracefully log dispatch
-    if (apiKey) {
-      try {
-        const resendRes = await fetch('https://api.resend.com/emails', {
+    if (!apiKey) {
+      console.error('[Contact Function] RESEND_API_KEY is not configured.');
+      return jsonError(SEND_FAILED, 503);
+    }
+
+    // 5. Bot check, only once the submission is otherwise valid (tokens are single-use).
+    const turnstileSecret = context.env?.TURNSTILE_SECRET_KEY;
+    if (turnstileSecret) {
+      const token = body.turnstileToken;
+      if (typeof token !== 'string' || !token || !(await isHuman(turnstileSecret, token, clientIp))) {
+        return jsonError('The spam check did not pass. Please try again.', 403);
+      }
+    }
+
+    // 6. Send. Success is reported only when the provider accepts the email.
+    const delivered = await fetch('https://api.resend.com/emails', {
           method: 'POST',
+          signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
           headers: {
             'Authorization': `Bearer ${apiKey}`,
             'Content-Type': 'application/json',
@@ -188,18 +226,18 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
               </div>
             `,
           }),
-        });
+        })
+      .then((res) => {
+        if (!res.ok) console.error('[Contact Function] Resend rejected the email:', res.status);
+        return res.ok;
+      })
+      .catch(() => {
+        console.error('[Contact Function] Resend could not be reached.');
+        return false;
+      });
 
-        if (!resendRes.ok) {
-          let resendError = 'Resend API error';
-          try { const d = await resendRes.json(); resendError = d?.message || resendError; } catch {}
-          console.warn('[Contact Function] Resend warning:', resendRes.status, resendError);
-        }
-      } catch (e) {
-        console.warn('[Contact Function] Resend network error:', e);
-      }
-    } else {
-      console.log(`[Contact Function] Simulation dispatch for ${safeEmail}: ${safeSubject}`);
+    if (!delivered) {
+      return jsonError(SEND_FAILED, 502);
     }
 
     return new Response(JSON.stringify({

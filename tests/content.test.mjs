@@ -107,6 +107,13 @@ test('Content Hygiene & Security Scan', async (t) => {
     assert.deepEqual(offending, [], `Found disputed 404 repository slugs: ${offending.join(', ')}`);
   });
 
+  await t.test('FitTrack demo does not use the camera or show invented speed numbers', () => {
+    const demo = fs.readFileSync(path.join(ROOT_DIR, 'components/lab/FitTrackDemo.tsx'), 'utf8');
+    assert.ok(!/getUserMedia|<video/.test(demo), 'the demo is an animation, so it must not ask for the camera');
+    assert.ok(!/latency|fps/i.test(demo), 'the demo must not show speed numbers nobody measured');
+    assert.ok(fs.readFileSync(path.join(ROOT_DIR, 'public/_headers'), 'utf8').includes('camera=()'));
+  });
+
   await t.test('No fabricated rank badges (#n Top) in ProjectsSection', () => {
     const file = path.join(ROOT_DIR, 'components/sections/ProjectsSection.tsx');
     const content = fs.readFileSync(file, 'utf8');

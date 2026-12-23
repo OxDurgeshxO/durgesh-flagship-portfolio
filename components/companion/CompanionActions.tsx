@@ -15,7 +15,7 @@ export function greeting(): string {
 
 export const TIPS = [
   'RoleRadar matches a résumé against 16 tech roles and shows the skills that are missing.',
-  'The AI Fitness Platform runs real-time MediaPipe pose detection in under 50 ms, with live audio feedback.',
+  'FitTrack is a fitness app demo with a tested library that counts reps from body landmarks.',
   'MarketMatch-AI uses K-Means and DBSCAN clustering for customer segmentation and retail insight.',
   'Durgesh is studying for an MCA in AI/ML at Sri Balaji University, Pune (2025–2027).',
   'Certified in AWS Machine Learning Foundations, and an UNLOX AI Fellow.',
@@ -27,8 +27,8 @@ export const TIPS = [
 export const SECTION_TIPS: Record<string, string> = {
   hero: greeting(),
   about: 'Durgesh is an MCA (AI/ML) candidate focused on applied AI and deep learning.',
-  experience: 'Enterprise GenAI, LLM agents and cloud work, built for production.',
-  projects: 'Featured: RoleRadar, the AI Fitness Platform and MarketMatch-AI. Each has a full case study.',
+  experience: 'AI fellowship and cohort work on agents, deployment pipelines and full-stack prototypes.',
+  projects: 'Featured: RoleRadar, Jarvis and MarketMatch-AI. Each has a full case study.',
   education: 'MCA in AI/ML (2025–2027) and a BCA with 8.9 CGPA, plus AWS and UNLOX certifications.',
   'github-projects': 'These repositories sync live from GitHub.',
   contact: 'Ready to talk? Send a message here, or grab the résumé.',

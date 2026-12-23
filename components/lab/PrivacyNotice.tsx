@@ -7,13 +7,13 @@ export default function PrivacyNotice() {
       <ShieldCheck className="size-5 text-[var(--accent-lab)] shrink-0 mt-0.5" />
       <div>
         <div className="font-semibold text-ink mb-0.5 flex items-center gap-2">
-          <span>AI Lab Privacy & Ethical Data Disclosure</span>
+          <span>Privacy in this lab</span>
           <span className="text-[10px] font-mono px-2 py-0.2 rounded bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border border-[var(--accent-lab-border)]">
-            Ephemeral Memory
+            Browser only
           </span>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          All inputs processed in this AI Lab execute strictly in ephemeral edge memory. No user-submitted resume text, camera streams, or telemetry data are persisted to disk or databases. Zero third-party API keys are exposed to client bundles.
+          These demos run in your browser. Text you paste is not sent to a server or saved, and the page never asks for your camera or microphone.
         </p>
       </div>
     </div>

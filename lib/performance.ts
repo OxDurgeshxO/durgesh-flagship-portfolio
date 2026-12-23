@@ -128,7 +128,7 @@ export const PERFORMANCE_METRICS: PerformanceMetric[] = [
     target: '>= 90',
     category: 'core-web-vitals',
     status: 'good',
-    description: 'Budget. Note the repo axe suite covers 3 routes and disables the color-contrast rule, so no current test substantiates this score.',
+    description: 'Budget. An axe suite checks 11 pages in CI, but it cannot judge text on gradients.',
     source: NO_ARTIFACT,
     evidence: 'budget',
   },
@@ -172,12 +172,6 @@ export const MODE_COMPARISONS: ModeFeatureComparison[] = [
     immersive: 'Web Audio API cyber chimes active',
     balanced: 'Muted by default (opt-in on click)',
     lowBandwidth: 'Disabled completely',
-  },
-  {
-    feature: 'Initial Data Payload',
-    immersive: '~380 KB (with 3D WebGL bundle)',
-    balanced: '~220 KB (optimized assets)',
-    lowBandwidth: '< 80 KB (instant content-first delivery)',
   },
   {
     feature: 'Device Target',

@@ -47,7 +47,7 @@ export default defineConfig({
       : []),
   ],
   webServer: {
-    command: 'npx serve@latest out -l 3000',
+    command: 'npx serve@14 out -l 3000',
     url: BASE_URL,
     reuseExistingServer: !process.env.CI,
     timeout: 30000,

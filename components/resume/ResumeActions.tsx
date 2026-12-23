@@ -27,7 +27,7 @@ export default function ResumeActions({
   const handleCopySummary = async () => {
     const text = `${OWNER.name} — ${OWNER.title}
 MCA (AIML) at Sri Balaji University Pune (2025–2027) | UNLOX® AI Fellow | Be10x AI Cohort Member.
-Autonomous AI systems, Real-Time MediaPipe (<50ms), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
+Autonomous AI systems, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
 Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
     const ok = await copyToClipboard(text);
     if (ok) {

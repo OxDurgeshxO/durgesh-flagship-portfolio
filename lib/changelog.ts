@@ -19,19 +19,19 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
     date: '2026-09-11',
     category: 'aiml',
     summary:
-      'Launched live interactive AI Lab (RoleRadar ATS scorer, FitTrack CV pose kinematics, MarketMatch RFM clustering) and repository code health telemetry.',
+      'Launched live interactive AI Lab (resume keyword match, FitTrack rep counting animation, MarketMatch segments) and repository code health telemetry.',
     problem:
       'Portfolios often rely on static project cards or video gifs, which fail to prove that machine learning models and computer vision pipelines actually run performantly in edge environments.',
     implementation:
-      'Implemented client-side trigonometric joint kinematics with HTML5 canvas pose overlays, deterministic ATS keyword scoring, and unsupervised RFM clustering with 2D PCA projections.',
+      'Added an animated joint-angle example on an HTML5 canvas, deterministic resume keyword scoring and a customer segment view.',
     result:
-      'Real-time interactive demos executing with sub-50ms latency, zero server persistence, and comprehensive repository code quality scoring across 6 key ecosystem projects.',
-    tags: ['Applied AI', 'Computer Vision', 'Next.js Edge', 'Interactive Sandbox'],
+      'Interactive demos that keep no data, and a dated snapshot of the repositories.',
+    tags: ['Applied AI', 'Next.js', 'Interactive Sandbox'],
     commitSha: 'b2fb1be',
     highlights: [
-      'Interactive FitTrack pose estimation with live joint-angle trigonometry and rep counting state machine',
+      'FitTrack animation that shows how joint angles become a rep count',
       'RoleRadar ATS resume analysis demo with missing keyword identification',
-      'MarketMatch RFM customer segmentation with K-Means/GMM clustering and PCA scatter visualization',
+      'MarketMatch customer segment view',
       'GitHub health dashboard auditing code quality, CI pipelines, and open-source licenses',
     ],
   },
@@ -47,7 +47,7 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
     implementation:
       'Engineered a dedicated 0 WebGL /recruiter fast-track route, semantic HTML5 /resume with dedicated @media print stylesheets, and comprehensive architectural case studies (/work/*) with problem-solution-impact narratives.',
     result:
-      'Near-instant page loads (<300ms), 1-click printable PDF resume, and zero 404 links across all external and internal references.',
+      '1-click printable PDF resume, and zero 404 links across all external and internal references.',
     tags: ['Recruiter UX', 'ATS Resume', 'Case Studies', 'Clean Architecture'],
     commitSha: 'b2fb1be',
     highlights: [
@@ -69,12 +69,12 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
     implementation:
       'Designed a unified performance state engine storing preferences in localStorage and HTML data attributes. Connected canvas mounting to low-bandwidth state, gracefully replacing GPU workloads with crisp CSS radial gradients. Integrated GitHub Actions CI workflow with 65+ automated assertions.',
     result:
-      'Zero layout shift when switching modes, 100% test pass rate in CI, and reduced power consumption for low-bandwidth users.',
+      'All tests passing in CI, and reduced power consumption for low-bandwidth users.',
     tags: ['Performance', 'WebGL', 'Accessibility', 'GitHub Actions'],
     commitSha: 'a1ec094',
     highlights: [
       '3-Way mode switcher: Full 60FPS WebGL, Reduced Motion, and Low-Bandwidth (0 WebGL)',
-      'Zero layout shift architecture preventing UI jumping during canvas mount/unmount',
+      'Fixed-size canvas areas so content does not jump when a scene loads',
       'Performance Telemetry center (/performance) tracking WebGL FPS, memory, and Core Web Vitals',
       '65+ automated test assertions covering routes, responsive layouts, and API security',
     ],
@@ -91,7 +91,7 @@ export const CHANGELOG_DATA: ChangelogEntry[] = [
     implementation:
       'Implemented accessible modal overlay responding to Cmd+K, with fuzzy search indexing across projects, skills, case studies, and social profiles.',
     result:
-      'Sub-50ms instant jump to any section or case study with full keyboard accessibility.',
+      'Direct jump to any section or case study with full keyboard accessibility.',
     tags: ['Accessibility', 'Command Palette', 'Keyboard Nav', 'UX'],
     commitSha: '69f3d1b',
     highlights: [

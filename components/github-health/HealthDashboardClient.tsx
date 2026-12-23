@@ -53,7 +53,7 @@ export function HealthDashboardClient() {
         <div className={statCard}>
           <div className="text-xs font-mono uppercase text-muted-foreground">Automated Test Suites</div>
           <div className="font-display text-3xl font-black text-[var(--accent-lab)] mt-1">{summary.verifiedTestsCount} Repos</div>
-          <div className="text-xs text-muted-foreground mt-1">Verified Unit/Integration Tests</div>
+          <div className="text-xs text-muted-foreground mt-1">Repositories with Tests</div>
         </div>
 
         <div className={statCard}>

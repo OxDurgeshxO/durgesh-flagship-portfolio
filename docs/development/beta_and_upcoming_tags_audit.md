@@ -21,7 +21,7 @@ Before these apologetic badges are removed from production view (to restore recr
 | # | File Path | Line Range | UI Component / Area | Tag / Label String | Current Functional State |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1** | `components/BetaNoticeBanner.tsx` *(file deleted)* | L4–L45 *(historical)* | Reusable Notice Banner | `BETA FEATURE • TO BE IMPROVISED SOON` | **REMOVED** in commit `0326a5e`. The component was deleted and its imports stripped from all 5 routes as part of the beta-label hardening. Do not look for this file. |
-| **2** | [`app/lab/page.tsx`](app/lab/page.tsx) | L5, L54–L60 | AI Engineering Lab Page | `customDescription="...undergoing continuous enhancement and will be fully improvised soon."` | Fully operational: runs client-side ATS scoring, MediaPipe pose kinematics, and PCA cluster visualization. |
+| **2** | [`app/lab/page.tsx`](app/lab/page.tsx) | L5, L54–L60 | AI Engineering Lab Page | `customDescription="...undergoing continuous enhancement and will be fully improvised soon."` | Fully operational: runs client-side ATS scoring, a rep counting animation and saved customer segments. |
 | **3** | [`app/performance/page.tsx`](app/performance/page.tsx) | L5, L61–L67 | Performance Center Page | `customDescription="...active Beta features undergoing optimization and will be continuously improvised soon."` | Fully operational: probes WebGL hardware/renderer on client, renders Core Web Vitals, and switches performance modes. |
 | **4** | [`app/privacy/page.tsx`](app/privacy/page.tsx) | L5, L112–L118 | Privacy Architecture Page | `customDescription="...active Beta features... being continuously expanded and will be improvised soon."` | Fully operational: static disclosure document explaining ephemeral compute and zero-storage policies. |
 | **5** | [`app/recruiter/page.tsx`](app/recruiter/page.tsx) | L3, L24–L30 | Recruiter Fast-Track Page | `customDescription="...active Beta capability... direct scheduling tools will be continuously improvised soon."` | Fully operational: 0-WebGL high-density candidate profile with instant PDF download, verified projects, and skills. |
@@ -60,7 +60,7 @@ Before these apologetic badges are removed from production view (to restore recr
 * **Current Implementation**:
   An interactive 3-tab technical sandbox:
   1. **ATS Resume Scanner**: Real-time lexical analysis testing against role keywords, action-verb density, and quantifiability heuristics.
-  2. **MediaPipe Pose Kinematics**: Interactive visualizer showing vector angles and rep counters.
+  2. **FitTrack**: animation showing joint angles and a rep count.
   3. **PCA Cluster Visualizer**: Interactive 2D/3D customer segmentation coordinates representing MarketMatch-AI heuristics.
 * **Why it was tagged Beta**:
   Because algorithms run in-browser simulations rather than live server-side Python workers.

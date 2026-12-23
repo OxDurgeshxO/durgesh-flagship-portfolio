@@ -68,7 +68,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden xl:flex items-center gap-4">
           <div className="relative isolate flex items-center gap-1 glass px-2 py-1 rounded-xl border border-border/60 bg-card/60">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.toLowerCase()
@@ -153,7 +153,7 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Header Controls */}
-        <div className="md:hidden flex items-center gap-2.5">
+        <div className="xl:hidden flex items-center gap-2.5">
           <button
             onClick={triggerPalette}
             aria-label="Open search command palette"
@@ -178,7 +178,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {open && (
-        <div id="mobile-nav-menu" className="md:hidden glass px-6 pb-5 pt-2 flex flex-col gap-2.5 border-b border-primary/30">
+        <div id="mobile-nav-menu" className="xl:hidden glass px-6 pb-5 pt-2 flex flex-col gap-2.5 border-b border-primary/30">
           <div className="grid grid-cols-2 gap-2 pb-2 border-b border-border/60">
             <Link
               href="/lab"
