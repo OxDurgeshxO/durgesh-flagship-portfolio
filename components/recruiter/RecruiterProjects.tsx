@@ -4,10 +4,10 @@ import { ExternalLink, Github, ArrowRight, Trophy, Eye, ShoppingBag } from "luci
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { cardLift, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
 
-const MORE = [
-  { href: "/work/jarvis-realtime-assistant", title: "jarvis-realtime-assistant", sub: "Voice AI • Whisper, Gemini & Edge-TTS Pipeline" },
-  { href: "/work/fittrack", title: "FitTrack Fitness App", sub: "Prototype • Web demo and a tested rep counting library" },
-];
+const MORE = ["jarvis-realtime-assistant", "fittrack"].map((slug) => {
+  const c = CASE_STUDIES[slug];
+  return { href: `/work/${slug}`, title: c.title, sub: `${c.badge} • ${c.tagline}` };
+});
 
 export default function RecruiterProjects() {
   const projects = [

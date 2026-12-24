@@ -3,6 +3,7 @@
 import React, { useState, useEffect, Component, ErrorInfo } from "react";
 import dynamic from "next/dynamic";
 import { Background } from "@/components/Background";
+import { HydrationSlot } from "@/components/HydrationSlot";
 import CommandPalette from "@/components/CommandPalette";
 import AccessibilityPanel from "@/components/accessibility/AccessibilityPanel";
 import { getSavedPerformanceMode, PerformanceMode } from "@/lib/performance";
@@ -88,7 +89,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
 
       {/* Main interactive page content */}
       <div className="relative z-10 w-full pointer-events-auto">
-        {children}
+        <HydrationSlot>{children}</HydrationSlot>
       </div>
     </div>
   );

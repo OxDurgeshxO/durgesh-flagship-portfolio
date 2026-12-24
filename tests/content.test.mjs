@@ -137,3 +137,24 @@ test('Content Hygiene & Security Scan', async (t) => {
   });
 
 });
+
+test('project facts live only in lib/case-studies.ts', () => {
+  // Cards, search, the recruiter page and structured data must read them from there.
+  for (const file of [
+    'components/sections/FeaturedProjectsSection.tsx',
+    'components/CommandPalette.tsx',
+    'components/recruiter/RecruiterProjects.tsx',
+    'components/recruiter/RecruiterSummary.tsx',
+    'app/layout.tsx',
+  ]) {
+    const source = fs.readFileSync(path.join(process.cwd(), file), 'utf8');
+    assert.match(source, /@\/lib\/case-studies/, `${file} must import the case studies`);
+    assert.doesNotMatch(source, /durgeshdsinha\.workers\.dev|github\.com\/OxDurgeshxO\/|\/work\/[a-z]/, `${file} repeats a project fact`);
+  }
+});
+
+test('page content sits in HydrationSlot, so slow scripts do not trigger React error 418', () => {
+  for (const file of ['app/layout.tsx', 'components/PortfolioShell.tsx']) {
+    assert.match(fs.readFileSync(path.join(process.cwd(), file), 'utf8'), /<HydrationSlot>\{children\}<\/HydrationSlot>/, file);
+  }
+});

@@ -162,7 +162,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'fittrack',
     contribution: 'Built the web demo and the rep counting library, including the joint angle math and the state machine that counts a rep.',
     title: 'FitTrack Fitness App',
-    tagline: 'Fitness App Demo and a Tested Rep Counting Library',
+    tagline: 'Web Demo and a Tested Rep Counting Library',
     category: 'Full Stack & Fitness',
     badge: 'Prototype',
     role: 'Developer',
@@ -243,7 +243,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'marketmatch-ai',
     contribution: "Designed the RFM feature extraction pipeline, K-Means and DBSCAN clustering models in Python, PCA 2D/3D projection, and interactive Streamlit UI.",
     title: 'MarketMatch-AI',
-    tagline: 'Customer Segmentation and Lookalike Search',
+    tagline: 'Customer Segmentation and Lookalike Search on Synthetic Data',
     category: 'Applied AI & Customer Intelligence',
     badge: 'Live Demo',
     role: 'ML Developer',
@@ -351,7 +351,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'jarvis-realtime-assistant',
     contribution: "Engineered FastAPI WebSocket backend streaming audio with Gemini 3.8 Flash, Edge-TTS synthesis pipeline, and React Web Audio visualizer HUD.",
     title: 'jarvis-realtime-assistant',
-    tagline: 'Realtime Voice AI & Iron Man HUD with WebSockets and Gemini 3.8 Flash',
+    tagline: 'Voice Assistant with Whisper, Gemini and Edge-TTS',
     category: 'Realtime AI Voice & WebSocket Systems',
     badge: 'Voice Assistant',
     role: 'Creator',
@@ -442,7 +442,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'cnn-streamlit',
     contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
     title: 'CNN-STREAMLIT',
-    tagline: 'Deep Learning Convolutional Neural Network Image Classifier',
+    tagline: 'Fashion-MNIST Image Classifier with 89.3% Test Accuracy',
     category: 'Computer Vision & Deep Learning',
     badge: 'TensorFlow/Keras Vision',
     role: 'Deep Learning Engineer',
@@ -528,6 +528,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
 };
+
+/** Every project once. Cards, search, the recruiter page and structured data read this. */
+export const PROJECTS: CaseStudy[] = Object.values(CASE_STUDIES);
 
 // Compatibility alias ensuring /work/fitness-platform continues to resolve alongside /work/fittrack
 CASE_STUDIES['fitness-platform'] = {

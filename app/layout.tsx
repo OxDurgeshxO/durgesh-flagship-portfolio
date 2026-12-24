@@ -13,6 +13,8 @@ import '../styles/globals.css'
 import '../styles/theme.css'
 import { THEME_BOOT_SCRIPT } from '@/lib/themes/boot'
 import { ThemeProvider } from '@/lib/themes/provider'
+import { PROJECTS } from '@/lib/case-studies'
+import { HydrationSlot } from '@/components/HydrationSlot'
 import { SwissStudioProvider, SwissUniversalBackground } from '@/components/3d/swiss-hero/SwissUniversalBackground'
 
 
@@ -154,59 +156,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           '@id': `${SITE_URL}/#person`,
         },
       },
-      {
+      ...PROJECTS.map((p) => ({
         '@type': 'SoftwareApplication',
-        name: 'RoleRadar',
+        name: p.title,
         operatingSystem: 'Web',
-        applicationCategory: 'BusinessApplication',
-        url: 'https://roleradar.durgeshdsinha.workers.dev',
-        description: 'Rule-based resume matching against 16 tech roles, with eight ATS readiness checks.',
+        url: p.demoUrl,
+        description: p.overview,
         author: {
           '@id': `${SITE_URL}/#person`,
         },
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'jarvis-realtime-assistant',
-        operatingSystem: 'Web',
-        applicationCategory: 'MultimediaApplication',
-        url: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
-        description: 'Realtime AI voice assistant and Iron Man HUD powered by Gemini 3.8 Flash, Whisper STT, and WebSockets.',
-        author: {
-          '@id': `${SITE_URL}/#person`,
-        },
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'MarketMatch-AI',
-        operatingSystem: 'Web',
-        applicationCategory: 'BusinessApplication',
-        url: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
-        description: 'End-to-end machine learning pipeline clustering synthetic retail customers using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.',
-        author: {
-          '@id': `${SITE_URL}/#person`,
-        },
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'CNN-STREAMLIT',
-        operatingSystem: 'Web',
-        applicationCategory: 'MultimediaApplication',
-        description: 'End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring an interactive in-browser Streamlit image classifier (stlite on Cloudflare Workers) with photo upload and sample images.',
-        author: {
-          '@id': `${SITE_URL}/#person`,
-        },
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'FitTrack Fitness App',
-        operatingSystem: 'Web',
-        applicationCategory: 'HealthApplication',
-        description: "A front-end demo of a fitness app with a calorie planner, heart rate zones and an exercise guide, plus a tested TypeScript library that counts reps from body landmarks. The two are not connected yet, and the demo's pose data is sample data.",
-        author: {
-          '@id': `${SITE_URL}/#person`,
-        },
-      },
+      })),
     ],
   }
 
@@ -243,7 +202,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SwissStudioProvider>
             <SwissUniversalBackground />
             <div className="relative z-10 min-h-screen">
-              {children}
+              <HydrationSlot>{children}</HydrationSlot>
             </div>
           </SwissStudioProvider>
         </ThemeProvider>

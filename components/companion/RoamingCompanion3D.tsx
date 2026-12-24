@@ -104,14 +104,17 @@ export default function RoamingCompanion3D() {
     setReady(true)
 
     let closeTimer: ReturnType<typeof setTimeout> | undefined
+    const closeGreeting = () => {
+      if (!pinned.current) setBubbleOpen(false)
+    }
     if (!sessionStorage.getItem(GREETED_KEY) && localStorage.getItem(HIDDEN_KEY) !== 'true') {
       sessionStorage.setItem(GREETED_KEY, '1')
       setMessage(greeting())
       setBubbleOpen(true)
       play('Wave')
-      closeTimer = setTimeout(() => {
-        if (!pinned.current) setBubbleOpen(false)
-      }, 8000)
+      closeTimer = setTimeout(closeGreeting, 8000)
+      // Once the visitor scrolls, the greeting would cover the project buttons.
+      window.addEventListener('scroll', closeGreeting, { once: true, passive: true })
     }
 
     const onMute = (e: Event) => {
@@ -123,6 +126,7 @@ export default function RoamingCompanion3D() {
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       clearTimeout(closeTimer)
+      window.removeEventListener('scroll', closeGreeting)
       window.removeEventListener('cyberbot-mute-toggle', onMute)
       document.removeEventListener('visibilitychange', onVisibility)
     }
