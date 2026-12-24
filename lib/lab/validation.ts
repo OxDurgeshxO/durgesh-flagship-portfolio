@@ -22,18 +22,3 @@ export function validateResumeInput(text: string, role: string): ValidationResul
   return { valid: true };
 }
 
-export function validateMarketMatchParams(clusters: number, algorithm: string): ValidationResult {
-  if (typeof clusters !== 'number' || clusters < 2 || clusters > 8) {
-    return { valid: false, error: 'Cluster count (K) must be an integer between 2 and 8.' };
-  }
-  if (!['kmeans', 'dbscan', 'gmm'].includes(algorithm.toLowerCase())) {
-    return { valid: false, error: 'Algorithm must be one of: kmeans, dbscan, or gmm.' };
-  }
-  return { valid: true };
-}
-
-// NOTE: the in-memory `checkRateLimit` that used to live here has been removed.
-// A module-level Map cannot rate limit on Cloudflare edge — isolates are ephemeral and
-// horizontally scaled, so each isolate kept its own counters, and the map grew without
-// bound because entries were only ever filtered for the key being accessed. The
-// KV-backed replacement lives in `lib/api/guards.ts` and is used by every Function.
