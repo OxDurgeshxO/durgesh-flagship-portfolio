@@ -1,5 +1,5 @@
 # Single source of facts for resume, portfolio card and LinkedIn. Edit here first.
-# Evidence: github.com/OxDurgeshxO/jarvis-realtime-assistant @ a77fda2, checked 2026-12-10.
+# Evidence: github.com/OxDurgeshxO/jarvis-realtime-assistant @ 5468ad8, checked 2026-12-25.
 slug: jarvis-realtime-assistant
 name: Jarvis Realtime Assistant
 status: demo live (frontend only)  # Cloudflare Workers returned HTTP 200 on 2026-12-18; the Python backend is not deployed
@@ -10,22 +10,21 @@ problem: Talking to an AI model by voice needs speech recognition, a language mo
 users: TODO - no stated audience in the repo. Likely developers and people who want a voice assistant in the browser.
 role: Solo developer (git log shows the owner's accounts, dependabot, and 3 commits by "Shipwright Engineering"; confirm what that is).
 
-stack: [Python, FastAPI, WebSockets, Google Gemini, OpenAI Whisper, Edge-TTS, React, TypeScript, Vite, Docker Compose, pytest, GitHub Actions]
+stack: [React, TypeScript, Vite, Web Speech API, Cloudflare Workers, Python, FastAPI, WebSockets, Google Gemini, Docker Compose, pytest, GitHub Actions]
 
 architecture:
-  - A React and TypeScript front end records microphone audio and draws an audio-reactive canvas interface.
-  - FastAPI WebSocket endpoints run Whisper speech-to-text, send the transcript to Gemini, and synthesize the reply with Edge-TTS.
-  - The Whisper model is loaded once and cached in memory; the hosted static demo has no backend and calls a public text API (Pollinations) instead of Gemini.
+  - A React and TypeScript front end takes voice or text. Speech input and spoken replies use the browser's Web Speech API.
+  - Simple commands are answered in the browser, factual questions use Wikipedia, and open questions use a public text API (Pollinations).
+  - An optional FastAPI backend, for local use only, offers Gemini text chat over a WebSocket. Owner-only Gemini Live voice goes through a Cloudflare token proxy.
 
 hardest_problem:
-  text: Chaining speech-to-text, Gemini and speech synthesis over a WebSocket so a spoken question gets a spoken answer, without reloading the Whisper model on each turn.
-  source: backend/app/websocket/voice_ws.py, backend/app/services/audio_service.py
+  text: TODO - the earlier answer described the Whisper and Edge-TTS backend, which was removed on 2026-12-25 (PR 77).
   confirmed_by_owner: false
 
 metrics:
   - value: CI runs the backend pytest suite and deploys the front end; last completed run on main passed (2026-11-15)
     source: .github/workflows/deploy.yml
-  - value: 19 backend test functions
+  - value: 15 backend test functions
     source: backend/tests/
   - value: TODO - measured end-to-end voice latency
     source: none
@@ -36,20 +35,20 @@ do_not_claim:
   - Sub-200 ms or sub-280 ms latency, "-2.8 s per turn", "60 FPS locked" or any cost saving. README and docs/CASE_STUDY_GEMINI_LIVE.md state these with no benchmark script or log.
   - Full-duplex Gemini Live as the working path until it is demonstrated end to end. A duplex service exists, but its tests check structure and the main voice flow is turn-based.
   - AudioWorklet capture in the UI. useAudioRecorder uses it, but no component imports that hook.
-  - That the live demo runs Gemini or Whisper.
+  - Whisper or Edge-TTS as part of the current app. PR 77 removed both.
+  - That the live demo runs Gemini for visitors.
   - tests/test_vision_service.py, which the case study cites but the repo does not contain.
 
 copy:
   resume_bullets:
-    - Built a voice assistant with FastAPI WebSockets, Whisper, Gemini and Edge-TTS that turns a spoken question into a spoken reply.
+    - Built a voice and text assistant in React and TypeScript with browser speech input and spoken replies, plus an optional FastAPI WebSocket backend for local Gemini text chat.
     - Set up GitHub Actions to run pytest on the Python backend and build the React front end; the front end is hosted on Cloudflare Workers.
   portfolio_card: >-
-    Jarvis is a voice assistant you can talk to. The Python backend transcribes speech
-    with Whisper, sends the text to Google Gemini and reads the answer aloud with
-    Edge-TTS, all over WebSockets. The React front end adds an audio-reactive interface
-    styled after the films. The online demo runs the front end only; clone the
-    repository for the full voice pipeline.
+    Jarvis is a voice and text assistant with a sci-fi cockpit. Speech input and spoken
+    replies run in the browser. It answers simple commands itself, looks up facts on
+    Wikipedia and sends open questions to a public AI text service. An optional FastAPI
+    backend adds Gemini text chat for local use.
   linkedin_featured: |-
-    Jarvis: a voice assistant that listens, answers and talks back.
-    FastAPI, Whisper, Google Gemini and Edge-TTS behind a React interface.
-    Browser demo online; full voice pipeline in the repository.
+    Jarvis: a browser assistant that listens, answers and talks back.
+    React and TypeScript, with an optional FastAPI backend for local Gemini text chat.
+    Try the demo online.

@@ -74,7 +74,7 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 | **RoleRadar** | Career Tech | Rule-based resume-to-role matching with skill gaps and ATS checks | Next.js 16, TypeScript, Tailwind, Drizzle ORM | [Deep Dive](app/work/[slug]/page.tsx) |
 | **FitTrack** | Fitness App (prototype) | Fitness app demo and a tested rep counting library. No pose detection yet | Next.js 16, React 19, TypeScript | [Deep Dive](app/work/[slug]/page.tsx) |
 | **MarketMatch AI** | Unsupervised ML | RFM customer segmentation, K-Means (K=5), GMM, and DBSCAN clustering with 3D Plotly projections | Python, Streamlit (stlite on Cloudflare Workers), Scikit-Learn, Plotly | [Deep Dive](app/work/[slug]/page.tsx) |
-| **Jarvis Voice Assistant** | Voice AI | Voice assistant with Iron Man HUD visual feedback and owner-only Gemini Live voice | FastAPI, Whisper, Gemini 3.8 Flash + Live, Edge-TTS, React 19 | [Deep Dive](app/work/[slug]/page.tsx) |
+| **Jarvis Voice Assistant** | Voice AI | Voice assistant with Iron Man HUD visual feedback and owner-only Gemini Live voice | React 19, Web Speech API, Gemini Live, FastAPI (local only) | [Deep Dive](app/work/[slug]/page.tsx) |
 | **Fashion-MNIST CNN Classifier** | Deep Learning / Computer Vision | Apparel image classifier (89.3% test accuracy on 10,000 test images) running in the browser via stlite | TensorFlow/Keras, vectorized NumPy, Streamlit, Cloudflare Workers | [Deep Dive](app/work/[slug]/page.tsx) |
 
 ---
