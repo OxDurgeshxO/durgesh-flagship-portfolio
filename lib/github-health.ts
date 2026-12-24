@@ -152,7 +152,7 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     name: 'jarvis-realtime-assistant',
     fullName: 'OxDurgeshxO/jarvis-realtime-assistant',
     description:
-      'Full-stack realtime AI voice assistant & Iron Man HUD with Gemini 3.8 Flash, Edge-TTS, and Whisper STT.',
+      'Voice and text assistant with a sci-fi cockpit. Speech runs in the browser; an optional FastAPI backend adds local Gemini text chat.',
     category: 'agent',
     status: 'production',
     stars: 0,
@@ -168,10 +168,10 @@ export const REPOSITORY_HEALTH_DATA: RepositoryHealth[] = [
     caseStudyUrl: '/work/jarvis-realtime-assistant',
     asOfDate: GITHUB_HEALTH_SNAPSHOT_DATE,
     metrics: {
-      architectureType: 'FastAPI WebSockets + React HUD Interface',
+      architectureType: 'React Browser App + Optional FastAPI Backend',
     },
     highlights: [
-      'Whisper, Gemini and Edge-TTS voice pipeline over WebSockets',
+      'Voice input and spoken replies through the Web Speech API',
       'Web Audio API interactive dynamic HUD visualizer',
       'Frontend live on Cloudflare Workers with public repository',
     ],
