@@ -31,6 +31,7 @@ import {
 import { useRouter } from "next/navigation";
 import { copyToClipboard } from "@/lib/clipboard";
 import { OWNER } from "@/lib/data";
+import { PROJECTS } from "@/lib/case-studies";
 import { trackEvent } from "@/lib/analytics";
 import { saveExperienceMode } from "@/lib/experience-mode";
 import { getSavedPerformanceMode, savePerformanceMode, PerformanceMode } from "@/lib/performance";
@@ -124,67 +125,18 @@ export default function CommandPalette() {
           triggerToast(`⚡ Switched to ${nextMode === 'low-bandwidth' ? 'Lite Performance' : '3D Immersive'} Mode`);
         },
       },
-      // Case Studies Direct Navigation
-      {
-        id: "case-roleradar",
+      ...PROJECTS.map((p): PaletteAction => ({
+        id: `case-${p.slug}`,
         category: "Case Studies",
-        title: "Case Study: RoleRadar",
-        subtitle: "AI resume intelligence, ATS parsing, and career positioning platform",
+        title: `Case Study: ${p.title}`,
+        subtitle: p.tagline,
         icon: Cpu,
-        shortcut: "/roleradar",
-        aliases: ["roleradar", "ats", "resume parser", "case study"],
+        shortcut: "STUDY",
+        aliases: [p.slug, "case study", "work", ...p.technologies.map((t) => t.name)],
         perform: () => {
-          router.push("/work/roleradar");
+          router.push(`/work/${p.slug}`);
         },
-      },
-      {
-        id: "case-fittrack",
-        category: "Case Studies",
-        title: "Case Study: FitTrack Fitness App",
-        subtitle: "Fitness app demo and a tested rep counting library",
-        icon: Activity,
-        shortcut: "/fittrack",
-        aliases: ["fittrack", "fitness", "reps"],
-        perform: () => {
-          router.push("/work/fittrack");
-        },
-      },
-      {
-        id: "case-marketmatch",
-        category: "Case Studies",
-        title: "Case Study: MarketMatch-AI",
-        subtitle: "RFM customer segmentation, cosine vector clustering, and recommendations",
-        icon: Sparkles,
-        shortcut: "/marketmatch",
-        aliases: ["marketmatch", "clustering", "pca", "rfm", "recommendations"],
-        perform: () => {
-          router.push("/work/marketmatch-ai");
-        },
-      },
-      {
-        id: "case-jarvis",
-        category: "Case Studies",
-        title: "Case Study: jarvis-realtime-assistant",
-        subtitle: "Voice assistant pipeline: Whisper, Gemini and Edge-TTS over WebSockets",
-        icon: Volume2,
-        shortcut: "/jarvis",
-        aliases: ["jarvis", "voice", "realtime", "assistant", "webrtc"],
-        perform: () => {
-          router.push("/work/jarvis-realtime-assistant");
-        },
-      },
-      {
-        id: "case-cnn",
-        category: "Case Studies",
-        title: "Case Study: CNN-STREAMLIT Suite",
-        subtitle: "Deep learning image classification suite with TensorFlow/Keras and Streamlit",
-        icon: FlaskConical,
-        shortcut: "/cnn",
-        aliases: ["cnn", "streamlit", "tensorflow", "keras", "classification", "vision"],
-        perform: () => {
-          router.push("/work/cnn-streamlit");
-        },
-      },
+      })),
       {
         id: "resume-html",
         category: "Quick Actions",
@@ -305,8 +257,8 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
       {
         id: "privacy-page",
         category: "Quick Actions",
-        title: "Privacy Center & Zero-Persistence Policy",
-        subtitle: "Ephemeral browser-only model execution and sensor disclosures",
+        title: "Privacy Center",
+        subtitle: "What this site sends, stores and never asks for",
         icon: ShieldCheck,
         shortcut: "/privacy",
         aliases: ["privacy", "policy", "camera", "mic", "data", "security"],
@@ -525,43 +477,6 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         },
       },
 
-      // Case Studies Quick Jump
-      {
-        id: "cs-roleradar",
-        category: "Case Studies",
-        title: "RoleRadar — Deep Engineering Case Study",
-        subtitle: "Next.js 16 • Drizzle ORM • Dual-Mode Storage Architecture",
-        icon: Sparkles,
-        shortcut: "STUDY",
-        aliases: ["roleradar", "ats", "career", "case study", "work"],
-        perform: () => {
-          router.push("/work/roleradar");
-        },
-      },
-      {
-        id: "cs-fitness",
-        category: "Case Studies",
-        title: "FitTrack Fitness App",
-        subtitle: "Prototype: web demo and rep counting library",
-        icon: Cpu,
-        shortcut: "STUDY",
-        aliases: ["fittrack", "fitness", "reps", "case study", "work"],
-        perform: () => {
-          router.push("/work/fittrack");
-        },
-      },
-      {
-        id: "cs-marketmatch",
-        category: "Case Studies",
-        title: "MarketMatch AI — Unsupervised ML Study",
-        subtitle: "K-Means, DBSCAN & Nearest Neighbors recommender",
-        icon: Sparkles,
-        shortcut: "STUDY",
-        aliases: ["marketmatch", "clustering", "pca", "kmeans", "dbscan", "case study", "work"],
-        perform: () => {
-          router.push("/work/marketmatch-ai");
-        },
-      },
     ],
     [router]
   );

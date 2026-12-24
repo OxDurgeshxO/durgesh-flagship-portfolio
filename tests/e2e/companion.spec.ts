@@ -49,6 +49,19 @@ test.describe('Robot guide', () => {
     await expect(robot).toBeVisible();
   });
 
+  test('desktop: the first greeting closes when the visitor scrolls', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the 3D robot is desktop-only');
+    // Runs after the shared setup, so the greeting shows again.
+    await page.addInitScript(() => sessionStorage.removeItem('cyberbot_greeted'));
+    await page.goto('/');
+
+    const bubble = page.getByRole('region', { name: 'Robot assistant' });
+    await expect(bubble).toBeVisible({ timeout: 15_000 });
+    await page.mouse.wheel(0, 900);
+    // Well under the 8 second auto-close.
+    await expect(bubble).toBeHidden({ timeout: 2_000 });
+  });
+
   test('mobile: a lightweight guide opens as a dialog, with no 3D robot', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'the lightweight guide is for small screens');
     await page.goto('/');

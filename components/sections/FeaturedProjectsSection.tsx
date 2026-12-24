@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import CardTilt3D from "@/components/3d/CardTilt3D";
 import { trackEvent } from "@/lib/analytics";
+import { CASE_STUDIES } from "@/lib/case-studies";
 
 interface FeaturedProject {
   id: string;
@@ -42,148 +43,36 @@ interface FeaturedProject {
   limitation: string;
 }
 
-const FEATURED_PROJECTS: FeaturedProject[] = [
-  {
-    id: "roleradar",
-    title: "RoleRadar — Resume to Role Matching",
-    category: "Full Stack",
-    badge: "Live Demo",
-    role: "Solo Developer",
-    description:
-      "RoleRadar checks a resume against 16 tech roles or a job description you paste. It reads PDF, DOCX or plain text, shows which skills match and which are missing, runs eight ATS readiness checks and drafts a week-by-week learning plan. Scoring is rule-based.",
-    challenge:
-      "Applicants cannot tell how well a resume matches a role or a job posting, or which skills are missing.",
-    metrics: "16 Role Profiles · 8 ATS Checks · In-Memory Fallback",
-    tags: ["Next.js 16", "TypeScript", "Drizzle ORM", "Tailwind CSS v4", "PostgreSQL", "unpdf"],
-    accent: "#a78bfa",
-    icon: Trophy,
-    githubUrl: "https://github.com/OxDurgeshxO/RoleRadar",
-    demoUrl: "https://roleradar.durgeshdsinha.workers.dev",
-    limitation: "Scanned image resumes require external OCR preprocessing before evaluation.",
-    architecture: [
-      "Next.js API routes accept resume text or PDF/DOCX uploads and validate input length before analysis.",
-      "A rule-based scorer extracts skills, compares them with 16 role profiles or a pasted job description, and builds a learning roadmap.",
-      "Results are saved to PostgreSQL through Drizzle, with an in-memory store when no database is reachable.",
-    ],
-    impact: [
-      "Matched, partial and missing skills for each of 16 role profiles.",
-      "Eight ATS readiness checks with a tip for each one that fails.",
-      "A week-by-week learning plan built from the missing skills.",
-    ],
-  },
-  {
-    id: "jarvis-realtime-assistant",
-    title: "jarvis-realtime-assistant — Realtime Voice AI & Iron Man HUD",
-    category: "Realtime AI",
-    badge: "Voice AI",
-    role: "Creator",
-    description:
-      "A voice assistant with an Iron Man style HUD. The Python backend transcribes speech with Whisper, sends the text to Google Gemini and reads the answer aloud with Edge-TTS over WebSockets. The online demo runs the front end only.",
-    challenge:
-      "Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.",
-    metrics: "Whisper STT · Gemini · Edge-TTS over WebSockets",
-    tags: ["FastAPI", "Python 3.11", "WebSockets", "Gemini 3.8 Flash", "Whisper STT", "Edge-TTS", "React"],
-    accent: "#38bdf8",
-    icon: Mic,
-    githubUrl: "https://github.com/OxDurgeshxO/jarvis-realtime-assistant",
-    demoUrl: "https://jarvis-assistant.durgeshdsinha.workers.dev/",
-    limitation: "The voice pipeline is turn-based, and the online demo does not run the Python backend.",
-    architecture: [
-      "React client: records microphone input and draws an audio-reactive HUD.",
-      "FastAPI WebSocket endpoint: runs speech-to-text, Gemini and speech synthesis in sequence.",
-      "Cached Whisper model: loaded once and reused for every turn.",
-    ],
-    impact: [
-      "Spoken question in, spoken answer out.",
-      "Interactive HUD that reacts to audio in real time.",
-      "Public repository with backend tests running in CI.",
-    ],
-  },
-  {
-    id: "marketmatch-ai",
-    title: "MarketMatch-AI — Customer Segmentation & Recommender",
-    category: "Machine Learning",
-    badge: "Unsupervised ML",
-    role: "ML Developer",
-    description:
-      "End-to-end machine learning pipeline clustering synthetic retail customers using K-Means and DBSCAN with PCA dimensionality reduction, paired with a Nearest Neighbors recommendation engine for hyper-targeted campaigns.",
-    challenge:
-      "Retail customer transaction datasets contain high-dimensional noise and outliers; blasting generic promotions burns ad budget with low conversion.",
-    metrics: "0.507 Silhouette (K=5) · 2D/3D PCA Visuals · Synthetic Data",
-    tags: ["Python 3.10", "Scikit-Learn", "K-Means", "DBSCAN", "Streamlit", "Pandas", "Plotly"],
-    accent: "#f43f5e",
-    icon: ShoppingBag,
-    githubUrl: "https://github.com/OxDurgeshxO/MarketMatch-AI",
-    demoUrl: "https://marketmatch-ai.durgeshdsinha.workers.dev/",
-    limitation: "Very large datasets (>100,000 rows) can experience memory slowdowns on free cloud tiers.",
-    architecture: [
-      "Dual Unsupervised Pipeline: Employs K-Means with Silhouette scoring alongside DBSCAN for noise anomaly removal.",
-      "PCA Dimensionality Projection: Compresses multi-variable transaction records down to 2D/3D visual coordinates.",
-      "Nearest Neighbors Engine: Instant cosine distance similarity queries recommending targeted promotional campaigns.",
-    ],
-    impact: [
-      "Five customer personas from 4,000 synthetic records.",
-      "Interactive cloud dashboard runs fully in the browser (stlite) on Cloudflare Workers, with zero hosting cost.",
-      "Real-time ingestion and instant clustering upon CSV file upload.",
-    ],
-  },
-  {
-    id: "cnn-streamlit",
-    title: "CNN-STREAMLIT — Deep Learning Computer Vision Classifier",
-    category: "Computer Vision",
-    badge: "89.3% Test Accuracy",
-    role: "Deep Learning Engineer",
-    description:
-      "End-to-end Deep Learning Convolutional Neural Network trained on Fashion-MNIST with 89.3% accuracy, featuring a Streamlit image classifier that runs fully in the browser with photo upload and sample images.",
-    challenge:
-      "Traditional machine learning classifiers fail on visual pixel data due to lack of spatial invariance; vision models often remain locked in notebooks without accessible test tools.",
-    metrics: "89.3% Test Accuracy · 10 Classes · Vectorized NumPy",
-    tags: ["TensorFlow/Keras", "Python", "NumPy", "Streamlit", "stlite", "Computer Vision"],
-    accent: "#ec4899",
-    icon: Eye,
-    githubUrl: "https://github.com/OxDurgeshxO/CNN-STREAMLIT",
-    demoUrl: "https://cnn-fashion-classifier.durgeshdsinha.workers.dev/",
-    limitation: "Input images must be tightly cropped to garment to match Fashion-MNIST distribution.",
-    architecture: [
-      "Conv2D Feature Extractor: 2 convolutional blocks (32 & 64 filters) with ReLU activations and MaxPool2D.",
-      "Dense Classifier: 1,600 flattened features feed a 64-unit ReLU layer and a 10-class softmax output.",
-      "In-Browser Streamlit UI: Runs via stlite (Pyodide) with photo upload, sample gallery, and 28x28 grayscale normalization.",
-    ],
-    impact: [
-      "89.3% test accuracy on test set of 10,000 unseen apparel images.",
-      "Interactive UI enabling real-time verification of custom user images.",
-      "Lightweight pure-NumPy forward pass (121,930 parameters) executing fully in the browser.",
-    ],
-  },
-  {
-    id: "fittrack",
-    title: "FitTrack — Fitness App Demo",
-    category: "Full Stack",
-    badge: "Prototype",
-    role: "Developer",
-    description:
-      "A front-end demo of a fitness app with a calorie planner, heart rate zones and an exercise guide, plus a tested TypeScript library that counts reps from body landmarks. The two are not connected yet, and the demo's pose data is sample data.",
-    challenge:
-      "Noisy joint angles near a threshold can count one rep twice, so the counting rules need to be clear and testable.",
-    metrics: "3 Exercise Counters · Tested Library · No Backend",
-    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS"],
-    accent: "#fb7185",
-    icon: Activity,
-    githubUrl: "https://github.com/OxDurgeshxO/fitness-platform-architecture",
-    demoUrl: "https://fitness-coach.durgeshdsinha.workers.dev/",
-    limitation: "No pose detection yet. Reps, angles and heart rate in the demo are sample values.",
-    architecture: [
-      "Web Demo: Calorie planner, heart rate zones, exercise list and a coach with prepared answers.",
-      "Joint Angles: Calculates the angle at a joint from three body landmarks.",
-      "Rep Counter: A state machine for squats, push-ups and Romanian deadlifts.",
-    ],
-    impact: [
-      "Live front-end demo on Cloudflare Workers.",
-      "Rep counting and workout sessions covered by automated tests.",
-      "Calorie targets never go below 1200 kcal.",
-    ],
-  },
+// Only card styling and order live here. The facts come from lib/case-studies.ts.
+const CARDS = [
+  { slug: "roleradar", category: "Full Stack", icon: Trophy },
+  { slug: "jarvis-realtime-assistant", category: "Realtime AI", icon: Mic },
+  { slug: "marketmatch-ai", category: "Machine Learning", icon: ShoppingBag },
+  { slug: "cnn-streamlit", category: "Computer Vision", icon: Eye },
+  { slug: "fittrack", category: "Full Stack", icon: Activity },
 ];
+
+const FEATURED_PROJECTS: FeaturedProject[] = CARDS.map(({ slug, category, icon }) => {
+  const c = CASE_STUDIES[slug];
+  return {
+    id: slug,
+    title: `${c.title} — ${c.tagline}`,
+    category,
+    icon,
+    badge: c.badge,
+    role: c.role,
+    description: c.overview,
+    challenge: c.problem,
+    metrics: c.metrics.slice(0, 3).map((m) => `${m.label}: ${m.value}`).join(" · "),
+    tags: c.technologies.map((t) => t.name),
+    accent: c.accent,
+    githubUrl: c.githubUrl,
+    demoUrl: c.demoUrl,
+    limitation: c.limitations[0],
+    architecture: c.architecture.nodes.map((n) => `${n.name}: ${n.description}`),
+    impact: c.resultsAndImpact,
+  };
+});
 
 const CATEGORIES = ["All", "Full Stack", "Realtime AI", "Computer Vision", "Machine Learning"];
 
