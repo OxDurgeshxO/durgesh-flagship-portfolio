@@ -48,7 +48,7 @@ export function AiLabShell() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.06} className={`${statCard} flex items-center gap-3.5`}>
-            <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${s.tone}`}>
+            <span className={`inline-flex size-11 shrink-0 items-center justify-center rounded-[10px] ${s.tone}`}>
               <s.icon aria-hidden className="size-5" />
             </span>
             <div>
@@ -71,10 +71,10 @@ export function AiLabShell() {
                 aria-pressed={isActive}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  'flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-[background-color,border-color,color,transform] duration-200',
+                  'flex items-center gap-2.5 rounded-[10px] px-4 py-2.5 text-left text-sm font-medium transition-[background-color,border-color,color,transform] duration-200',
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-lg shadow-black/25'
-                    : 'glass border border-border text-body hover:border-primary/50 hover:text-ink motion-safe:hover:-translate-y-0.5',
+                    : 'glass border border-border text-body hover:border-primary/50 hover:text-ink',
                   focusRing,
                 )}
               >

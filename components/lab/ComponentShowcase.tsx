@@ -34,7 +34,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 
 function Demo({ source, title, children }: { source: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={`demo-${source}`} className="space-y-4 rounded-xl border border-border bg-card/50 p-6">
+    <section aria-labelledby={`demo-${source}`} className="space-y-4 rounded-[10px] border border-border bg-card/50 p-6">
       <header className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id={`demo-${source}`} className="text-lg font-semibold text-foreground">
           {title}

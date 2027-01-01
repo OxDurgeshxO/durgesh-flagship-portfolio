@@ -2,17 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import dynamic from 'next/dynamic'
 import { motion, useReducedMotion } from 'framer-motion'
 import { TypeAnimation } from 'react-type-animation'
-import { ArrowRight, ArrowDown, Download, FileText, Github, Mail, Zap } from 'lucide-react'
+import { ArrowRight, ArrowDown, Download, FileText, Github, Mail, Pause, Play, Zap } from 'lucide-react'
 import { OWNER } from '@/lib/data'
 import { trackEvent } from '@/lib/analytics'
 import { getSavedPerformanceMode, savePerformanceMode, type PerformanceMode } from '@/lib/performance'
-import { HeroRaysFallback } from './HeroRays'
-
-// Shader is client-only; the text above it is server-rendered for LCP and the static export.
-const HeroRays = dynamic(() => import('./HeroRays'), { ssr: false, loading: () => <HeroRaysFallback /> })
+import { PLAY_EVENT, choosePlay, hasChosenStop, siteWantsStill, systemWantsStill } from '@/lib/world-motion'
+import WorldStill from '@/components/world/WorldStill'
+import { btnOutline, btnPrimary, focusRing } from './styles'
 
 const ROLES = [
   'Building useful AI products & intelligent interfaces',
@@ -28,8 +26,8 @@ const rise = (i: number) => ({
   transition: { duration: 0.6, delay: 0.08 * i, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-const ghostLink =
-  'inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-body transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+const quietLink = `inline-flex items-center gap-1.5 rounded py-2 text-sm font-medium text-body transition-colors hover:text-primary ${focusRing}`
+const switchButton = `inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-canvas px-3 py-1 font-mono text-xs tracking-wider text-body transition-colors hover:text-ink ${focusRing}`
 
 export default function HeroV2() {
   const reduce = useReducedMotion()
@@ -48,6 +46,24 @@ export default function HeroV2() {
     return () => window.removeEventListener('performance-mode-change', onChange)
   }, [])
 
+  // Visitors whose computer asks for less motion get a stop button, but only once there is a scene to stop.
+  const [play, setPlay] = useState<'hidden' | 'still' | 'playing'>('hidden')
+  useEffect(() => {
+    const sync = () => setPlay((was) => {
+      if (!systemWantsStill() || siteWantsStill()) return 'hidden'
+      if (hasChosenStop()) return 'still'
+      return document.documentElement.dataset.world || was !== 'hidden' ? 'playing' : 'hidden'
+    })
+    sync()
+    const settings = new MutationObserver(sync)
+    settings.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-world'] })
+    window.addEventListener(PLAY_EVENT, sync)
+    return () => {
+      settings.disconnect()
+      window.removeEventListener(PLAY_EVENT, sync)
+    }
+  }, [])
+
   const lite = perfMode === 'low-bandwidth'
   const togglePerf = () => {
     const next: PerformanceMode = lite ? 'immersive' : 'low-bandwidth'
@@ -60,107 +76,101 @@ export default function HeroV2() {
     <section
       id="hero"
       data-surface="hero"
-      className="relative isolate flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[var(--bg-primary)] px-6 pb-20 pt-28"
+      data-world-view
+      data-world-stops="top:0"
+      className="relative isolate z-10 flex min-h-[100svh] w-full flex-col justify-end overflow-hidden px-4 pb-24 pt-28 sm:px-6"
     >
-      <div className="absolute inset-0 -z-10">
-        {/* Balanced mode draws one still frame (speed 0 stops the shader's render loop). */}
-        <HeroRays speed={reduce || perfMode === 'balanced' ? 0 : 0.6} lite={lite} light={perfMode === 'balanced'} />
-      </div>
-      {/* Fades the rays into the page and keeps body text contrast stable. */}
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/80 to-transparent" />
+      <WorldStill scene="signal" eager />
+      {/* Keeps the text readable over the brightest part of the scene. */}
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(var(--canvas-rgb)/0.92),rgb(var(--canvas-rgb)/0.55)_45%,transparent_75%)] md:bg-[radial-gradient(ellipse_75%_95%_at_0%_100%,rgb(var(--canvas-rgb)/0.94)_35%,transparent)]" />
 
-      <div className="flex max-w-3xl flex-col items-center text-center">
-        <motion.div {...rise(0)} className="mb-6 flex flex-wrap items-center justify-center gap-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-[var(--bg-primary)]/60 px-3.5 py-1 font-mono text-xs tracking-wider text-ink backdrop-blur-md">
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
-              <span className="relative inline-flex size-2 rounded-full bg-primary" />
-            </span>
-            AI/ML Engineer · Production AI Systems
-          </span>
-          <button
-            type="button"
-            onClick={togglePerf}
-            aria-pressed={lite}
-            aria-label={lite ? 'Lite visuals on. Switch to full visuals' : 'Full visuals on. Switch to lite visuals'}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-[var(--bg-primary)] px-3 py-1 font-mono text-xs tracking-wider text-body backdrop-blur-md transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <Zap aria-hidden className={`size-3 ${lite ? 'text-muted-foreground' : 'text-primary'}`} />
-            Visuals: {lite ? 'Lite' : 'Full'}
-          </button>
-        </motion.div>
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="max-w-xl">
+          <motion.div {...rise(0)} className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="font-mono text-xs tracking-wider text-primary">AI/ML Engineer · Production AI Systems</span>
+            <button
+              type="button"
+              onClick={togglePerf}
+              aria-pressed={lite}
+              aria-label={lite ? 'Lite visuals on. Switch to full visuals' : 'Full visuals on. Switch to lite visuals'}
+              className={switchButton}
+            >
+              <Zap aria-hidden className={`size-3 ${lite ? 'text-muted-foreground' : 'text-primary'}`} />
+              Visuals: {lite ? 'Lite' : 'Full'}
+            </button>
+            {play !== 'hidden' && !lite && (
+              <button type="button" onClick={() => choosePlay(play === 'still')} className={switchButton}>
+                {play === 'still' ? <Play aria-hidden className="size-3 text-primary" /> : <Pause aria-hidden className="size-3 text-primary" />}
+                {play === 'still' ? 'Play 3D scene' : 'Stop 3D scene'}
+              </button>
+            )}
+          </motion.div>
 
-        <motion.h1
-          {...rise(1)}
-          className="font-display text-5xl font-black leading-[1.02] tracking-tight text-balance sm:text-7xl"
-        >
-          <span className="gradient-text">{OWNER.name}</span>
-        </motion.h1>
+          <motion.h1 {...rise(1)} className="font-display text-[clamp(2.375rem,5.2vw,4.25rem)] font-bold leading-[1.02] tracking-tight text-balance text-ink">
+            {OWNER.name}
+          </motion.h1>
 
-        <motion.p {...rise(2)} className="mt-5 flex min-h-[3rem] items-start justify-center sm:min-h-[1.75rem] font-mono text-base text-ink sm:text-lg">
-          {!typing ? (
-            ROLES[0]
-          ) : (
-            <TypeAnimation
-              sequence={ROLES.flatMap((r) => [r, 2600])}
-              repeat={Infinity}
-              wrapper="span"
-              aria-live="off"
-            />
-          )}
-        </motion.p>
+          <motion.p {...rise(2)} className="mt-4 min-h-[3rem] font-mono text-sm text-ink sm:min-h-[1.5rem] sm:text-base">
+            {!typing ? (
+              ROLES[0]
+            ) : (
+              <TypeAnimation
+                sequence={ROLES.flatMap((r) => [r, 2600])}
+                repeat={Infinity}
+                wrapper="span"
+                aria-live="off"
+              />
+            )}
+          </motion.p>
 
-        <motion.p {...rise(3)} className="mt-4 max-w-xl text-pretty text-base leading-relaxed text-body sm:text-lg">
-          I design and ship AI applications, ML systems and fast, accessible web experiences, from
-          TensorFlow models to realtime voice and vision agents.
-        </motion.p>
+          <motion.p {...rise(3)} className="mt-3 max-w-lg text-pretty text-base leading-relaxed text-body">
+            I design and ship AI applications, ML systems and fast, accessible web experiences, from
+            TensorFlow models to realtime voice and vision agents.
+          </motion.p>
 
-        <motion.div {...rise(4)} className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#projects"
-            onClick={() => trackEvent('contact_click', { button: 'view_projects_hero' })}
-            className="group inline-flex h-12 items-center gap-2 rounded-xl bg-[linear-gradient(110deg,var(--gradient-start),45%,var(--gradient-end),55%,var(--gradient-start))] bg-[length:200%_100%] px-6 font-semibold text-primary-foreground shadow-lg shadow-black/30 animate-background-shine motion-reduce:animate-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]"
-          >
-            View Selected Work
-            <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </a>
-          <a
-            href="/resume.pdf"
-            download="Durgesh_Dutt_Sinha_Resume.pdf"
-            onClick={() => trackEvent('theme_toggle', { action: 'download_pdf_hero' })}
-            className="inline-flex h-12 items-center gap-2 rounded-xl border border-border-strong bg-[var(--bg-primary)]/60 px-5 font-semibold text-ink backdrop-blur-md transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
-            <Download aria-hidden className="size-4 text-primary" />
-            Download Résumé
-          </a>
-        </motion.div>
+          <motion.div {...rise(4)} className="mt-7 flex flex-wrap items-center gap-3">
+            <a href="#projects" onClick={() => trackEvent('contact_click', { button: 'view_projects_hero' })} className={`${btnPrimary} h-12`}>
+              View Selected Work
+              <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Durgesh_Dutt_Sinha_Resume.pdf"
+              onClick={() => trackEvent('theme_toggle', { action: 'download_pdf_hero' })}
+              className={`${btnOutline} h-12`}
+            >
+              <Download aria-hidden className="size-4" />
+              Download Résumé
+            </a>
+          </motion.div>
 
-        <motion.nav {...rise(5)} aria-label="More ways to reach me" className="mt-4 flex flex-wrap items-center justify-center gap-1">
-          <Link href="/resume" onClick={() => trackEvent('theme_toggle', { action: 'view_resume_hero' })} className={ghostLink}>
-            <FileText aria-hidden className="size-4" /> ATS HTML résumé
-          </Link>
-          <a href="#contact" onClick={() => trackEvent('contact_click', { button: 'contact_me_hero' })} className={ghostLink}>
-            <Mail aria-hidden className="size-4" /> Contact
-          </a>
-          <a
-            href={OWNER.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent('github_click', { source: 'hero_cta' })}
-            className={ghostLink}
-          >
-            <Github aria-hidden className="size-4" /> GitHub
-            <span className="sr-only">(opens in a new tab)</span>
-          </a>
-        </motion.nav>
+          <motion.nav {...rise(5)} aria-label="More ways to reach me" className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
+            <Link href="/resume" onClick={() => trackEvent('theme_toggle', { action: 'view_resume_hero' })} className={quietLink}>
+              <FileText aria-hidden className="size-4" /> ATS HTML résumé
+            </Link>
+            <a href="#contact" onClick={() => trackEvent('contact_click', { button: 'contact_me_hero' })} className={quietLink}>
+              <Mail aria-hidden className="size-4" /> Contact
+            </a>
+            <a
+              href={OWNER.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('github_click', { source: 'hero_cta' })}
+              className={quietLink}
+            >
+              <Github aria-hidden className="size-4" /> GitHub
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </motion.nav>
+        </div>
       </div>
 
       <a
         href="#about"
         aria-label="Scroll to About section"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full p-2 text-muted-foreground transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className={`absolute bottom-6 left-1/2 -translate-x-1/2 rounded-full p-2 text-muted-foreground transition-colors hover:text-ink ${focusRing}`}
       >
-        <ArrowDown aria-hidden className="size-5 motion-safe:animate-bounce" />
+        <ArrowDown aria-hidden className="size-5" />
       </a>
     </section>
   )

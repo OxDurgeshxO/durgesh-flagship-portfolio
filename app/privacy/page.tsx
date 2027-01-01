@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Camera, Mic, Cpu, Database, EyeOff, Lock, Server, Terminal } from 'lucide-react';
 import PageBackdrop from '@/components/redesign/PageBackdrop'
-import { cardLift, ctaShine, PageHeader, Reveal } from '@/components/redesign/ui'
+import { card, btnPrimary, PageHeader, Reveal } from '@/components/redesign/ui'
 
 export const metadata: Metadata = {
   title: 'Privacy Center & Data Policy | Durgesh Dutt Sinha',
@@ -99,9 +99,9 @@ export default function PrivacyPage() {
           {POLICIES.map((p, i) => {
             const Icon = p.icon;
             return (
-              <Reveal key={p.title} delay={(i % 2) * 0.06} className={`${cardLift} group p-6`}>
+              <Reveal key={p.title} delay={(i % 2) * 0.06} className={`${card} group p-6`}>
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+                  <span className="inline-flex size-10 items-center justify-center rounded-[10px] border border-primary/30 bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
                     <Icon aria-hidden className="size-4" />
                   </span>
                   <span className="rounded-full border border-border bg-muted px-2 py-0.5 font-mono text-[10px] font-semibold text-body">{p.badge}</span>
@@ -113,7 +113,7 @@ export default function PrivacyPage() {
           })}
         </div>
 
-        <Reveal className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl border border-primary/40 bg-primary/10 p-6 sm:flex-row sm:items-center md:p-8">
+        <Reveal className="relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-[14px] border border-primary/40 bg-primary/10 p-6 sm:flex-row sm:items-center md:p-8">
           <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 -z-10 size-48 rounded-full bg-primary/20 blur-3xl" />
           <div>
             <h2 className="mb-1 font-display text-lg font-bold text-ink">No Camera or Microphone</h2>
@@ -121,7 +121,7 @@ export default function PrivacyPage() {
               Nothing on this site asks for your camera or microphone. If a page here ever does, please tell me.
             </p>
           </div>
-          <Link href="/lab" className={`${ctaShine} shrink-0`}>
+          <Link href="/lab" className={`${btnPrimary} shrink-0`}>
             Explore AI Lab
             <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
           </Link>

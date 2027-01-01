@@ -157,7 +157,7 @@ export function AccessibilityPanel() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 left-5 z-40 p-2.5 rounded-full glass border border-primary/40 bg-popover/90 text-primary hover:text-ink hover:border-purple-400 hover:scale-105 transition-all shadow-lg shadow-black/20 cursor-pointer"
+        className="fixed bottom-5 left-5 z-40 p-2.5 rounded-full glass border border-primary/40 bg-popover/90 text-primary hover:text-ink hover:border-primary transition-colors shadow-lg shadow-black/20 cursor-pointer"
         aria-label="Open Accessibility Panel (Alt + A)"
         title="Accessibility & Contrast Settings (Alt + A)"
       >
@@ -185,12 +185,12 @@ export function AccessibilityPanel() {
               role="dialog"
               aria-modal="true"
               aria-label="Accessibility & Display Preferences"
-              className="relative z-10 w-full max-w-md rounded-2xl glass border border-primary/40 bg-popover p-6 text-ink shadow-2xl"
+              className="relative z-10 w-full max-w-md rounded-[14px] glass border border-primary/40 bg-popover p-6 text-ink shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-4 border-b border-border mb-5">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-primary/10 text-primary border border-primary/40">
+                  <div className="p-2 rounded-[10px] bg-primary/10 text-primary border border-primary/40">
                     <Accessibility className="size-5" />
                   </div>
                   <div>
@@ -211,7 +211,7 @@ export function AccessibilityPanel() {
               {/* Preferences Controls */}
               <div className="space-y-3 mb-6">
                 {/* Reduced Motion */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-muted border border-border/60">
+                <div className="flex items-center justify-between p-3 rounded-[10px] bg-muted border border-border/60">
                   <div className="flex items-center gap-3">
                     <Zap className="size-4 text-primary" />
                     <div>
@@ -237,7 +237,7 @@ export function AccessibilityPanel() {
                 </div>
 
                 {/* High Contrast */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-muted border border-border/60">
+                <div className="flex items-center justify-between p-3 rounded-[10px] bg-muted border border-border/60">
                   <div className="flex items-center gap-3">
                     <Eye className="size-4 text-primary" />
                     <div>
@@ -263,7 +263,7 @@ export function AccessibilityPanel() {
                 </div>
 
                 {/* Larger Text */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-muted border border-border/60">
+                <div className="flex items-center justify-between p-3 rounded-[10px] bg-muted border border-border/60">
                   <div className="flex items-center gap-3">
                     <Type className="size-4 text-primary" />
                     <div>
@@ -290,7 +290,7 @@ export function AccessibilityPanel() {
 
                 {/* Theme — every theme is a dark appearance, so there is no
                     day/night row to pair with it. */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-muted border border-border/60">
+                <div className="flex items-center justify-between p-3 rounded-[10px] bg-muted border border-border/60">
                   <div className="flex items-center gap-3">
                     <Palette className="size-4 text-primary" />
                     <div>
@@ -313,13 +313,13 @@ export function AccessibilityPanel() {
                 </div>
 
                 {/* 3D WebGL Toggle */}
-                <div className="flex items-center justify-between p-3 rounded-xl bg-muted border border-border/60">
+                <div className="flex items-center justify-between p-3 rounded-[10px] bg-muted border border-border/60">
                   <div className="flex items-center gap-3">
                     <Box className="size-4 text-primary" />
                     <div>
                       <div className="text-xs font-semibold text-ink">3D WebGL Acceleration</div>
                       <div className="text-[10px] text-muted-foreground">
-                        {perfMode === "low-bandwidth" ? "Disabled (Static CSS/SVG active)" : "Active (Full Neural Core)"}
+                        {perfMode === "low-bandwidth" ? "Disabled (Static CSS/SVG active)" : "Active (Full 3D scene)"}
                       </div>
                     </div>
                   </div>
@@ -329,7 +329,7 @@ export function AccessibilityPanel() {
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                       perfMode === "low-bandwidth"
                         ? "bg-muted text-body hover:bg-accent border border-border-strong"
-                        : "bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-[var(--on-accent-fill)]"
+                        : "bg-primary text-[var(--on-accent-fill)]"
                     }`}
                   >
                     {perfMode === "low-bandwidth" ? "Enable 3D" : "Disable 3D"}
@@ -338,7 +338,7 @@ export function AccessibilityPanel() {
               </div>
 
               {/* Keyboard Shortcuts Cheat Sheet */}
-              <div className="rounded-xl border border-border bg-muted p-3.5">
+              <div className="rounded-[10px] border border-border bg-muted p-3.5">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-primary mb-2">
                   <HelpCircle className="size-3.5" />
                   <span>Keyboard Navigation Shortcuts</span>

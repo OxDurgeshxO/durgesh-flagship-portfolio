@@ -36,7 +36,7 @@ export default function ResumeAnalyzerDemo() {
   };
 
   return (
-    <div className="glass rounded-2xl p-6 md:p-8 border border-border mb-8 bg-muted/60">
+    <div className="glass rounded-[14px] p-6 md:p-8 border border-border mb-8 bg-muted/60">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-border pb-4">
         <div>
           <h3 className="text-lg md:text-xl font-bold text-ink tracking-tight flex items-center gap-2">
@@ -74,7 +74,7 @@ export default function ResumeAnalyzerDemo() {
               id="resume-analyzer-role"
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl px-3 py-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-[10px] px-3 py-2 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <option value="AIML Engineer">AIML Engineer (Deep Learning, PyTorch, MLOps)</option>
               <option value="Full-Stack Architect">Full-Stack Architect (Next.js, React, Postgres)</option>
@@ -91,7 +91,7 @@ export default function ResumeAnalyzerDemo() {
               value={resumeText}
               onChange={(e) => setResumeText(e.target.value)}
               rows={6}
-              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-xl p-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary leading-relaxed resize-none"
+              className="w-full text-xs font-mono bg-[var(--overlay-scrim)] border border-border rounded-[10px] p-3 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary leading-relaxed resize-none"
               placeholder="Paste 1-2 work experience paragraphs or bullet points..."
             />
           </div>
@@ -105,7 +105,7 @@ export default function ResumeAnalyzerDemo() {
 
           <button
             onClick={handleAnalyze}
-            className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
+            className="w-full py-2.5 rounded-[10px] bg-primary text-primary-foreground font-semibold text-xs md:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/20 transition-all cursor-pointer disabled:opacity-50"
           >
             <Sparkles aria-hidden className="size-4" />
             <span>Analyze Resume Match</span>
@@ -113,13 +113,13 @@ export default function ResumeAnalyzerDemo() {
         </div>
 
         {/* Right Output Results Column */}
-        <div className="rounded-xl bg-black/40 border border-border/60 p-5 flex flex-col justify-between">
+        <div className="rounded-[10px] bg-black/40 border border-border/60 p-5 flex flex-col justify-between">
           {result ? (
             <div className="space-y-4 text-xs">
               <div className="flex items-center justify-between border-b border-border pb-3">
                 <div>
                   <span className="text-[10px] font-mono uppercase text-muted-foreground">ATS Match Readiness</span>
-                  <div className="text-2xl font-black text-ink flex items-center gap-2">
+                  <div className="text-2xl font-bold text-ink flex items-center gap-2">
                     <span className="text-primary">{result.atsScore}%</span>
                     <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/40">
                       {result.rating}
@@ -163,7 +163,7 @@ export default function ResumeAnalyzerDemo() {
               )}
 
               {/* Bullet formula template */}
-              <div className="p-3.5 rounded-xl bg-primary/10 border border-primary/40">
+              <div className="p-3.5 rounded-[10px] bg-primary/10 border border-primary/40">
                 <div className="text-[10px] font-mono uppercase text-primary font-bold mb-1 flex items-center gap-1.5">
                   <Sparkles className="size-3" /> Bullet Formula Template (XYZ)
                 </div>

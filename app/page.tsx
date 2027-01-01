@@ -11,6 +11,9 @@ import FeaturedProjectsSection from '@/components/sections/FeaturedProjectsSecti
 import ProjectsSection from '@/components/sections/ProjectsSection'
 import ContactSection from '@/components/sections/ContactSection'
 import Footer from '@/components/sections/Footer'
+import ProjectTour from '@/components/redesign/ProjectTour'
+import { SignalLine } from '@/components/redesign/ui'
+import WorldStage from '@/components/world/WorldStage'
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,6 +21,7 @@ export const metadata: Metadata = {
   },
 }
 
+const GROUND = 'relative z-10 bg-[var(--bg-primary)]'
 
 export default async function Home() {
   let repos: GitHubRepo[] = []
@@ -31,27 +35,35 @@ export default async function Home() {
   return (
     <PortfolioShell>
       {/* Skip link now lives in app/layout.tsx so every route gets one. */}
-      <main id="main-content" className="relative min-h-screen overflow-x-hidden">
+      <main id="main-content" className="relative min-h-screen overflow-x-clip">
+        {/* One fixed 3D canvas. Transparent parts of the page show it, the solid ground covers it. */}
+        <WorldStage />
         <Navbar />
         <HeroV2 />
-        <ProofStrip />
+        <div data-world-view data-world-stops="bottom:0.24" className="relative z-10 flex flex-col justify-end world:min-h-[170svh]">
+          <ProofStrip />
+        </div>
 
-        {/* Static CSS backdrop from About through the footer. Theme tokens only: no media, no WebGL. */}
-        <div className="relative bg-[var(--bg-primary)]">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_30rem_at_50%_30rem,rgb(var(--gradient-start-rgb)/0.10),transparent_70%),radial-gradient(ellipse_70%_60rem_at_50%_100%,rgb(var(--gradient-end-rgb)/0.08),transparent_70%)]"
-          />
-          <div className="relative z-10">
-            <AboutSection />
-            <ExperienceSection />
-            <EducationSection />
+        <div id="projects" className="relative z-10">
+          <ProjectTour />
+          <div className={GROUND}>
             <FeaturedProjectsSection />
-            <ProjectsSection repos={repos} />
-            <ContactSection />
-            <Footer />
           </div>
         </div>
+
+        <div className={GROUND}>
+          <SignalLine />
+          <ProjectsSection repos={repos} />
+          <SignalLine />
+          <AboutSection />
+          <SignalLine />
+          <ExperienceSection />
+          <SignalLine />
+          <EducationSection />
+        </div>
+
+        <ContactSection />
+        <Footer />
       </main>
     </PortfolioShell>
   )

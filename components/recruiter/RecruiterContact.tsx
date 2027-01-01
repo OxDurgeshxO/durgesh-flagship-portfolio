@@ -4,9 +4,9 @@ import React, { useState } from "react";
 import { Mail, Github, Linkedin, Phone, ArrowUpRight, Copy, Check, Clock } from "lucide-react";
 import { OWNER } from "@/lib/data";
 import { copyToClipboard } from "@/lib/clipboard";
-import { card, cardLift, focusRing, Reveal } from "@/components/redesign/ui";
+import { card, focusRing, Reveal } from "@/components/redesign/ui";
 
-const tile = `${cardLift} group flex flex-col justify-between gap-4 p-4`;
+const tile = `${card} group flex flex-col justify-between gap-4 p-4`;
 const tileLabel = "font-mono text-[10px] uppercase text-muted-foreground";
 const tileValue = "truncate text-sm font-semibold text-ink";
 const copyBtn = `inline-flex size-7 items-center justify-center rounded-md border border-border bg-muted text-body transition-colors hover:border-primary/50 hover:text-ink ${focusRing}`;

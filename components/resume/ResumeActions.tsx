@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Printer, Copy, Check, ArrowLeft, Palette } from "lucide-react";
 import { OWNER } from "@/lib/data";
-import { ctaShine, focusRing } from "@/components/redesign/ui";
+import { btnPrimary, focusRing } from "@/components/redesign/ui";
 
 export type ResumeTheme = "pure-white" | "warm-ivory" | "light-gray";
 
@@ -43,7 +43,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
   ];
 
   return (
-    <div className="resume-actions-bar bg-card/95 backdrop-blur-md border border-border p-3.5 rounded-2xl mb-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+    <div className="resume-actions-bar bg-card/95 backdrop-blur-md border border-border p-3.5 rounded-[14px] mb-8 flex flex-wrap items-center justify-between gap-4 shadow-xl">
       <div className="flex items-center gap-3">
         <Link
           href="/"
@@ -98,7 +98,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         <button
           onClick={handleCopySummary}
           type="button"
-          className={`px-3 py-1.5 rounded-xl border border-border bg-muted hover:border-primary/50 hover:text-ink text-xs text-body font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${focusRing}`}
+          className={`px-3 py-1.5 rounded-[10px] border border-border bg-muted hover:border-primary/50 hover:text-ink text-xs text-body font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${focusRing}`}
         >
           {copied ? <Check className="size-3.5 text-[var(--accent-lab)]" /> : <Copy className="size-3.5" />}
           <span>{copied ? "Copied!" : "Copy Summary"}</span>
@@ -107,7 +107,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         <button
           onClick={handlePrint}
           type="button"
-          className={`px-3 py-1.5 rounded-xl border border-border bg-muted hover:border-primary/50 hover:text-ink text-xs text-body font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${focusRing}`}
+          className={`px-3 py-1.5 rounded-[10px] border border-border bg-muted hover:border-primary/50 hover:text-ink text-xs text-body font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${focusRing}`}
         >
           <Printer className="size-3.5" />
           <span>Print / Save PDF</span>
@@ -116,7 +116,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         <a
           href="/resume.pdf"
           download="Durgesh_Dutt_Sinha_Resume.pdf"
-          className={`${ctaShine} h-8 px-4 text-xs`}
+          className={`${btnPrimary} h-8 px-4 text-xs`}
         >
           <Download className="size-3.5" />
           <span>Official PDF</span>

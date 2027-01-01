@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Download, FileText, ArrowRight, CheckCircle2, MapPin, Briefcase, Eye, X, Gauge } from "lucide-react";
 import { OWNER } from "@/lib/data";
-import { btnGhost, btnOutline, chip, ctaShine, eyebrow, focusRing, iconBtn, PulseDot } from "@/components/redesign/ui";
+import { btnGhost, btnOutline, chip, btnPrimary, eyebrow, focusRing, iconBtn, PulseDot } from "@/components/redesign/ui";
 
 // Transform-only entrance, same curve as HeroV2.
 const rise = (i: number) => ({
@@ -40,8 +40,8 @@ export default function RecruiterHero() {
         </Link>
       </motion.div>
 
-      <motion.h1 {...rise(1)} className="font-display text-4xl font-black leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl">
-        <span className="gradient-text">{OWNER.name}</span>
+      <motion.h1 {...rise(1)} className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl">
+        {OWNER.name}
       </motion.h1>
 
       <motion.p {...rise(2)} className="mt-4 font-mono text-base text-ink md:text-lg">
@@ -65,7 +65,7 @@ export default function RecruiterHero() {
       </motion.ul>
 
       <motion.div {...rise(5)} className="mt-8 flex flex-wrap items-center gap-3">
-        <a href="/resume.pdf" download="Durgesh_Dutt_Sinha_Resume.pdf" className={ctaShine}>
+        <a href="/resume.pdf" download="Durgesh_Dutt_Sinha_Resume.pdf" className={btnPrimary}>
           <Download aria-hidden className="size-4" />
           Download PDF Resume (ATS Optimized)
         </a>
@@ -93,7 +93,7 @@ export default function RecruiterHero() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[85vh] w-full max-w-4xl flex-col rounded-2xl border border-border bg-card p-4 shadow-2xl"
+            className="relative flex h-[85vh] w-full max-w-4xl flex-col rounded-[14px] border border-border bg-card p-4 shadow-2xl"
           >
             <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-3 text-sm font-bold text-ink">
@@ -118,7 +118,7 @@ export default function RecruiterHero() {
                 <X aria-hidden className="size-4" />
               </button>
             </div>
-            <iframe src="/resume.pdf#toolbar=0" className="w-full flex-1 rounded-xl border-0 bg-white" title="Resume Preview" />
+            <iframe src="/resume.pdf#toolbar=0" className="w-full flex-1 rounded-[10px] border-0 bg-white" title="Resume Preview" />
           </div>
         </div>
       )}

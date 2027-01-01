@@ -13,7 +13,7 @@ export default function CaseStudySection({ title, subtitle, children, icon }: Pr
     <Reveal as="section" className="mb-14">
       <div className="mb-5 flex items-center gap-3.5">
         {icon && (
-          <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+          <span aria-hidden className="inline-flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-primary/30 bg-primary/10 text-primary">
             {icon}
           </span>
         )}

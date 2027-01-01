@@ -2,21 +2,25 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { OWNER } from '@/lib/data'
-import { Search, Briefcase, FileText, FlaskConical, Activity, History } from 'lucide-react'
+import { Activity, ArrowUpRight, Briefcase, FileText, FlaskConical, Menu, Search, X } from 'lucide-react'
 import ThemeControl from '@/components/ThemeControl'
-import { motion } from 'framer-motion'
+import { focusRing, iconBtn } from '@/components/redesign/styles'
 
-const NAV_LINKS = ['About', 'Experience', 'Education', 'Projects', 'Contact']
+const NAV_LINKS = ['Projects', 'About', 'Experience', 'Education', 'Contact']
+const PAGE_LINKS = [
+  { href: '/lab', label: 'AI Lab', title: 'Interactive AI Engineering Lab', Icon: FlaskConical },
+  { href: '/recruiter', label: 'Recruiter Mode', title: 'Recruiter Fast-Track', Icon: Briefcase },
+  { href: '/resume', label: 'Resume', title: 'ATS Resume', Icon: FileText },
+]
+const barLink = `rounded-lg px-2.5 py-1.5 text-sm transition-colors ${focusRing}`
+const menuLink = `flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-body ${focusRing}`
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-
       // Section scroll spy
       const sections = NAV_LINKS.map((link) => link.toLowerCase())
       let current = ''
@@ -54,209 +58,111 @@ export default function Navbar() {
   }
 
   return (
-    <nav
-      aria-label="Main"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass shadow-lg shadow-black/10 backdrop-blur-xl' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
-        {/* Brand Monogram */}
-        <Link href="/" className="text-xl font-bold gradient-text font-mono tracking-tight flex items-center gap-1">
-          <span>DDS</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-        </Link>
+    <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3 print:hidden">
+      <div className="mx-auto max-w-[82rem] rounded-[14px] border border-border bg-canvas/95">
+        <div className="flex items-center justify-between gap-4 px-3 py-2 sm:px-4">
+          <Link href="/" className={`flex items-center gap-1 rounded font-mono text-lg font-bold tracking-tight text-ink ${focusRing}`}>
+            DDS
+            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+          </Link>
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden xl:flex items-center gap-4">
-          <div className="relative isolate flex items-center gap-1 glass px-2 py-1 rounded-xl border border-border/60 bg-card/60">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.toLowerCase()
+          {/* Desktop Navigation Links */}
+          <div className="hidden items-center gap-1 xl:flex">
+            {NAV_LINKS.map((name) => {
+              const isActive = activeSection === name.toLowerCase()
               return (
                 <a
-                  key={link}
+                  key={name}
                   // Absolute path + hash, not a bare `#section`. The Navbar also renders on
                   // /404.html and the error page, where a bare hash has no matching id and
                   // clicking a nav item did nothing. `/#section` resolves from any route.
-                  href={`/#${link.toLowerCase()}`}
+                  href={`/#${name.toLowerCase()}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative text-xs sm:text-sm font-medium transition-colors px-3 py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                    isActive ? 'text-ink font-semibold' : 'text-muted-foreground hover:text-ink hover:bg-muted'
-                  }`}
+                  className={`${barLink} ${isActive ? 'text-primary' : 'text-body hover:text-ink'}`}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      aria-hidden
-                      className="absolute inset-0 -z-10 rounded-lg border border-primary/40 bg-gradient-to-r from-[var(--gradient-start)]/25 to-[var(--gradient-end)]/25"
-                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    />
-                  )}
-                  {link}
+                  {name}
                 </a>
               )
             })}
+            <span aria-hidden className="mx-2 h-4 w-px bg-border-strong" />
+            {PAGE_LINKS.map(({ href, label, title }) => (
+              <Link key={href} href={href} title={title} className={`${barLink} text-body hover:text-ink`}>
+                {label}
+              </Link>
+            ))}
+            <a href={OWNER.github} target="_blank" rel="noopener noreferrer" className={`${barLink} text-body hover:text-ink`}>
+              GitHub
+            </a>
           </div>
 
-          {/* AI Lab & Recruiter Fast Track links */}
-          <Link
-            href="/lab"
-            className="px-3 py-1.5 rounded-xl border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] hover:bg-emerald-500/20 text-[var(--accent-lab)] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm shadow-black/5"
-            title="Interactive AI Engineering Lab"
-          >
-            <FlaskConical className="size-3 text-[var(--accent-lab)]" />
-            <span>AI Lab</span>
-          </Link>
+          <div className="hidden items-center gap-2 xl:flex">
+            <button
+              type="button"
+              onClick={triggerPalette}
+              className={`inline-flex h-8 items-center gap-2 rounded-lg border border-border px-2.5 text-xs text-body transition-colors hover:border-border-strong hover:text-ink ${focusRing}`}
+              title="Open Command Palette (Ctrl+K / Cmd+K)"
+              aria-label="Search Command Palette"
+            >
+              <Search aria-hidden className="size-3.5" />
+              Search
+              <kbd className="font-mono text-[10px] text-muted-foreground">Ctrl+K</kbd>
+            </button>
+            <ThemeControl />
+          </div>
 
-          <Link
-            href="/recruiter"
-            className="px-3 py-1.5 rounded-xl border border-primary/40 bg-primary/10 hover:bg-primary/10 text-primary text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm shadow-black/10"
-            title="Recruiter Fast-Track"
-          >
-            <Briefcase className="size-3 text-secondary" />
-            <span>Recruiter Mode</span>
-          </Link>
-
-          <Link
-            href="/resume"
-            className="px-2.5 py-1.5 rounded-xl border border-border hover:border-border-strong bg-muted text-body hover:text-ink text-xs font-medium flex items-center gap-1.5 transition-all"
-          >
-            <FileText className="size-3" />
-            <span>Resume</span>
-          </Link>
-
-          {/* Quick Search Palette Trigger */}
-          <button
-            onClick={triggerPalette}
-            className="px-2.5 py-1.5 rounded-xl border border-primary/40 hover:border-rose-400/50 bg-muted hover:bg-primary/10 text-xs text-body hover:text-ink transition-all flex items-center gap-1.5 cursor-pointer font-mono"
-            title="Open Command Palette (Ctrl+K / Cmd+K)"
-            aria-label="Search Command Palette"
-          >
-            <Search className="size-3.5 text-secondary" />
-            <span className="text-xs">Search</span>
-            <kbd className="text-[10px] bg-accent px-1 py-0.5 rounded border border-border text-muted-foreground">
-              Ctrl+K
-            </kbd>
-          </button>
-
-          <a
-            href={OWNER.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-1.5 rounded-xl border border-primary/40 text-primary text-xs font-semibold hover:bg-primary/10 transition-all"
-          >
-            GitHub
-          </a>
-
-          <ThemeControl />
-          
+          {/* Mobile Header Controls */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <button type="button" onClick={triggerPalette} aria-label="Open search command palette" className={iconBtn}>
+              <Search aria-hidden className="size-4" />
+            </button>
+            <ThemeControl />
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={open}
+              aria-controls={open ? 'mobile-nav-menu' : undefined}
+              className={iconBtn}
+            >
+              {open ? <X aria-hidden className="size-4" /> : <Menu aria-hidden className="size-4" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Header Controls */}
-        <div className="xl:hidden flex items-center gap-2.5">
-          <button
-            onClick={triggerPalette}
-            aria-label="Open search command palette"
-            className="p-1.5 rounded-lg border border-primary/40 text-secondary bg-muted"
-          >
-            <Search className="size-4" />
-          </button>
-
-          <ThemeControl />
-          
-          <button
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={open}
-            aria-controls={open ? 'mobile-nav-menu' : undefined}
-            className="text-body text-xl p-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 rounded-lg"
-          >
-            ☰
-          </button>
-        </div>
+        {/* Mobile Drawer Menu */}
+        {open && (
+          <div id="mobile-nav-menu" className="max-h-[calc(100svh-5rem)] overflow-y-auto border-t border-border px-3 pb-3 pt-2 xl:hidden">
+            {NAV_LINKS.map((name) => {
+              const isActive = activeSection === name.toLowerCase()
+              return (
+                <a
+                  key={name}
+                  href={`/#${name.toLowerCase()}`}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive ? 'location' : undefined}
+                  className={`block rounded-lg px-3 py-2.5 font-display text-xl font-bold tracking-tight ${isActive ? 'text-primary' : 'text-ink'} ${focusRing}`}
+                >
+                  {name}
+                </a>
+              )
+            })}
+            <div className="mt-2 grid grid-cols-2 border-t border-border pt-2">
+              {[...PAGE_LINKS, { href: '/github-health', label: 'Code Health', Icon: Activity }].map(({ href, label, Icon }) => (
+                <Link key={href} href={href} onClick={() => setOpen(false)} className={menuLink}>
+                  <Icon aria-hidden className="size-4 text-primary" />
+                  {label}
+                </Link>
+              ))}
+              {[['GitHub', OWNER.github], ['LinkedIn', OWNER.linkedin]].map(([name, href]) => (
+                <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={menuLink}>
+                  <ArrowUpRight aria-hidden className="size-4 text-primary" />
+                  {name}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
-
-      {/* Mobile Drawer Menu */}
-      {open && (
-        <div id="mobile-nav-menu" className="xl:hidden glass px-6 pb-5 pt-2 flex flex-col gap-2.5 border-b border-primary/30">
-          <div className="grid grid-cols-2 gap-2 pb-2 border-b border-border/60">
-            <Link
-              href="/lab"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between text-xs font-semibold p-2 rounded-lg bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border border-[var(--accent-lab-border)]"
-            >
-              <div className="flex items-center gap-1.5">
-                <FlaskConical className="size-3.5 text-[var(--accent-lab)]" />
-                <span>AI Lab</span>
-              </div>
-            </Link>
-            <Link
-              href="/recruiter"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between text-xs font-semibold p-2 rounded-lg bg-primary/10 text-primary border border-primary/40"
-            >
-              <div className="flex items-center gap-1.5">
-                <Briefcase className="size-3.5 text-secondary" />
-                <span>Recruiter</span>
-              </div>
-            </Link>
-            <Link
-              href="/resume"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-1.5 text-xs font-semibold p-2 rounded-lg bg-muted text-ink border border-border"
-            >
-              <FileText className="size-3.5" />
-              <span>ATS Resume</span>
-            </Link>
-            <Link
-              href="/github-health"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-between text-xs font-semibold p-2 rounded-lg bg-[var(--accent-signal-bg)] text-[var(--accent-signal)] border border-[var(--accent-signal-border)]"
-            >
-              <div className="flex items-center gap-1.5">
-                <Activity className="size-3.5" />
-                <span>Code Health</span>
-              </div>
-            </Link>
-          </div>
-
-          {NAV_LINKS.map((link) => {
-            const isActive = activeSection === link.toLowerCase()
-            return (
-              <a
-                key={link}
-                href={`/#${link.toLowerCase()}`}
-                onClick={() => setOpen(false)}
-                className={`text-sm py-1.5 px-3 rounded-lg transition-colors ${
-                  isActive
-                    ? 'text-white font-semibold bg-primary/10 border border-primary/40'
-                    : 'text-body hover:text-primary'
-                }`}
-              >
-                {link}
-              </a>
-            )
-          })}
-          <div className="flex gap-3 pt-2">
-            <a
-              href={OWNER.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 text-center py-2.5 border border-primary/40 text-primary rounded-xl text-xs font-semibold"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href={OWNER.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 text-center py-2.5 bg-[#0A66C2] text-white rounded-xl text-xs font-semibold"
-            >
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-      )}
     </nav>
   )
 }

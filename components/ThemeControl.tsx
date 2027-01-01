@@ -105,7 +105,7 @@ export default function ThemeControl() {
               exit={{ opacity: 0, y: 4, scale: 0.97 }}
               transition={{ duration: 0.16 }}
               onKeyDown={onListKeyDown}
-              className="absolute top-11 right-0 z-50 w-[21.5rem] p-3 rounded-2xl glass border-border bg-popover/95 shadow-2xl max-h-[82vh] overflow-y-auto"
+              className="absolute top-11 right-0 z-50 w-[21.5rem] p-3 rounded-[14px] glass border-border bg-popover/95 shadow-2xl max-h-[82vh] overflow-y-auto"
             >
               {/* Header matching reference layout */}
               <div className="flex items-center justify-between mb-2.5 px-1 pt-0.5">
@@ -129,7 +129,7 @@ export default function ThemeControl() {
                       aria-checked={active}
                       tabIndex={active ? 0 : -1}
                       onClick={() => choose(t.id)}
-                      className={`w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 transition-all cursor-pointer ${
+                      className={`w-full text-left px-3 py-2 rounded-[10px] flex items-center gap-2.5 transition-all cursor-pointer ${
                         active
                           ? 'bg-primary/10 border border-primary/40 shadow-sm'
                           : 'hover:bg-muted/70 border border-transparent'

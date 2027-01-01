@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Layers, Terminal, ChevronDown, ChevronUp, Cpu, Database, Server, Globe } from "lucide-react";
+import { Layers, Terminal, ChevronDown, ChevronUp, Cpu, Database, Server, Globe, Zap } from "lucide-react";
 import { ArchitectureNode } from "@/lib/case-studies";
 
 interface Props {
@@ -9,7 +9,6 @@ interface Props {
   nodes: ArchitectureNode[];
   dataFlowSteps: string[];
   diagramAscii?: string;
-  accentColor?: string;
 }
 
 export default function ArchitectureDiagram({
@@ -17,7 +16,6 @@ export default function ArchitectureDiagram({
   nodes,
   dataFlowSteps,
   diagramAscii,
-  accentColor = "#a78bfa",
 }: Props) {
   const [showAscii, setShowAscii] = useState(false);
 
@@ -37,12 +35,11 @@ export default function ArchitectureDiagram({
   };
 
   return (
-    <div className="glass rounded-2xl p-6 md:p-8 border border-border my-8">
+    <div className="glass rounded-[14px] p-6 md:p-8 border border-border my-8">
       <div className="flex items-center justify-between gap-4 mb-6 border-b border-border pb-4">
         <div className="flex items-center gap-3">
           <div
-            className="p-2.5 rounded-xl border border-border bg-muted"
-            style={{ color: accentColor }}
+            className="p-2.5 rounded-[10px] border border-border text-primary"
           >
             <Layers className="size-5" />
           </div>
@@ -64,7 +61,7 @@ export default function ArchitectureDiagram({
             aria-expanded={showAscii}
             aria-label="Toggle raw ASCII architecture schematic"
           >
-            <Terminal className="size-3.5 text-secondary" />
+            <Terminal className="size-3.5 text-primary" />
             <span>{showAscii ? "Hide ASCII" : "Raw ASCII"}</span>
             {showAscii ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
           </button>
@@ -74,7 +71,7 @@ export default function ArchitectureDiagram({
       {/* Raw ASCII schematic if toggled */}
       {showAscii && diagramAscii && (
         <div
-          className="mb-6 p-4 rounded-xl bg-[var(--bg-primary)]/80 border border-primary/30 font-mono text-xs text-primary overflow-x-auto whitespace-pre leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="mb-6 p-4 rounded-[10px] bg-[var(--bg-primary)]/80 border border-primary/30 font-mono text-xs text-primary overflow-x-auto whitespace-pre leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           tabIndex={0}
           role="region"
           aria-label="Raw ASCII architecture schematic"
@@ -90,12 +87,11 @@ export default function ArchitectureDiagram({
           return (
             <div
               key={node.name}
-              className="glass p-4 rounded-2xl border border-border hover:border-primary/50 motion-safe:hover:-translate-y-0.5 transition-[border-color,transform] duration-300 group"
+              className="glass p-4 rounded-[14px] border border-border hover:border-primary/50 transition-[border-color,transform] duration-300 group"
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <span
-                  className="p-1.5 rounded-lg bg-muted"
-                  style={{ color: accentColor }}
+                  className="p-1.5 rounded-lg bg-muted text-primary"
                 >
                   <Icon className="size-4" />
                 </span>
@@ -115,16 +111,15 @@ export default function ArchitectureDiagram({
       </div>
 
       {/* Step-by-Step Data Flow */}
-      <div className="rounded-xl bg-black/30 p-5 border border-border/60">
+      <div className="rounded-[10px] bg-black/30 p-5 border border-border/60">
         <h4 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4 flex items-center gap-2">
-          <span>⚡</span> Deterministic Execution Pipeline (End-to-End Flow)
+          <Zap aria-hidden className="size-3.5 text-primary" /> Deterministic Execution Pipeline (End-to-End Flow)
         </h4>
         <ol className="space-y-3">
           {dataFlowSteps.map((step, idx) => (
             <li key={idx} className="flex items-start gap-3 text-xs md:text-sm text-body">
               <span
-                className="size-5 rounded-full flex items-center justify-center shrink-0 font-mono text-[10px] font-bold mt-0.5 border"
-                style={{ borderColor: accentColor, color: accentColor }}
+                className="size-5 rounded-full flex items-center justify-center shrink-0 font-mono text-[10px] font-bold mt-0.5 border border-primary/50 text-primary"
               >
                 {idx + 1}
               </span>

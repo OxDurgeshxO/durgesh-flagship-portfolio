@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Github, ExternalLink, ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { RepositoryHealth } from '@/lib/github-health';
 import { StatusBadge, CiBadge, AuditDateBadge } from './HealthBadge';
-import { cardLift, focusRing } from '@/components/redesign/ui';
+import { card, focusRing } from '@/components/redesign/ui';
 
 interface Props {
   repo: RepositoryHealth;
@@ -11,7 +11,7 @@ interface Props {
 
 export function RepositoryHealthCard({ repo }: Props) {
   return (
-    <div className={`${cardLift} group flex flex-col justify-between p-6`}>
+    <div className={`${card} group flex flex-col justify-between p-6`}>
       <div className="space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
@@ -35,7 +35,7 @@ export function RepositoryHealthCard({ repo }: Props) {
           {repo.description}
         </p>
 
-        <div className="rounded-xl border border-border/60 bg-muted/20 p-3 space-y-1.5">
+        <div className="rounded-[10px] border border-border/60 bg-muted/20 p-3 space-y-1.5">
           <div className="text-[11px] font-semibold text-foreground uppercase tracking-wider font-mono">
             Key Architecture Points:
           </div>

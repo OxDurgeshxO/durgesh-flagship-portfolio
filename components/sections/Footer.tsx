@@ -26,17 +26,17 @@ export default function Footer() {
   useEffect(() => {
     console.log(
       "%c CYBER RONIN // NEURAL CORE %c\n%cDurgesh Dutt Sinha - AI/ML Engineer & Full-Stack Architect\nInterested in production architectures or collaborating? Email: durgeshdsinha@gmail.com\nPress Cmd+K for command palette navigation.",
-      "background: #7c3aed; color: #fff; font-weight: bold; font-size: 13px; padding: 4px 8px; border-radius: 4px;",
+      "background: #5eead4; color: #04211b; font-weight: bold; font-size: 13px; padding: 4px 8px; border-radius: 4px;",
       "",
-      "color: #a855f7; font-family: monospace; font-size: 11px; font-weight: normal;"
+      "color: #5eead4; font-family: monospace; font-size: 11px; font-weight: normal;"
     );
   }, []);
+  // The robot stands in the bottom right corner; the padding keeps links clear of it until the window is wide enough.
   return (
-    <footer className="relative border-t border-border/60 px-4 sm:px-6 pt-12 pb-10 text-sm text-muted-foreground">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--gradient-start)]/60 to-transparent" />
-      <div className="mx-auto flex max-w-6xl flex-col gap-10 md:flex-row md:items-start md:justify-between">
+    <footer className="relative z-10 border-t border-border bg-[var(--bg-primary)] px-4 pb-24 pt-12 sm:px-6 text-sm text-muted-foreground">
+      <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:pr-44 min-[1640px]:pr-0 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
-          <Link href="/" className="font-mono text-xl font-bold tracking-tight gradient-text">DDS</Link>
+          <Link href="/" className="font-mono text-xl font-bold tracking-tight text-ink">DDS</Link>
           <p className="mt-3 text-body">{OWNER.title}. Building useful AI products and intelligent interfaces from {OWNER.location.split(",")[0]}.</p>
           <div className="mt-5 flex gap-2">
             {SOCIALS.map(({ href, label, Icon, external }) => (
@@ -45,7 +45,7 @@ export default function Footer() {
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 aria-label={external ? `${label} (opens in a new tab)` : label}
-                className="grid size-10 place-items-center rounded-xl border border-border bg-muted/40 text-body transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="grid size-10 place-items-center rounded-[10px] border border-border text-body transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Icon aria-hidden className="size-4" />
               </a>
@@ -63,7 +63,7 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="mx-auto mt-10 flex max-w-6xl flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs sm:flex-row">
+      <div className="mx-auto mt-10 flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-border/60 pt-6 text-xs sm:flex-row lg:pr-44 min-[1640px]:pr-0">
         <p>
           © {new Date().getFullYear()} {OWNER.name} · Built with Next.js 15, React 19, Three.js and Framer Motion ·{" "}
           <a href={PORTFOLIO_REPO} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-primary">Source<span className="sr-only"> (opens in a new tab)</span></a>

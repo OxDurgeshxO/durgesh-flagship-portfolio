@@ -32,7 +32,7 @@ const rise = (i: number) => ({
   transition: { duration: 0.6, delay: 0.07 * i, ease: [0.22, 1, 0.36, 1] as const },
 })
 
-/** Sub-page hero: back link + optional aside, eyebrow pill, gradient title, lead. */
+/** Sub-page hero: back link + optional aside, eyebrow, title, lead. */
 export function PageHeader({
   title,
   lead,
@@ -71,8 +71,8 @@ export function PageHeader({
           </span>
         </motion.div>
       )}
-      <motion.h1 {...rise(2)} className="max-w-4xl font-display text-4xl font-black leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl">
-        <span className="gradient-text">{title}</span>
+      <motion.h1 {...rise(2)} className="max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl md:text-6xl">
+        {title}
       </motion.h1>
       {lead && (
         <motion.p {...rise(3)} className="mt-5 max-w-3xl text-pretty text-base leading-relaxed text-body sm:text-lg">
@@ -85,5 +85,23 @@ export function PageHeader({
         </motion.div>
       )}
     </header>
+  )
+}
+
+/** Section divider: a thin signal that draws itself once. */
+export function SignalLine() {
+  return (
+    <svg aria-hidden viewBox="0 0 1200 24" preserveAspectRatio="none" className="mx-auto block h-6 w-full max-w-[83rem] px-4 text-border-strong sm:px-6">
+      <motion.path
+        d="M0 12 H470 C490 12 495 5 510 5 S530 20 548 20 568 2 586 2 606 22 624 22 642 6 658 6 680 12 700 12 H1200"
+        fill="none"
+        stroke="currentColor"
+        vectorEffect="non-scaling-stroke"
+        initial={{ pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.2, ease: 'easeInOut' }}
+      />
+    </svg>
   )
 }

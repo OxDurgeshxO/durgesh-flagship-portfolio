@@ -3,26 +3,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  ExternalLink,
-  Github,
-  Sparkles,
-  Trophy,
-  Activity,
-  ShoppingBag,
-  Mic,
-  Eye,
-  BookOpen,
-  X,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  AlertTriangle,
-  UserCheck,
-} from "lucide-react";
-import CardTilt3D from "@/components/3d/CardTilt3D";
+import { ExternalLink, Github, BookOpen, X, CheckCircle2, Cpu, Layers, AlertTriangle, ScrollText } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { CASE_STUDIES } from "@/lib/case-studies";
+import { CASE_STUDIES, FLAGSHIP_ORDER, type ArtKind } from "@/lib/case-studies";
+import ProjectArt from "@/components/redesign/ProjectArt";
+import { btnOutline, btnPrimary, card, chip, homeSection, iconBtn, pill, SectionHeading } from "@/components/redesign/ui";
 
 interface FeaturedProject {
   id: string;
@@ -34,8 +19,7 @@ interface FeaturedProject {
   challenge: string;
   metrics: string;
   tags: string[];
-  accent: string;
-  icon: typeof Sparkles;
+  art: ArtKind;
   githubUrl: string;
   demoUrl?: string;
   architecture: string[];
@@ -43,29 +27,28 @@ interface FeaturedProject {
   limitation: string;
 }
 
-// Only card styling and order live here. The facts come from lib/case-studies.ts.
-const CARDS = [
-  { slug: "roleradar", category: "Full Stack", icon: Trophy },
-  { slug: "jarvis-realtime-assistant", category: "Realtime AI", icon: Mic },
-  { slug: "marketmatch-ai", category: "Machine Learning", icon: ShoppingBag },
-  { slug: "cnn-streamlit", category: "Computer Vision", icon: Eye },
-  { slug: "fittrack", category: "Full Stack", icon: Activity },
-];
+// Only the filter names live here. The facts come from lib/case-studies.ts.
+const FILTER: Record<(typeof FLAGSHIP_ORDER)[number], string> = {
+  roleradar: "Full Stack",
+  "jarvis-realtime-assistant": "Realtime AI",
+  "marketmatch-ai": "Machine Learning",
+  "cnn-streamlit": "Computer Vision",
+  fittrack: "Full Stack",
+};
 
-const FEATURED_PROJECTS: FeaturedProject[] = CARDS.map(({ slug, category, icon }) => {
+const FEATURED_PROJECTS: FeaturedProject[] = FLAGSHIP_ORDER.map((slug) => {
   const c = CASE_STUDIES[slug];
   return {
     id: slug,
     title: `${c.title} — ${c.tagline}`,
-    category,
-    icon,
+    category: FILTER[slug],
+    art: c.card.art,
     badge: c.badge,
     role: c.role,
     description: c.overview,
     challenge: c.problem,
     metrics: c.metrics.slice(0, 3).map((m) => `${m.label}: ${m.value}`).join(" · "),
     tags: c.technologies.map((t) => t.name),
-    accent: c.accent,
     githubUrl: c.githubUrl,
     demoUrl: c.demoUrl,
     limitation: c.limitations[0],
@@ -126,179 +109,115 @@ export default function FeaturedProjectsSection() {
       : FEATURED_PROJECTS.filter((p) => p.category.toLowerCase().includes(activeCategory.toLowerCase()));
 
   return (
-    <section id="projects" className="section-padding max-w-7xl mx-auto relative z-10">
-      <div id="featured-projects" className="-top-24 relative" />
-      <motion.div
-        initial={{ y: 15 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-10"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-xs font-mono text-secondary uppercase tracking-widest mb-4">
-          <Sparkles className="size-3.5 text-secondary" /> Flagship Creations
-        </div>
-        <h2 className="text-3xl md:text-5xl font-bold mb-4 tracking-tight">
-          5 Featured <span className="gradient-text">Platforms</span>
-        </h2>
-        <div className="w-20 h-1 bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] rounded mx-auto mb-4" />
-        <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-          Curated full-stack AI applications, realtime voice systems, and machine learning pipelines engineered with verified architecture, observable metrics, and production discipline.
-        </p>
-      </motion.div>
+    <section id="featured-projects" className={homeSection}>
+      <SectionHeading
+        large
+        kicker="Flagship Creations"
+        title="5 Featured Platforms"
+        sub="Curated full-stack AI applications, realtime voice systems, and machine learning pipelines engineered with verified architecture, observable metrics, and production discipline."
+      />
 
-      {/* Interactive Category Filter Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
-        {CATEGORIES.map((cat) => {
-          const isActive = activeCategory === cat;
-          return (
-            <button
-              key={cat}
-              onClick={() => {
-                setActiveCategory(cat);
-                trackEvent("filter_category_click", { category: cat });
-              }}
-              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
-                isActive
-                  ? "bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-lg shadow-purple-500/25 border border-purple-400/50 scale-105"
-                  : "glass text-body hover:text-ink hover:border-primary/40 border border-border/60"
-              }`}
-            >
-              {cat === "All" ? "All Flagship Platforms" : cat}
-            </button>
-          );
-        })}
+      <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            aria-pressed={activeCategory === cat}
+            onClick={() => {
+              setActiveCategory(cat);
+              trackEvent("filter_category_click", { category: cat });
+            }}
+            className={`${pill(activeCategory === cat)} font-mono`}
+          >
+            {cat === "All" ? "All Flagship Platforms" : cat}
+          </button>
+        ))}
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-5">
         <AnimatePresence mode="popLayout">
-          {filteredProjects.map((proj, idx) => {
-            const Icon = proj.icon;
-            return (
-              <motion.div
-                key={proj.id}
-                layout
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-              >
-                <CardTilt3D accentColor={proj.accent}>
-                  <div className="glass rounded-2xl p-7 md:p-9 border border-border hover:border-primary/50 transition-all duration-300 relative overflow-hidden group shadow-xl shadow-purple-500/5">
-                    {/* Top ambient glow line */}
-                    <div
-                      className="absolute top-0 left-0 right-0 h-1 opacity-70 group-hover:opacity-100 transition-opacity"
-                      style={{ background: `linear-gradient(90deg, transparent, ${proj.accent}, transparent)` }}
-                    />
+          {filteredProjects.map((proj, idx) => (
+            <motion.article
+              key={proj.id}
+              layout="position"
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className={`${card} grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10 lg:p-8`}
+            >
+              <div>
+                <div className="rounded-[10px] border border-border bg-canvas p-2">
+                  <ProjectArt kind={proj.art} />
+                </div>
+                <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                  {proj.demoUrl && (
+                    <a
+                      href={proj.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackEvent("project_view", { project_id: proj.id, url: proj.demoUrl! })}
+                      className={btnPrimary}
+                    >
+                      <ExternalLink aria-hidden className="size-4" />
+                      Live Demo
+                    </a>
+                  )}
+                  <a
+                    href={proj.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent("github_click", { project_id: proj.id, url: proj.githubUrl })}
+                    className={btnOutline}
+                  >
+                    <Github aria-hidden className="size-4" />
+                    Source Code
+                  </a>
+                  <Link href={`/work/${proj.id}`} className={`${btnOutline} sm:col-span-2`}>
+                    <BookOpen aria-hidden className="size-4" />
+                    Architecture Deep Dive
+                    <span className="font-mono text-[11px] font-normal text-muted-foreground">/work</span>
+                  </Link>
+                  <button type="button" onClick={() => setSelectedProject(proj)} className={`${btnOutline} sm:col-span-2`}>
+                    <ScrollText aria-hidden className="size-4" />
+                    Quick Architecture Spec
+                  </button>
+                </div>
+              </div>
 
-                    <div className="grid lg:grid-cols-[1.5fr_1fr] gap-8 items-center">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-3 mb-3">
-                          <span
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[11px] font-semibold uppercase tracking-wider"
-                            style={{ backgroundColor: `${proj.accent}18`, color: proj.accent, border: `1px solid ${proj.accent}40` }}
-                          >
-                            <Icon className="size-3" />
-                            {proj.badge}
-                          </span>
-                          <span className="text-xs font-mono text-muted-foreground">{proj.category}</span>
-                        </div>
+              <div>
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                  <span className="text-primary">{proj.badge}</span>
+                  <span className="text-muted-foreground">{proj.category}</span>
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-balance text-ink md:text-3xl">{proj.title}</h3>
+                <p className="mt-2 font-mono text-xs text-muted-foreground">Role: {proj.role}</p>
+                <p className="mt-4 max-w-[65ch] text-pretty leading-relaxed text-body">{proj.description}</p>
 
-                        <h3 className="text-2xl md:text-3xl font-bold text-ink mb-2 group-hover:text-secondary transition-colors">
-                          {proj.title}
-                        </h3>
-
-                        <div className="flex items-center gap-2 text-xs font-mono text-primary mb-4">
-                          <UserCheck className="size-3.5 text-primary shrink-0" />
-                          <span>Role: {proj.role}</span>
-                        </div>
-
-                        <p className="text-body text-sm md:text-[14.5px] leading-relaxed mb-4">
-                          {proj.description}
-                        </p>
-
-                        {/* Problem Solved */}
-                        <div className="p-3 rounded-xl bg-white/[0.03] border border-border/60 text-xs text-body mb-3 leading-relaxed">
-                          <span className="font-semibold text-secondary font-mono uppercase text-[11px]">Problem Solved: </span>
-                          {proj.challenge}
-                        </div>
-
-                        {/* Measurable Metric */}
-                        <div className="rounded-xl border border-border/60 bg-muted/60 px-4 py-2.5 mb-3 inline-block font-mono text-xs text-body">
-                          <span className="text-[var(--accent-lab)] font-semibold">Measurable Result:</span> {proj.metrics}
-                        </div>
-
-                        {/* Known Limitation Callout */}
-                        <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs mb-5">
-                          <AlertTriangle className="size-3.5 text-[var(--accent-warm)] shrink-0 mt-0.5" />
-                          <div>
-                            <span className="font-semibold font-mono uppercase text-[11px]">Known Limitation: </span>
-                            <span>{proj.limitation}</span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap gap-2">
-                          {proj.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-lg border border-border bg-white/[0.04] px-3 py-1 text-xs font-mono text-body"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row lg:flex-col gap-3 justify-center lg:items-end">
-                        <Link
-                          href={`/work/${proj.id}`}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-primary/40 px-4 py-3 text-xs md:text-sm font-semibold text-primary transition-all cursor-pointer w-full sm:w-auto shadow-md shadow-black/10"
-                        >
-                          <BookOpen className="size-4 text-primary" />
-                          Architecture Deep Dive
-                          <span className="text-[11px] font-mono bg-purple-500/30 px-1.5 py-0.5 rounded text-primary ml-1">
-                            /work
-                          </span>
-                        </Link>
-
-                        <button
-                          onClick={() => setSelectedProject(proj)}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl glass hover:bg-accent border border-white/15 px-4 py-3 text-xs md:text-sm font-semibold text-ink transition-all cursor-pointer w-full sm:w-auto"
-                        >
-                          <Sparkles className="size-4 text-secondary" />
-                          Quick Architecture Spec
-                        </button>
-
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => trackEvent("github_click", { project_id: proj.id, url: proj.githubUrl })}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent hover:bg-white/20 border border-border px-5 py-3 text-xs md:text-sm font-semibold text-ink transition-all w-full sm:w-auto focus-visible:ring-2 focus-visible:ring-white/50"
-                        >
-                          <Github className="size-4" />
-                          Source Code
-                        </a>
-
-                        {proj.demoUrl && (
-                          <a
-                            href={proj.demoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={() => trackEvent("project_view", { project_id: proj.id, url: proj.demoUrl })}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] px-5 py-3 text-xs md:text-sm font-semibold text-primary-foreground shadow-lg shadow-black/20 hover:opacity-90 transition-all w-full sm:w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
-                          >
-                            <ExternalLink className="size-4" />
-                            Live Demo
-                          </a>
-                        )}
-                      </div>
+                <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
+                  {[
+                    ["Problem Solved", proj.challenge, "text-body"],
+                    ["Measurable Result", proj.metrics, "font-mono text-xs leading-relaxed text-ink"],
+                    ["Known Limitation", proj.limitation, "text-body"],
+                  ].map(([label, text, tone]) => (
+                    <div key={label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                      <dt className="flex items-center gap-1.5 font-mono text-xs leading-5 text-muted-foreground">
+                        {label === "Known Limitation" && <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-[var(--accent-warm)]" />}
+                        {label}
+                      </dt>
+                      <dd className={tone}>{text}</dd>
                     </div>
-                  </div>
-                </CardTilt3D>
-              </motion.div>
-            );
-          })}
+                  ))}
+                </dl>
+
+                <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
+                  {proj.tags.map((tag) => (
+                    <li key={tag} className={chip}>{tag}</li>
+                  ))}
+                </ul>
+              </div>
+            </motion.article>
+          ))}
         </AnimatePresence>
       </div>
 
@@ -316,7 +235,7 @@ export default function FeaturedProjectsSection() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 bg-[var(--overlay-scrim)] backdrop-blur-md"
+              className="fixed inset-0 bg-[var(--overlay-scrim)] "
             />
 
             <motion.div
@@ -326,33 +245,22 @@ export default function FeaturedProjectsSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="relative w-full max-w-3xl glass border border-primary/40 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl shadow-black/20 max-h-[90vh] overflow-y-auto z-10 bg-[#0c0c14]/95"
+              className="relative w-full max-w-3xl z-10 max-h-[90vh] overflow-y-auto rounded-[14px] border border-border-strong bg-card p-6 shadow-2xl shadow-black/40 sm:p-8 md:p-10"
             >
-              <div
-                className="absolute top-0 left-0 right-0 h-1.5 rounded-t-3xl"
-                style={{ background: `linear-gradient(90deg, transparent, ${selectedProject.accent}, transparent)` }}
-              />
-
               <button
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close Case Study Modal"
-                className="absolute top-5 right-5 w-10 h-10 rounded-full glass border border-border flex items-center justify-center text-muted-foreground hover:text-ink hover:border-border-strong transition-all cursor-pointer"
+                className={`${iconBtn} absolute right-5 top-5 size-10`}
               >
                 <X className="size-5" />
               </button>
 
               <div className="mb-8 pr-12">
-                <div
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider mb-3"
-                  style={{ backgroundColor: `${selectedProject.accent}20`, color: selectedProject.accent, border: `1px solid ${selectedProject.accent}40` }}
-                >
-                  <Sparkles className="size-3.5" />
-                  Flagship Overview
-                </div>
-                <h3 id="modal-title" className="text-2xl sm:text-3xl font-extrabold text-ink mb-2">
+                <p className="mb-3 font-mono text-xs text-primary">Flagship Overview</p>
+                <h3 id="modal-title" className="text-2xl sm:text-3xl mb-2 font-display font-bold tracking-tight text-ink">
                   {selectedProject.title}
                 </h3>
-                <p className="text-primary text-xs font-mono mb-1">
+                <p className="mb-1 font-mono text-xs text-body">
                   Role: {selectedProject.role}
                 </p>
                 <p className="text-muted-foreground text-xs font-mono">
@@ -361,9 +269,9 @@ export default function FeaturedProjectsSection() {
               </div>
 
               {/* Problem Solved */}
-              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
-                <div className="flex items-center gap-2 text-secondary text-xs font-mono font-semibold uppercase tracking-wider mb-2">
-                  <Cpu className="size-4 text-secondary" />
+              <div className="mb-5 rounded-[10px] border border-border p-5">
+                <div className="flex items-center gap-2 font-mono text-xs text-primary mb-2">
+                  <Cpu aria-hidden className="size-4" />
                   Problem Solved
                 </div>
                 <p className="text-body text-sm leading-relaxed">
@@ -372,15 +280,15 @@ export default function FeaturedProjectsSection() {
               </div>
 
               {/* Architecture Decisions */}
-              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
-                <div className="flex items-center gap-2 text-primary text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-                  <Layers className="size-4 text-primary" />
+              <div className="mb-5 rounded-[10px] border border-border p-5">
+                <div className="flex items-center gap-2 font-mono text-xs text-primary mb-3">
+                  <Layers aria-hidden className="size-4" />
                   System Architecture & Approach
                 </div>
                 <ul className="space-y-2">
                   {selectedProject.architecture.map((arch, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs text-body leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                       <span>{arch}</span>
                     </li>
                   ))}
@@ -388,15 +296,15 @@ export default function FeaturedProjectsSection() {
               </div>
 
               {/* Measurable Results */}
-              <div className="mb-5 p-5 rounded-2xl bg-white/[0.03] border border-border/60">
-                <div className="flex items-center gap-2 text-[var(--accent-lab)] text-xs font-mono font-semibold uppercase tracking-wider mb-3">
-                  <CheckCircle2 className="size-4 text-[var(--accent-lab)]" />
+              <div className="mb-5 rounded-[10px] border border-border p-5">
+                <div className="flex items-center gap-2 font-mono text-xs text-primary mb-3">
+                  <CheckCircle2 aria-hidden className="size-4" />
                   Measurable Production Results
                 </div>
                 <ul className="space-y-2">
                   {selectedProject.impact.map((item, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-xs text-body leading-relaxed">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -404,8 +312,8 @@ export default function FeaturedProjectsSection() {
               </div>
 
               {/* Known Limitation */}
-              <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-xs">
-                <div className="flex items-center gap-1.5 font-mono uppercase tracking-wider text-[var(--accent-warm)] font-semibold mb-1">
+              <div className="mb-6 rounded-[10px] border border-border p-5 text-xs text-body">
+                <div className="flex items-center gap-1.5 mb-1 font-mono text-[var(--accent-warm)]">
                   <AlertTriangle className="size-3.5 text-[var(--accent-warm)]" /> Known Limitation
                 </div>
                 <p>{selectedProject.limitation}</p>
@@ -413,14 +321,14 @@ export default function FeaturedProjectsSection() {
 
               {/* Technology Tags */}
               <div className="mb-8">
-                <div className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-2.5">
+                <div className="mb-2.5 font-mono text-xs text-muted-foreground">
                   Core Technologies
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-lg text-xs font-mono bg-muted border border-border text-ink"
+                      className={chip}
                     >
                       {tag}
                     </span>
@@ -436,7 +344,7 @@ export default function FeaturedProjectsSection() {
                 <div className="flex flex-wrap gap-2.5">
                   <Link
                     href={`/work/${selectedProject.id}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-white text-xs font-semibold border border-primary/40 transition-all shadow-md shadow-black/20"
+                    className={btnOutline}
                   >
                     <BookOpen className="size-3.5" />
                     Full Architecture Route
@@ -445,7 +353,7 @@ export default function FeaturedProjectsSection() {
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass border border-white/15 text-ink text-xs font-semibold hover:border-purple-400 transition-all"
+                    className={btnOutline}
                   >
                     <Github className="size-3.5" />
                     GitHub Source
@@ -455,7 +363,7 @@ export default function FeaturedProjectsSection() {
                       href={selectedProject.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-purple-500/25"
+                      className={btnPrimary}
                     >
                       <ExternalLink className="size-3.5" />
                       Live Demo

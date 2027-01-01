@@ -8,7 +8,7 @@ export default function ModeComparison() {
       <SectionHeading id="mode-matrix" kicker="Modes" title="Engineering Mode Matrix & Resource Allocation" />
       <Reveal>
         <div
-          className="glass overflow-x-auto rounded-2xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="glass overflow-x-auto rounded-[14px] border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           tabIndex={0}
           role="region"
           aria-label="Engineering Mode Matrix and Resource Allocation"
@@ -18,7 +18,7 @@ export default function ModeComparison() {
               <tr className="border-b border-border bg-muted/60 font-mono text-body">
                 <th scope="col" className="p-3.5">Subsystem Feature</th>
                 <th scope="col" className="p-3.5 text-primary">Immersive Mode</th>
-                <th scope="col" className="p-3.5 text-secondary">Balanced Mode</th>
+                <th scope="col" className="p-3.5 text-primary">Balanced Mode</th>
                 <th scope="col" className="p-3.5 text-[var(--accent-lab)]">Low-Bandwidth Mode</th>
               </tr>
             </thead>

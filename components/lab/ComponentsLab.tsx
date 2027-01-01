@@ -34,7 +34,7 @@ const GodRaysHero = dynamic(
 
 function Demo({ id, title, source, children }: { id: string; title: string; source: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="rounded-xl border border-border bg-card/50 p-6">
+    <section aria-labelledby={id} className="rounded-[10px] border border-border bg-card/50 p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <h2 id={id} className="font-display text-xl text-foreground">
           {title}

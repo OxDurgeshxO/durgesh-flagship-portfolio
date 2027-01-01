@@ -17,8 +17,8 @@ export default defineConfig({
     baseURL: BASE_URL,
     trace: 'on-first-retry',
     // Start in balanced mode: headless Chromium renders WebGL in software, and the animated
-    // immersive background drops it to ~6 fps, slowing every action. Balanced draws one still
-    // frame. console.spec.ts opts back into immersive so that path stays covered.
+    // immersive background drops it to ~6 fps, slowing every action. The site notices software
+    // rendering and shows still pictures. console.spec.ts opts back into immersive.
     storageState: {
       cookies: [],
       origins: [{ origin: BASE_URL, localStorage: [{ name: 'portfolio_performance_mode', value: 'balanced' }] }],

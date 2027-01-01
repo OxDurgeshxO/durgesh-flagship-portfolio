@@ -3,7 +3,7 @@ import { ShieldCheck, Lock, EyeOff } from "lucide-react";
 
 export default function PrivacyNotice() {
   return (
-    <div className="glass rounded-xl p-4 border border-primary/30 bg-primary/10 mb-8 text-xs text-body flex items-start gap-3">
+    <div className="glass rounded-[10px] p-4 border border-primary/30 bg-primary/10 mb-8 text-xs text-body flex items-start gap-3">
       <ShieldCheck className="size-5 text-[var(--accent-lab)] shrink-0 mt-0.5" />
       <div>
         <div className="font-semibold text-ink mb-0.5 flex items-center gap-2">

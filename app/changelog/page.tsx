@@ -45,7 +45,7 @@ export default function ChangelogPage() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {STATS.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.06} className={`${statCard} text-center ${i === 2 ? 'col-span-2 sm:col-span-1' : ''}`}>
-              <div className={`font-display text-2xl font-black ${s.tone}`}>{s.value}</div>
+              <div className={`font-display text-2xl font-bold ${s.tone}`}>{s.value}</div>
               <div className={`mt-1 ${statLabel} text-[11px]`}>{s.label}</div>
             </Reveal>
           ))}

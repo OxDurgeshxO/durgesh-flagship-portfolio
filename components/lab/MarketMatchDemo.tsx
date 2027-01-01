@@ -12,10 +12,10 @@ const SEGMENTS = [
 
 export default function MarketMatchDemo() {
   return (
-    <div className="glass mb-8 rounded-2xl border border-border bg-muted/60 p-6 md:p-8">
+    <div className="glass mb-8 rounded-[14px] border border-border bg-muted/60 p-6 md:p-8">
       <div className="mb-6 border-b border-border pb-4">
         <h3 className="flex items-center gap-2 text-lg font-bold tracking-tight text-ink md:text-xl">
-          <ShoppingBag aria-hidden className="size-5 text-secondary" />
+          <ShoppingBag aria-hidden className="size-5 text-primary" />
           <span>MarketMatch-AI: Customer Segments</span>
         </h3>
         <p className="mt-1 text-sm text-body">

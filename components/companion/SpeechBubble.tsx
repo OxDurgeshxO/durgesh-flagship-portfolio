@@ -39,7 +39,7 @@ export default function SpeechBubble({ message, visible, align = 'left', onDismi
           className={`absolute z-50 w-80 max-w-[calc(100vw-32px)] pointer-events-auto ${pos.box}`}
           onPointerDown={(e) => e.stopPropagation()}
         >
-          <div className="relative rounded-2xl border border-primary/40 bg-popover p-4 shadow-2xl shadow-black/30">
+          <div className="relative rounded-[14px] border border-primary/40 bg-popover p-4 shadow-2xl shadow-black/30">
             <div className="mb-2 flex items-center justify-between gap-2 border-b border-border pb-2">
               <span className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-primary">
                 <span className="size-2 rounded-full bg-primary motion-safe:animate-pulse" aria-hidden />

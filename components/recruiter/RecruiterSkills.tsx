@@ -67,7 +67,7 @@ export default function RecruiterSkills() {
 
         <Reveal delay={0.06} className={`${card} p-5`}>
           <div className={cardHead}>
-            <Award aria-hidden className="size-4 text-secondary" />
+            <Award aria-hidden className="size-4 text-primary" />
             <h3 className={cardTitle}>Credentials &amp; Fellowships</h3>
           </div>
           <ul className="space-y-3 text-xs">
