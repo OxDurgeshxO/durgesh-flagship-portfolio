@@ -63,4 +63,27 @@ test.describe('Contact Form Interaction & Resilience', () => {
       page.getByText(/Too many requests/i)
     ).toBeVisible({ timeout: 10000 });
   });
+
+  test('Contact form stops waiting when the server never answers', async ({ page }) => {
+    // Keep the real 25-second limit out of the test run, but check that it was asked for.
+    await page.addInitScript(() => {
+      const original = AbortSignal.timeout.bind(AbortSignal);
+      AbortSignal.timeout = (ms) => {
+        document.documentElement.dataset.askedTimeout = String(ms);
+        return original(300);
+      };
+    });
+    await page.route('**/api/contact', () => {});
+
+    await page.goto('/#contact');
+    await page.locator('#contact-name').fill('Patient Sender');
+    await page.locator('#contact-email').fill('patient@example.com');
+    await page.locator('#contact-message').fill('Checking that the form gives up politely.');
+    await page.getByRole('button', { name: /Send Message/i }).click();
+
+    await expect(page.getByText(/There was no answer/i)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: /Send Message/i })).toBeEnabled();
+    await expect(page.locator('#contact-message')).toHaveValue('Checking that the form gives up politely.');
+    await expect(page.locator('html')).toHaveAttribute('data-asked-timeout', '25000');
+  });
 });

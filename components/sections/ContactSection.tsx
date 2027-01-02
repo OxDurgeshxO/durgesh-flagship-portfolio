@@ -10,6 +10,8 @@ import { btnOutline, btnPrimary, field, focusRing, pageWidth, pill, SectionHeadi
 // Spam check. Off until this key is set at build time, together with TURNSTILE_SECRET_KEY on the server.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+// Longer than the server's own two 10-second limits, so its answer normally arrives first.
+const SEND_TIMEOUT_MS = 25_000
 
 type Turnstile = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -111,6 +113,7 @@ export default function ContactSection() {
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name,
@@ -139,7 +142,9 @@ export default function ContactSection() {
       setError(
         err instanceof TypeError
           ? 'Your message was not sent, because this device seems to be offline. Your text is still here, so please try again.'
-          : err.message || 'Your message was not sent. Please try again, or email me directly.'
+          : err.name === 'TimeoutError'
+            ? 'There was no answer, so your message may not have been sent. Your text is still here. Please try again, or email me directly.'
+            : err.message || 'Your message was not sent. Please try again, or email me directly.'
       )
     } finally {
       setLoading(false)
