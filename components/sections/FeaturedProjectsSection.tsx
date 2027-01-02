@@ -5,8 +5,8 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Github, BookOpen, X, CheckCircle2, Cpu, Layers, AlertTriangle, ScrollText } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { CASE_STUDIES, FLAGSHIP_ORDER, type ArtKind } from "@/lib/case-studies";
-import ProjectArt from "@/components/redesign/ProjectArt";
+import { CASE_STUDIES, FLAGSHIP_ORDER } from "@/lib/case-studies";
+import ProjectShot from "@/components/redesign/ProjectShot";
 import { btnOutline, btnPrimary, card, chip, homeSection, iconBtn, pill, SectionHeading } from "@/components/redesign/ui";
 
 interface FeaturedProject {
@@ -19,7 +19,6 @@ interface FeaturedProject {
   challenge: string;
   metrics: string;
   tags: string[];
-  art: ArtKind;
   githubUrl: string;
   demoUrl?: string;
   architecture: string[];
@@ -43,7 +42,6 @@ const FEATURED_PROJECTS: FeaturedProject[] = FLAGSHIP_ORDER.map((slug) => {
     name: c.card.title,
     tagline: c.tagline,
     category: FILTER[slug],
-    art: c.card.art,
     role: c.role,
     description: c.overview,
     challenge: c.problem,
@@ -148,9 +146,7 @@ export default function FeaturedProjectsSection() {
             >
               {/* On phones the two columns dissolve (contents), so the order is name, picture, text, buttons. */}
               <div className="contents lg:block">
-                <div className="order-2 rounded-[10px] border border-border bg-canvas p-2">
-                  <ProjectArt kind={proj.art} />
-                </div>
+                <ProjectShot slug={proj.id} title={proj.name} className="order-2" />
                 <div className="order-4 grid grid-cols-2 gap-2 lg:mt-4">
                   {proj.demoUrl && (
                     <a
