@@ -22,38 +22,35 @@ export const SKILLS = [
   { name: 'Data Analytics', level: 76, category: 'data' },
 ]
 
-export const EXPERIENCE = [
+// Same jobs, dates and wording as lib/resume.ts. Change both together.
+export const EXPERIENCE: { role: string; company: string; period: string; location: string; points: string[]; link?: string }[] = [
+  {
+    role: 'AI Program Fellow',
+    company: 'UNLOX®',
+    period: 'Jun 2026 – Present',
+    location: 'Remote',
+    points: [
+      'Built and tested containerized AI deployment pipelines.',
+      'Evaluated AI agent workflows and machine learning models under technical mentorship.',
+    ],
+  },
+  {
+    role: 'Web Development Intern',
+    company: 'InAmigos Foundation (IAF)',
+    period: 'Jun 2026',
+    location: 'Remote',
+    points: [
+      'Built a one-page 3D website about the foundation with React, TypeScript, Vite and Three.js.',
+      'Added a simpler version of the hero scene for small screens and reduced motion.',
+    ],
+    link: 'https://inamigos-foundation.durgeshdsinha.workers.dev/',
+  },
   {
     role: 'AI Cohort Member',
     company: 'Be10x',
     period: 'May 2026 – Present',
     location: 'India',
-    points: [
-      'Built autonomous AI agents to optimize real-world workflows',
-      'Developed full-stack AI product concepts from ideation to demo',
-      'Utilized data analytics to derive and communicate actionable insights',
-    ],
-    color: '#6c63ff',
-  },
-  {
-    role: 'AI Program Fellow',
-    company: 'UNLOX®',
-    period: 'Jun 2026 – Present',
-    location: 'Maharashtra, India (Remote)',
-    points: [
-      'Hands-on end-to-end AI deployment pipelines',
-      'Built and tested autonomous AI systems for industry use-cases',
-      'Industry-level project execution under mentorship',
-    ],
-    color: '#f43f5e',
-  },
-  {
-    role: 'Central Co-Ordination Team',
-    company: 'School of Computer Studies – SBUP',
-    period: 'Jan 2026',
-    location: 'Pune',
-    points: ['Volunteer at Freshers Central Coordination Team'],
-    color: '#a855f7',
+    points: ['Built prompt chaining workflows and full-stack AI prototypes for everyday productivity tasks.'],
   },
 ]
 
@@ -78,5 +75,5 @@ export const CERTIFICATIONS = [
 ]
 
 export const VOLUNTEERING = [
-  { role: 'Web Development Intern', org: 'InAmigos Foundation (IAF)', description: 'Built and maintained web pages for a non-profit organization.' },
+  { role: 'Central Co-ordination Team Member', org: 'School of Computer Studies, Sri Balaji University', description: 'Helped run the freshers event in January 2026.' },
 ]

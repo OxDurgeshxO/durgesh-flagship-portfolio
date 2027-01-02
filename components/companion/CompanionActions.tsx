@@ -28,7 +28,7 @@ export const TIPS = [
 export const SECTION_TIPS: Record<string, string> = {
   hero: greeting(),
   about: 'Durgesh is an MCA (AI/ML) candidate focused on applied AI and deep learning.',
-  experience: 'AI fellowship and cohort work on agents, deployment pipelines and full-stack prototypes.',
+  experience: 'An AI fellowship, a web internship with a live 3D site, and an AI cohort.',
   projects: 'Start with the Bank Churn Studio: it predicts who may leave and shows why. Each project has a case study.',
   education: 'MCA in AI/ML (2025–2027) and a BCA with 8.9 CGPA, plus AWS and UNLOX certifications.',
   'github-projects': 'These repositories sync live from GitHub.',
