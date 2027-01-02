@@ -341,7 +341,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   'marketmatch-ai': {
     slug: 'marketmatch-ai',
     card: { title: 'MarketMatch-AI', fact: '4,000 synthetic customers, grouped', art: 'cluster' },
-    contribution: "Designed the RFM feature extraction pipeline, K-Means and DBSCAN clustering models in Python, PCA 2D/3D projection, and interactive Streamlit UI.",
+    contribution: 'Built the recency, frequency and spend features, the K-Means segments, the lookalike search and the Streamlit app.',
     title: 'MarketMatch-AI',
     tagline: 'Customer Segmentation and Lookalike Search on Synthetic Data',
     category: 'Applied AI & Customer Intelligence',
@@ -352,19 +352,18 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     demoUrl: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
     accent: '#f43f5e',
     overview:
-      'A customer segmentation app that groups 4,000 synthetic customer records by recency, frequency and spend, using K-Means (K=5), Gaussian Mixture Models (GMM) and DBSCAN.',
+      'Groups 4,000 synthetic customers by how recently, how often and how much they buy, then finds more customers like the best ones. Five segments, and 96% of customers land in the group they were generated from.',
     problem:
-      'Retail organizations frequently execute uniform marketing campaigns that burn capital on inactive customers while failing to nurture high-spending VIPs. High-dimensional transaction logs contain non-linear spend distributions and extreme outliers that distort traditional segmentation.',
+      'Sending every customer the same offer wastes money on some and ignores others. Spending is also very uneven, and a few big spenders can pull every group out of shape.',
     targetUsers: [
-      'E-Commerce Growth Marketing Managers allocating campaign spend across Meta and Google Ads',
-      'Retention Leads designing automated win-back and loyalty VIP discount campaigns',
-      'Data Analysts modeling customer lifetime value (CLV) and churn probabilities',
+      'Marketing teams deciding who should get which offer',
+      'Students learning how clustering results can be checked',
     ],
     metrics: [
       { label: 'Customer Cohort', value: '4,000 Records', detail: 'Synthetic data created for this project' },
-      { label: 'Cluster Quality', value: '0.507 Silhouette', detail: 'K-Means at K=5, on the synthetic data' },
+      { label: 'Match to True Groups', value: '96.0%', detail: 'Adjusted Rand index 0.90, on the synthetic data' },
       { label: 'Audience Export', value: '1-Click CSV', detail: 'Download the labelled customers' },
-      { label: 'Methods', value: '3 Algorithms', detail: 'K-Means, GMM and DBSCAN' },
+      { label: 'Silhouette', value: '0.507', detail: 'At K=5. K=3 scores higher: 0.550' },
     ],
     technologies: [
       { name: 'Python 3.11', category: 'Language' },
@@ -376,12 +375,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'An end-to-end unsupervised pipeline combining log-normal transformation, multi-algorithm clustering (K-Means, GMM, DBSCAN), and a nearest-neighbor lookalike recommendation engine with 3D interactive Plotly visualization.',
+        'K-Means makes the segments. A Gaussian mixture model shows how sure it is about its own groups, DBSCAN flags odd records, and a nearest neighbour search finds lookalikes.',
       nodes: [
         { name: 'RFM Feature Transformer', type: 'engine', description: 'Computes Recency, Frequency, and Monetary metrics with log1p scaling.' },
         { name: 'K-Means Clusterer (K=5)', type: 'engine', description: 'Segments users into Champions, Regulars, Potential, At-Risk, and Lost.' },
         { name: 'Gaussian Mixture Model', type: 'engine', description: 'Outputs soft probabilistic membership confidence percentages.' },
-        { name: 'DBSCAN Anomaly Detector', type: 'engine', description: 'Flags spending whales and fraud anomalies in spatial density space.' },
+        { name: 'DBSCAN Odd Records Check', type: 'engine', description: 'Flags customers with few similar neighbours: 5 of 4,000 at the default settings. Useful for spotting odd records, not big spenders.' },
         { name: 'k-NN Lookalike Engine', type: 'service', description: 'Calculates cosine similarity to match new leads to top cohorts.' },
       ],
       dataFlowSteps: [
@@ -389,7 +388,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         'Recency, frequency and monetary value describe each customer.',
         'Log1p scaling and StandardScaler normalize skewed monetary distributions.',
         'K-Means (K=5) groups customers into 5 personas.',
-        'GMM computes soft cluster assignment probabilities; DBSCAN separates high-value outliers.',
+        'GMM gives each customer a confidence score, and DBSCAN flags odd records to look at.',
         'Interactive Streamlit studio renders 3D Plotly visual coordinates and ROI marketing simulators.',
       ],
       diagramAscii: `
@@ -400,7 +399,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
                                    │
               ┌────────────────────┼────────────────────┐
               ▼                    ▼                    ▼
-     [K-Means Clusterer]     [GMM Soft Prob]     [DBSCAN Anomalies]
+     [K-Means Clusterer]     [GMM Soft Prob]     [DBSCAN Odd Recs]
               │                    │                    │
               └────────────────────┬────────────────────┘
                                    ▼
@@ -419,11 +418,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
           'E-Commerce monetary spend follows a heavy power-law distribution. Standardizing raw data without log transformation compresses 95% of customers into an overlapping cluster due to extreme high spenders. Log scaling creates a Gaussian distribution ideal for distance-based clustering.',
       },
       {
-        decision: 'K-Means + GMM Hybrid vs Single Clustering Model',
-        chosen: 'Dual Unsupervised Model Suite',
-        alternative: 'K-Means Only',
+        decision: 'Five segments vs three',
+        chosen: 'K=5, picked by hand',
+        alternative: 'K=3, which has the best silhouette score',
         rationale:
-          'K-Means assigns hard boundaries, which can misclassify borderline users. GMM delivers soft probability percentages (e.g. 70% Champion, 30% Loyal Regular), enabling precise budget weighting for ad campaigns.',
+          'Five groups match five different marketing actions. K=3 scores higher on silhouette (0.550 against 0.507), but it merges groups that need different offers.',
       },
     ],
     failureHandling: [
@@ -434,12 +433,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'The hosted demo runs in the browser with stlite.',
     ],
     resultsAndImpact: [
-      'Five readable customer personas, with a silhouette score of 0.507.',
+      'Five readable segments. 96.0% of customers land in the group they were generated from.',
       'CSV export of the results.',
     ],
     limitations: [
       'Results come from synthetic data and have not been tested on real customers.',
-      'Does not incorporate qualitative customer review sentiment.',
+      'The data was built from five groups, so expect weaker results on real customers.',
     ],
     futureRoadmap: [
       'Transformer-based sequential transaction modeling (Next-Basket Prediction).',
@@ -461,7 +460,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     demoUrl: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
     accent: '#38bdf8',
     overview:
-      'A voice and text assistant with a sci-fi cockpit. Speech recognition and spoken replies run through the browser. It answers simple commands itself, looks up facts on Wikipedia and sends open questions to a public AI text service. An optional FastAPI backend adds Gemini text chat for local use.',
+      'A voice and text assistant with a sci-fi cockpit. Speech recognition and spoken replies run through the browser. It answers simple commands itself, looks up facts on Wikipedia and sends open questions to a public AI text service. My own voice mode streams live audio to Gemini Live; visitors get the browser version.',
     problem:
       'Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.',
     targetUsers: [
@@ -581,10 +580,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         { name: 'Conv Block 1', type: 'engine', description: 'Conv2D (1->32 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
         { name: 'Conv Block 2', type: 'engine', description: 'Conv2D (32->64 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
         { name: 'Dense Classifier', type: 'engine', description: 'Flatten (1600) + Dense(64, ReLU) + Dense(10, softmax).' },
-        { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser; users upload a clothing photo or pick a sample image for live predictions.' },
+        { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser. Pick a sample image for a prediction; uploading your own photo is experimental.' },
       ],
       dataFlowSteps: [
-        'User uploads a clothing photo or picks one of the bundled sample images.',
+        'The visitor picks a bundled sample image. Photo upload is there too, but experimental.',
         'Image preprocessor converts input to 28x28 grayscale, inverts colors if needed, and scales pixels to [0, 1].',
         'The 28x28 array is passed through a NumPy re-implementation of the trained Keras forward pass (weights from model_weights.npz).',
         'Conv2D layers extract hierarchical edges, textures, and apparel shape contours.',
@@ -619,7 +618,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'Interactive UI enabling real-time testing of custom user images.',
     ],
     limitations: [
-      'Input images must be cropped closely to the garment to match Fashion-MNIST distribution.',
+      'It has only seen Fashion-MNIST pictures, so it often misreads real photos, sometimes with high confidence. The 89.3% does not apply to photos.',
       'Low 28x28 resolution limits classification of complex layered outfits.',
     ],
     futureRoadmap: [

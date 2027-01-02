@@ -21,6 +21,9 @@ This registry records every externally verifiable public claim, metric, reposito
 | CLM-15 | AI Lab | Saved K=5 segment results | `components/lab/MarketMatchDemo.tsx` | MarketMatch-AI `outputs/Cluster_Business_Summary.csv`, trained on synthetic data | Grounded |
 | CLM-16 | AI Lab | ATS Keyword Match Rule Engine | `lib/lab/resume-score.ts` | Deterministic taxonomy matching | Demonstration (labelled) |
 | CLM-17 | Model Metric | ~3.5 ms Inference Time | `CNN-STREAMLIT` Case Study | Measured 2026-12-19: slowest median of three runs (2.9, 3.4, 3.5 ms; highest p95 6.5 ms, slowest first call 25 ms), 700 `predict_fashion` calls each over 7 sample images, using the live `app.py` and `model_weights.npz` in Pyodide 314.0.3 / Chromium 153 on an Intel Core Ultra 5 226V. Model forward pass only; excludes app startup, image resizing and chart drawing | Grounded |
+| CLM-18 | Model Metric | 0.870 test ROC-AUC, 87.05% accuracy | Hero, `bank-churn` Case Study | bank-churn-prediction-studio README, model results table: Gradient Boosting on 2,000 held-out customers; `python churn_analysis.py` reproduces it | Grounded |
+| CLM-19 | Model Metric | 96.0% match to true groups (adjusted Rand 0.90) | `marketmatch-ai` Case Study | MarketMatch-AI README, K=5 on the synthetic data, which records the group each customer was generated from | Grounded |
+| CLM-20 | Repo | MIT license and passing main branch checks on six project repos | `lib/github-health.ts` | GitHub API, checked 2027-01-02 | Grounded |
 
 ---
 
