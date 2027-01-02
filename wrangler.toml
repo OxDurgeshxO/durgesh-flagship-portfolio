@@ -7,3 +7,8 @@ pages_build_output_dir = "out"
 [[kv_namespaces]]
 binding = "RATE_LIMIT"
 id = "0bb1c9aa3c144a1e99083ac4bc08db07"
+
+# Public key for the contact form spam check. Its partner, TURNSTILE_SECRET_KEY, is a secret in the
+# Cloudflare dashboard. Keep both or neither: with only the secret, the form refuses every message.
+[vars]
+NEXT_PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAAHOAI_OHmmuXpxuN"
