@@ -67,12 +67,19 @@ test.describe('Doc1 Core Scenarios & Resilience Verification', () => {
     expect(focused).toBeTruthy();
   });
 
-  // 8. Reduced-motion mode disables or reduces animation
+  // 8. The 3D scene plays by default, and someone who asked for less motion can stop it for good
   test('8. Reduced-motion mode respected', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const hero = page.locator('#hero');
     await expect(hero).toBeVisible();
+
+    await page.evaluate(() => localStorage.setItem('portfolio_play_3d', '0'));
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveAttribute('data-world', /.+/);
+    await page.getByRole('button', { name: 'Play 3D scene' }).click();
+    await page.getByRole('button', { name: 'Stop 3D scene' }).click();
+    await expect(page.getByRole('button', { name: 'Play 3D scene' })).toBeVisible();
   });
 
   // 9. WebGL failure does not hide the main content

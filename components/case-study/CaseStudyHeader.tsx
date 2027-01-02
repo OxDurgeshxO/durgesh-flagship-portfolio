@@ -5,7 +5,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink, Github, Calendar, UserCheck, Clock, Briefcase } from "lucide-react";
 import { CaseStudy } from "@/lib/case-studies";
-import { btnGhost, btnOutline, chip, ctaShine, eyebrow, PulseDot } from "@/components/redesign/ui";
+import ProjectArt from "@/components/redesign/ProjectArt";
+import { btnGhost, btnOutline, chip, btnPrimary, eyebrow, PulseDot } from "@/components/redesign/ui";
 
 interface Props {
   caseStudy: CaseStudy;
@@ -42,8 +43,8 @@ export default function CaseStudyHeader({ caseStudy }: Props) {
         </span>
       </motion.div>
 
-      <motion.h1 {...rise(2)} className="font-display text-4xl font-black leading-[1.05] tracking-tight text-balance md:text-6xl">
-        <span className="gradient-text">{caseStudy.title}</span>
+      <motion.h1 {...rise(2)} className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance md:text-6xl">
+        {caseStudy.title}
       </motion.h1>
 
       <motion.p {...rise(3)} className="mt-5 max-w-3xl text-pretty text-lg leading-relaxed text-body md:text-xl">
@@ -65,7 +66,7 @@ export default function CaseStudyHeader({ caseStudy }: Props) {
 
       <motion.div {...rise(5)} className="mt-8 flex flex-wrap items-center gap-3">
         {caseStudy.demoUrl && (
-          <a href={caseStudy.demoUrl} target="_blank" rel="noopener noreferrer" className={ctaShine}>
+          <a href={caseStudy.demoUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
             <ExternalLink aria-hidden className="size-4" />
             Launch Live Production App
             <span className="sr-only">(opens in a new tab)</span>
@@ -77,6 +78,10 @@ export default function CaseStudyHeader({ caseStudy }: Props) {
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </motion.div>
+
+      <div className="mt-10 rounded-[14px] border border-border bg-card p-3 sm:p-5">
+        <ProjectArt kind={caseStudy.card.art} className="mx-auto max-w-2xl" />
+      </div>
     </header>
   );
 }

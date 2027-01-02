@@ -7,7 +7,7 @@ export type PerformanceMode = 'immersive' | 'balanced' | 'low-bandwidth';
  * committed to this repository, so the only values that can honestly be called measured are
  * the ones read out of the `next build` route summary.
  */
-export const PERFORMANCE_REVIEW_DATE = '2026-12-18';
+export const PERFORMANCE_REVIEW_DATE = '2027-01-02';
 
 export interface PerformanceMetric {
   name: string;
@@ -36,7 +36,7 @@ export interface ModeFeatureComparison {
   lowBandwidth: string;
 }
 
-const BUILD_OUTPUT_SOURCE = 'Measured: Next.js production build route summary (2026-12-18)';
+const BUILD_OUTPUT_SOURCE = 'Measured: Next.js production build route summary (2027-01-02)';
 const NO_ARTIFACT = 'Not measured — engineering budget. No Lighthouse/CrUX artifact is committed.';
 
 /**
@@ -52,7 +52,7 @@ const NO_ARTIFACT = 'Not measured — engineering budget. No Lighthouse/CrUX art
 export const PERFORMANCE_METRICS: PerformanceMetric[] = [
   {
     name: 'First Load JS (shared by all routes)',
-    value: '104 kB',
+    value: '107 kB',
     score: 100,
     target: '< 120 kB',
     category: 'payload',
@@ -156,10 +156,10 @@ export const PERFORMANCE_METRICS: PerformanceMetric[] = [
 
 export const MODE_COMPARISONS: ModeFeatureComparison[] = [
   {
-    feature: 'Hero light rays & 3D studio background',
-    immersive: 'Animated WebGL, capped at 1.5x DPR, paused in hidden tabs',
-    balanced: 'One still WebGL frame at 1x DPR, no shadows',
-    lowBandwidth: 'Disabled (static CSS gradients, no WebGL)',
+    feature: 'Scroll-driven 3D scene (home page)',
+    immersive: '36,000 points, glass and reflections, capped at 1.5x DPR, paused when covered',
+    balanced: '12,000 points, simpler glass, no reflections, capped at 1.25x DPR',
+    lowBandwidth: 'Disabled (still pictures, no WebGL)',
   },
   {
     feature: '3D CyberBot Companion',

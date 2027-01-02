@@ -11,6 +11,7 @@ import SpeechBubble, { BUBBLE_ID } from './SpeechBubble'
 import { CompanionActions, SECTION_TIPS, TIPS, chipButton, greeting } from './CompanionActions'
 import { focusRing } from '@/components/redesign/styles'
 import { trackEvent } from '@/lib/analytics'
+import { RUNNING_EVENT } from '@/lib/world-motion'
 
 type MotionMode = 'dock' | 'roam' | 'follow'
 const MODE_LABEL: Record<MotionMode, string> = { dock: 'Docked', roam: 'Roaming', follow: 'Following' }
@@ -19,8 +20,8 @@ const TIP_GESTURES: Gesture[] = ['Yes', 'ThumbsUp', 'Jump', 'Wave']
 const HIDDEN_KEY = 'cyberbot_hidden'
 const MUTED_KEY = 'cyberbot_muted'
 const GREETED_KEY = 'cyberbot_greeted'
-const BOX_W = 176
-const BOX_H = 224
+const BOX_W = 148
+const BOX_H = 188
 
 /** If the model file can't load, fall back to the original hand-built CyberBot. */
 class ModelBoundary extends Component<{ fallback: React.ReactNode; children: React.ReactNode }, { failed: boolean }> {
@@ -48,6 +49,7 @@ export default function RoamingCompanion3D() {
   const [hovered, setHovered] = useState(false)
   const [gesture, setGesture] = useState<{ name: Gesture; id: number } | null>(null)
   const [docVisible, setDocVisible] = useState(true)
+  const [worldRunning, setWorldRunning] = useState(false)
 
   const containerRef = useRef<HTMLDivElement>(null)
   const robotBtnRef = useRef<HTMLButtonElement>(null)
@@ -122,12 +124,15 @@ export default function RoamingCompanion3D() {
       setMuted(typeof detail?.muted === 'boolean' ? detail.muted : localStorage.getItem(MUTED_KEY) === 'true')
     }
     const onVisibility = () => setDocVisible(!document.hidden)
+    const onWorld = (e: Event) => setWorldRunning((e as CustomEvent<boolean>).detail)
+    window.addEventListener(RUNNING_EVENT, onWorld)
     window.addEventListener('cyberbot-mute-toggle', onMute)
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
       clearTimeout(closeTimer)
       window.removeEventListener('scroll', closeGreeting)
       window.removeEventListener('cyberbot-mute-toggle', onMute)
+      window.removeEventListener(RUNNING_EVENT, onWorld)
       document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [play])
@@ -359,14 +364,16 @@ export default function RoamingCompanion3D() {
           onPointerEnter={() => setHovered(true)}
           onPointerLeave={() => setHovered(false)}
           style={{ touchAction: 'none' }}
-          className={`pointer-events-auto block size-full cursor-grab select-none rounded-3xl transition-[filter] duration-300 active:cursor-grabbing ${
-            hovered ? 'drop-shadow-[0_0_28px_var(--primary)]' : 'drop-shadow-[0_0_14px_rgba(0,0,0,0.35)]'
+          className={`pointer-events-auto block size-full cursor-grab select-none rounded-[14px] transition-[filter] duration-300 active:cursor-grabbing ${
+            hovered ? 'drop-shadow-[0_0_14px_var(--primary)]' : 'drop-shadow-[0_0_14px_rgba(0,0,0,0.35)]'
           } ${focusRing}`}
         >
           <Canvas
             camera={{ position: [0, 0, 3.2], fov: 45 }}
             dpr={[1, 1.5]}
-            frameloop={docVisible ? 'always' : 'never'}
+            // Two moving 3D scenes at once are too much for many laptops: the robot holds still while
+            // the home page scene is moving, unless it is talking or the visitor points at it.
+            frameloop={!docVisible ? 'never' : worldRunning && !hovered && !bubbleOpen ? 'demand' : 'always'}
             gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
             // The button owns every pointer event; skip R3F's per-move raycast against skinned meshes.
             style={{ pointerEvents: 'none' }}

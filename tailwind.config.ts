@@ -199,6 +199,9 @@ const config: Config = {
         '.text-shadow-sm': { 'text-shadow': '0 1px 2px rgb(0 0 0 / 0.15)' },
       })
       addVariant('pointer-coarse', '@media (pointer: coarse)')
+      /* Set by components/world/WorldStage.tsx: 3D scene mounted / visible. */
+      addVariant('world', ':root[data-world] &')
+      addVariant('world-on', ':root[data-world="on"] &')
       /* v4 `in-data-[slot=x]:` = "inside an ancestor with data-slot=x" */
       matchVariant('in-data', (value) => `:where([data-${value}]) &`)
     }),

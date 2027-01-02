@@ -48,7 +48,7 @@ export default function RecruiterSummary() {
         </button>
       </div>
 
-      <p className="select-all whitespace-pre-line rounded-xl border border-border bg-[var(--bg-primary)]/70 p-4 font-mono text-xs leading-relaxed text-body">
+      <p className="select-all whitespace-pre-line rounded-[10px] border border-border bg-[var(--bg-primary)]/70 p-4 font-mono text-xs leading-relaxed text-body">
         {CANDIDATE_SUMMARY}
       </p>
     </Reveal>

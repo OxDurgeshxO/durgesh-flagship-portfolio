@@ -33,14 +33,14 @@ export default function PerformanceModeToggle() {
     {
       id: "immersive",
       label: "Immersive 3D",
-      description: "Full Three.js WebGL canvas (5,001 particles), 3D CyberBot, dynamic audio, and ambient glows.",
+      description: "Full Three.js WebGL scene (36,000 points), 3D CyberBot and dynamic audio.",
       icon: Sparkles,
       badge: "Full GPU",
     },
     {
       id: "balanced",
       label: "Balanced",
-      description: "Optimized particle density (1,200), DPR clamped to 1.0, audio muted by default, battery saver.",
+      description: "Lighter WebGL scene (12,000 points), resolution capped at 1.25x, audio muted by default, battery saver.",
       icon: Gauge,
       badge: "Laptops & Tablets",
     },
@@ -78,10 +78,10 @@ export default function PerformanceModeToggle() {
               key={m.id}
               type="button"
               onClick={() => handleSelect(m.id)}
-              className={`p-5 rounded-xl text-left border transition-[border-color,background-color,transform] duration-300 cursor-pointer relative ${focusRing} ${
+              className={`p-5 rounded-[10px] text-left border transition-[border-color,background-color,transform] duration-300 cursor-pointer relative ${focusRing} ${
                 isActive
                   ? "bg-primary/10 border-primary shadow-lg shadow-black/20"
-                  : "bg-muted/60 border-border hover:border-primary/50 motion-safe:hover:-translate-y-0.5"
+                  : "bg-muted/60 border-border hover:border-primary/50"
               }`}
               aria-pressed={isActive}
             >

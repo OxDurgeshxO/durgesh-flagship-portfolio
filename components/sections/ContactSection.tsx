@@ -1,9 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { ArrowUpRight, BriefcaseBusiness, Check, Coffee, Copy, Cpu, Handshake, Send } from 'lucide-react'
 import { OWNER } from '@/lib/data'
 import { copyToClipboard } from '@/lib/clipboard'
+import WorldStill from '@/components/world/WorldStill'
+import { btnOutline, btnPrimary, field, focusRing, pageWidth, pill, SectionHeading } from '@/components/redesign/ui'
 
 // Spam check. Off until this key is set at build time, together with TURNSTILE_SECRET_KEY on the server.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
@@ -26,6 +28,12 @@ const SUBJECT_OPTIONS = [
   '🤖 AI / ML Architecture',
   '☕ Casual Tech Chat',
 ]
+
+// The full option text, emoji included, still goes into the email subject. Only the button shows an icon instead.
+const SUBJECT_ICONS = [BriefcaseBusiness, Handshake, Cpu, Coffee]
+
+const input = `${field} w-full rounded-[10px] px-4 py-3`
+const inputLabel = 'mb-1.5 block text-xs font-medium text-body'
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', subject: SUBJECT_OPTIONS[0], message: '' })
@@ -137,174 +145,108 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative isolate section-padding max-w-6xl mx-auto px-4 sm:px-6">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_center,rgb(var(--primary-rgb)/0.10),transparent_70%)]" />
-      <motion.div
-        initial={{ y: 15 }}
-        whileInView={{ y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="text-center mb-16"
-      >
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-ink border border-primary/30 mb-4 backdrop-blur-md">
-          <span aria-hidden className="w-2 h-2 rounded-full bg-primary motion-safe:animate-pulse" />
-          <span>Available for AIML & Full-Stack Engineering Roles</span>
+    <section id="contact" className="relative z-10">
+      {/* The globe has this part to itself: beside the text on wide windows, below it on tall ones. */}
+      <div data-world-view data-world-stops="enter:0.86 top:1" className="relative isolate flex min-h-[78svh] overflow-hidden landscape:items-center">
+        <WorldStill scene="output" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(var(--canvas-rgb)),transparent_16%,transparent_80%,rgb(var(--canvas-rgb)))]" />
+        <div className={`${pageWidth} pt-20`}>
+          <div className="landscape:max-w-[52%]">
+            <SectionHeading
+              large
+              kicker="Available for AIML & Full-Stack Engineering Roles"
+              title="Get In Touch"
+              sub="Whether you have an opportunity, an AI architecture question, or want to collaborate on cutting-edge models, I'd love to connect."
+            />
+          </div>
         </div>
-        <h2 className="font-display text-4xl md:text-6xl font-black mb-4 tracking-tight text-balance">
-          Get In <span className="gradient-text">Touch</span>
-        </h2>
-        <div className="w-24 h-1 bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] rounded mx-auto mb-5" />
-        <p className="text-body max-w-xl mx-auto text-base md:text-lg text-pretty">
-          Whether you have an opportunity, an AI architecture question, or want to collaborate on cutting-edge models, I&apos;d love to connect.
-        </p>
-      </motion.div>
+      </div>
 
-      <div className="grid lg:grid-cols-5 gap-8 items-start">
-        {/* Left 2 Cols: Connect Info & Direct Links */}
-        <motion.div
-          initial={{ x: -17 }}
-          whileInView={{ x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-2 space-y-4"
-        >
-          {/* Quick Copy Email Card */}
-          <div className="glass rounded-2xl p-5 border border-border hover:border-primary/40 transition-all group relative overflow-hidden">
-            <div className="flex items-start justify-between gap-3 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-xl text-primary">
-                ✉️
-              </div>
-              <button
-                onClick={handleCopyEmail}
-                className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-muted hover:bg-primary/10 text-primary border border-border hover:border-primary/40 transition-all active:scale-95 cursor-pointer"
-              >
-                {copied ? '✓ Copied!' : 'Copy'}
-              </button>
+      <div className="bg-[var(--bg-primary)]">
+        <div className={`${pageWidth} grid items-start gap-10 pb-20 md:pb-28 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
+          <dl className="divide-y divide-border rounded-[14px] border border-border bg-card px-5 sm:px-6">
+            <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-4">
+              <dt className="font-mono text-xs text-muted-foreground">Direct Email</dt>
+              <dd className="mt-1 break-all text-sm font-semibold text-ink sm:text-base">{OWNER.email}</dd>
+              <dd className="col-start-2 row-span-2 row-start-1">
+                <button type="button" onClick={handleCopyEmail} className={`${btnOutline} h-9 px-3 text-xs`}>
+                  {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+                  {copied ? 'Copied!' : 'Copy'}
+                </button>
+              </dd>
             </div>
-            <div className="text-xs text-muted-foreground font-medium">Direct Email</div>
-            <div className="text-sm md:text-base font-semibold text-ink group-hover:text-primary transition-colors truncate">
-              {OWNER.email}
+            <div className="py-4">
+              <dt className="font-mono text-xs text-muted-foreground">Location</dt>
+              <dd className="mt-1 font-semibold text-ink">{OWNER.location}</dd>
+              <dd className="mt-1 text-sm text-body">Timezone: IST (UTC+5:30) • Open to Remote & Hybrid</dd>
             </div>
-          </div>
+            <div className="py-4">
+              <dt className="font-mono text-xs text-muted-foreground">Professional Profiles</dt>
+              <dd className="mt-1.5 flex gap-6">
+                {[['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]].map(([name, href]) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 rounded py-1 font-semibold text-ink transition-colors hover:text-primary ${focusRing}`}>
+                    {name} <ArrowUpRight aria-hidden className="size-4" />
+                  </a>
+                ))}
+              </dd>
+            </div>
+          </dl>
 
-          {/* Location Card */}
-          <div className="glass rounded-2xl p-5 border border-border">
-            <div className="flex items-center gap-3 mb-1">
-              <div className="w-10 h-10 rounded-xl bg-secondary/10 border border-rose-500/20 flex items-center justify-center text-xl text-secondary">
-                📍
-              </div>
-              <div>
-                <div className="text-xs text-muted-foreground font-medium">Location</div>
-                <div className="text-sm font-semibold text-ink">{OWNER.location}</div>
-              </div>
-            </div>
-            <p className="text-xs text-muted-foreground mt-2 pl-1">Timezone: IST (UTC+5:30) • Open to Remote & Hybrid</p>
-          </div>
-
-          {/* Social Profiles Card */}
-          <div className="glass rounded-2xl p-5 border border-border space-y-3">
-            <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Professional Profiles</div>
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={OWNER.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0A66C2]/15 text-[#38bdf8] border border-[#0A66C2]/30 hover:bg-[#0A66C2] hover:text-ink transition-all text-xs font-semibold"
-              >
-                <span>LinkedIn</span>
-                <span>↗</span>
-              </a>
-              <a
-                href={OWNER.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl glass border border-white/15 text-ink hover:border-primary/70 hover:text-primary transition-all text-xs font-semibold"
-              >
-                <span>GitHub</span>
-                <span>↗</span>
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Right 3 Cols: Restructured Form */}
-        <motion.div
-          initial={{ x: 18 }}
-          whileInView={{ x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="lg:col-span-3"
-        >
           <form
             onSubmit={handleSubmit}
             onFocus={() => setFormTouched(true)}
-            className="glass rounded-3xl p-6 sm:p-8 border border-border shadow-2xl relative overflow-hidden space-y-5"
+            className="space-y-5 rounded-[14px] border border-border bg-card p-5 sm:p-8"
           >
             {status === 'sent' ? (
-              <div role="status" aria-live="polite" className="text-center py-12">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-[var(--accent-lab)] border border-[var(--accent-lab-border)] flex items-center justify-center text-3xl mx-auto mb-4">
-                  ✓
-                </div>
-                <h3 className="text-xl font-bold text-ink mb-2">Message sent</h3>
-                <p className="text-body text-sm max-w-md mx-auto mb-4">
+              <div role="status" aria-live="polite" className="py-12 text-center">
+                <Check aria-hidden className="mx-auto mb-4 size-10 text-primary" />
+                <h3 className="mb-2 font-display text-2xl font-bold tracking-tight text-ink">Message sent</h3>
+                <p className="mx-auto mb-5 max-w-md text-sm text-body">
                   Your message was sent successfully. Durgesh will respond within 24 hours.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={handleCopyDraft}
-                    className="px-5 py-2.5 rounded-xl bg-primary/10 text-primary border border-primary/40 text-xs font-semibold hover:bg-purple-500/30 transition-all cursor-pointer"
-                  >
-                    {draftCopied ? '✓ Copied to Clipboard!' : '📋 Copy Draft Backup'}
+                  <button type="button" onClick={handleCopyDraft} className={btnPrimary}>
+                    <Copy aria-hidden className="size-4" />
+                    {draftCopied ? 'Copied to Clipboard!' : 'Copy Draft Backup'}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setStatus('idle')}
-                    className="px-5 py-2.5 rounded-xl glass border border-border-strong text-xs text-body hover:text-ink cursor-pointer"
-                  >
+                  <button type="button" onClick={() => setStatus('idle')} className={btnOutline}>
                     Send Another Message
                   </button>
                 </div>
               </div>
             ) : (
               <>
-                {/* Direct Dispatch Status */}
-                <div className="flex items-center justify-between border-b border-border pb-2.5 mb-1 text-[11px] font-mono">
-                  <span className="text-muted-foreground flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    Direct Message Dispatch
-                  </span>
-                  <span className="px-2 py-0.5 rounded bg-[var(--accent-lab-bg)] text-[var(--accent-lab)] border border-[var(--accent-lab-border)] text-[10px] font-semibold uppercase tracking-wider">
-                    Edge API Active
-                  </span>
+                <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs text-muted-foreground">
+                  <span>Direct Message Dispatch</span>
+                  <span className="text-primary">Edge API Active</span>
                 </div>
 
                 {/* Subject Selector */}
                 <div>
-                  <label id="contact-subject-label" className="block text-xs font-medium text-body mb-2">What would you like to discuss?</label>
+                  <span id="contact-subject-label" className={inputLabel}>What would you like to discuss?</span>
                   <div role="group" aria-labelledby="contact-subject-label" className="flex flex-wrap gap-2">
-                    {SUBJECT_OPTIONS.map((sub) => (
-                      <button
-                        key={sub}
-                        type="button"
-                        onClick={() => setForm({ ...form, subject: sub })}
-                        aria-pressed={form.subject === sub}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all cursor-pointer ${
-                          form.subject === sub
-                            ? 'bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-md shadow-black/20'
-                            : 'bg-muted text-muted-foreground hover:text-ink border border-border/60 hover:border-border-strong'
-                        }`}
-                      >
-                        {sub}
-                      </button>
-                    ))}
+                    {SUBJECT_OPTIONS.map((sub, i) => {
+                      const Icon = SUBJECT_ICONS[i]
+                      return (
+                        <button
+                          key={sub}
+                          type="button"
+                          onClick={() => setForm({ ...form, subject: sub })}
+                          aria-pressed={form.subject === sub}
+                          className={`${pill(form.subject === sub)} inline-flex items-center gap-1.5`}
+                        >
+                          <Icon aria-hidden className="size-3.5" />
+                          {sub.slice(sub.indexOf(' ') + 1)}
+                        </button>
+                      )
+                    })}
                   </div>
                 </div>
 
                 {/* Name & Email Row */}
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="contact-name" className="block text-xs font-medium text-body mb-1.5">Your Name</label>
+                    <label htmlFor="contact-name" className={inputLabel}>Your Name</label>
                     <input
                       id="contact-name"
                       name="name"
@@ -313,11 +255,11 @@ export default function ContactSection() {
                       placeholder="e.g. Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-ink placeholder-slate-500 text-sm focus:outline-none focus:border-rose-400 focus:ring-1 focus:ring-rose-400 transition-all"
+                      className={input}
                     />
                   </div>
                   <div>
-                    <label htmlFor="contact-email" className="block text-xs font-medium text-body mb-1.5">Your Email</label>
+                    <label htmlFor="contact-email" className={inputLabel}>Your Email</label>
                     <input
                       id="contact-email"
                       name="email"
@@ -326,7 +268,7 @@ export default function ContactSection() {
                       placeholder="alex@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-ink placeholder-slate-500 text-sm focus:outline-none focus:border-rose-400 focus:ring-1 focus:ring-rose-400 transition-all"
+                      className={input}
                     />
                   </div>
                 </div>
@@ -345,28 +287,24 @@ export default function ContactSection() {
 
                 {/* Message Box */}
                 <div>
-                  <label htmlFor="contact-message" className="block text-xs font-medium text-body mb-1.5">Message</label>
+                  <label htmlFor="contact-message" className={inputLabel}>Message</label>
                   <textarea
                     id="contact-message"
                     name="message"
-                    rows={4}
+                    rows={5}
                     required
                     placeholder="Tell me about your project, team, or ideas..."
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-ink placeholder-slate-500 text-sm focus:outline-none focus:border-rose-400 focus:ring-1 focus:ring-rose-400 transition-all resize-none"
+                    className={`${input} block resize-none`}
                   />
                 </div>
 
                 {error && (
-                  <div role="alert" aria-live="assertive" className="rounded-xl border border-rose-500/30 bg-secondary/10 p-3 text-xs text-secondary flex flex-col gap-2">
+                  <div role="alert" aria-live="assertive" className="flex flex-col gap-2 rounded-[10px] border border-[var(--accent-critical-border)] p-3 text-sm text-[var(--accent-critical)]">
                     <p>{error}</p>
-                    <button
-                      type="button"
-                      onClick={handleMailtoFallback}
-                      className="self-start text-[11px] font-semibold text-rose-200 underline hover:text-ink"
-                    >
-                      Open Email Client →
+                    <button type="button" onClick={handleMailtoFallback} className={`self-start rounded font-semibold text-ink underline hover:text-primary ${focusRing}`}>
+                      Open Email Client
                     </button>
                   </div>
                 )}
@@ -374,28 +312,25 @@ export default function ContactSection() {
                 {TURNSTILE_SITE_KEY && <div ref={turnstileBox} className="min-h-[65px]" />}
 
                 {/* Dual Submit Buttons */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <button
-                    type="submit"
-                    disabled={loading || (TURNSTILE_SITE_KEY !== '' && !turnstileToken)}
-                    className="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground font-semibold hover:opacity-95 active:scale-[0.99] transition-all shadow-lg shadow-purple-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    <span>{loading ? 'Sending...' : 'Send Message'}</span>
-                    <span>✉️</span>
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+                  <button type="submit" disabled={loading || (TURNSTILE_SITE_KEY !== '' && !turnstileToken)} className={`${btnPrimary} h-12 sm:flex-1 disabled:opacity-50`}>
+                    {loading ? 'Sending...' : 'Send Message'}
+                    <Send aria-hidden className="size-4" />
                   </button>
                   <button
                     type="button"
                     onClick={handleCopyDraft}
-                    className="py-3.5 px-5 rounded-xl glass border border-primary/40 hover:border-rose-400/60 text-primary hover:text-ink text-xs font-semibold transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                    className={`${btnOutline} h-12`}
                     title="Copy formatted message draft to paste into Gmail, Outlook, or LinkedIn"
                   >
-                    <span>{draftCopied ? '✓ Draft Copied!' : '📋 Copy Draft to Clipboard'}</span>
+                    <Copy aria-hidden className="size-4" />
+                    {draftCopied ? 'Draft Copied!' : 'Copy Draft to Clipboard'}
                   </button>
                 </div>
               </>
             )}
           </form>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

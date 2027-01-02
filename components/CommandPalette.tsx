@@ -122,7 +122,7 @@ export default function CommandPalette() {
           const current = getSavedPerformanceMode();
           const nextMode: PerformanceMode = current === 'low-bandwidth' ? 'immersive' : 'low-bandwidth';
           savePerformanceMode(nextMode);
-          triggerToast(`⚡ Switched to ${nextMode === 'low-bandwidth' ? 'Lite Performance' : '3D Immersive'} Mode`);
+          triggerToast(`Switched to ${nextMode === 'low-bandwidth' ? 'Lite Performance' : '3D Immersive'} Mode`);
         },
       },
       ...PROJECTS.map((p): PaletteAction => ({
@@ -282,13 +282,13 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         id: "mode-immersive",
         category: "Quick Actions",
         title: "Toggle Immersive 3D Experience Mode",
-        subtitle: "Full 3D Neural Core with 5,000+ interactive particles",
+        subtitle: "Full 3D scene with 36,000 points",
         icon: Sparkles,
         shortcut: "MODE",
         aliases: ["immersive", "3d", "particles", "mode"],
         perform: () => {
           saveExperienceMode("immersive");
-          triggerToast("✨ Switched to Immersive 3D Mode");
+          triggerToast("Switched to Immersive 3D Mode");
         },
       },
       {
@@ -301,7 +301,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         aliases: ["balanced", "battery", "efficient", "mode"],
         perform: () => {
           saveExperienceMode("balanced");
-          triggerToast("⚡ Switched to Balanced Performance Mode");
+          triggerToast("Switched to Balanced Performance Mode");
         },
       },
       {
@@ -314,7 +314,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
         aliases: ["low-bandwidth", "light", "no 3d", "disable 3d", "fast"],
         perform: () => {
           saveExperienceMode("low-bandwidth");
-          triggerToast("🚀 Switched to Low-Bandwidth Mode (0 WebGL)");
+          triggerToast("Switched to Low-Bandwidth Mode (0 WebGL)");
         },
       },
       {
@@ -368,7 +368,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
           const next = !current;
           localStorage.setItem("cyberbot_muted", String(next));
           window.dispatchEvent(new CustomEvent("cyberbot-mute-toggle", { detail: { muted: next } }));
-          triggerToast(next ? "🔇 CyberBot audio muted" : "🔊 CyberBot audio unmuted");
+          triggerToast(next ? "CyberBot audio muted" : "CyberBot audio unmuted");
           trackEvent("cyberbot_interact", { action: "toggle_sound", muted: next });
         },
       },
@@ -565,19 +565,16 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: -16 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative w-full max-w-2xl glass rounded-2xl border border-primary/40 shadow-2xl shadow-purple-500/30 overflow-hidden z-10 bg-[#0c0a18]/95"
+            className="relative w-full max-w-2xl z-10 overflow-hidden rounded-[14px] border border-border-strong bg-popover shadow-2xl shadow-black/50"
           >
             {/* Accessible dialog title (visually hidden) */}
             <h2 id="command-palette-title" className="sr-only">
               Command Palette — search commands and sections
             </h2>
 
-            {/* Top ambient color strip */}
-            <div className="h-1 bg-gradient-to-r from-[var(--gradient-start)] via-rose-500 to-purple-500" />
-
             {/* Search Input Bar */}
             <div className="flex items-center gap-3 px-5 py-4 border-b border-border">
-              <Search className="size-5 text-secondary shrink-0" />
+              <Search className="size-5 text-primary shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -589,7 +586,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                   setSelectedIndex(0);
                 }}
                 onKeyDown={handleKeyNav}
-                className="w-full bg-transparent text-ink text-sm sm:text-base placeholder-slate-500 focus:outline-none font-medium"
+                className="w-full bg-transparent text-ink text-sm sm:text-base placeholder:text-muted-foreground focus:outline-none font-medium"
               />
               <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-bold bg-muted border border-border text-muted-foreground px-2 py-0.5 rounded">
                 ESC to close
@@ -610,10 +607,10 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: "auto" }}
                   exit={{ opacity: 0, height: 0 }}
-                  className="px-5 py-2.5 bg-gradient-to-r from-purple-900/40 via-rose-900/30 to-purple-900/40 border-b border-primary/40 flex items-center justify-between text-xs text-rose-200 font-medium"
+                  className="px-5 py-2.5 border-b border-border bg-primary/10 flex items-center justify-between text-xs text-ink font-medium"
                 >
                   <div className="flex items-center gap-2">
-                    <Sparkles className="size-3.5 text-secondary animate-pulse shrink-0" />
+                    <Sparkles className="size-3.5 text-primary shrink-0" />
                     <span>{toast}</span>
                   </div>
                   <button
@@ -647,9 +644,9 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                         }
                       }}
                       onMouseEnter={() => setSelectedIndex(idx)}
-                      className={`w-full text-left px-4 py-3 rounded-xl flex items-center justify-between gap-3 transition-all cursor-pointer ${
+                      className={`w-full text-left px-4 py-3 rounded-[10px] flex items-center justify-between gap-3 transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-primary/10 border border-primary/40 text-white shadow-md shadow-black/10"
+                          ? "bg-primary/10 border border-primary/40 text-ink shadow-md shadow-black/10"
                           : "text-body hover:bg-muted border border-transparent"
                       }`}
                     >
@@ -657,7 +654,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                         <div
                           className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
                             isSelected
-                              ? "bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] text-primary-foreground shadow-md shadow-purple-500/30"
+                              ? "bg-primary text-primary-foreground"
                               : "bg-muted text-primary border border-border"
                           }`}
                         >
@@ -678,12 +675,12 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
 
                       <div className="flex items-center gap-2 shrink-0">
                         {action.shortcut && (
-                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted border border-border text-secondary font-bold">
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-muted border border-border text-primary font-bold">
                             {action.shortcut}
                           </span>
                         )}
                         {isSelected && (
-                          <ArrowRight className="size-4 text-secondary animate-pulse" />
+                          <ArrowRight className="size-4 text-primary" />
                         )}
                       </div>
                     </button>

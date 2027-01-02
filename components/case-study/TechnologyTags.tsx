@@ -10,7 +10,7 @@ export default function TechnologyTags({ technologies }: Props) {
       {technologies.map((tech) => (
         <li
           key={tech.name}
-          className="flex items-center gap-1.5 rounded-xl border border-border bg-muted px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-primary/50"
+          className="flex items-center gap-1.5 rounded-[10px] border border-border bg-muted px-3 py-1 font-mono text-xs text-ink transition-colors hover:border-primary/50"
         >
           <span aria-hidden className="size-1.5 rounded-full bg-primary" />
           <span className="font-semibold">{tech.name}</span>

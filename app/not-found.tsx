@@ -3,7 +3,7 @@ import Navbar from '@/components/sections/Navbar'
 import Footer from '@/components/sections/Footer'
 import { ArrowRight, Briefcase, FileText, FlaskConical, Home } from 'lucide-react'
 import PageBackdrop from '@/components/redesign/PageBackdrop'
-import { btnOutline, cardLift, ctaShine, eyebrow, focusRing, PulseDot } from '@/components/redesign/ui'
+import { btnOutline, card, btnPrimary, eyebrow, focusRing, PulseDot } from '@/components/redesign/ui'
 
 const SUGGESTIONS = [
   { href: '/recruiter', label: 'Recruiter Fast Track', sub: 'One-page candidate overview', icon: Briefcase },
@@ -23,8 +23,8 @@ export default function NotFound() {
             Error 404 &middot; Missing Route
           </span>
 
-          <h1 className="mb-4 font-display text-7xl font-black tracking-tight md:text-9xl">
-            <span className="gradient-text">404</span>
+          <h1 className="mb-4 font-display text-7xl font-bold tracking-tight md:text-9xl">
+            404
           </h1>
 
           <h2 className="mb-3 font-display text-2xl font-bold text-ink md:text-3xl">Page Not Located</h2>
@@ -34,7 +34,7 @@ export default function NotFound() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/" className={ctaShine}>
+            <Link href="/" className={btnPrimary}>
               <Home aria-hidden className="size-4" />
               Return to Homepage
             </Link>
@@ -49,7 +49,7 @@ export default function NotFound() {
             <ul className="grid gap-3 text-left sm:grid-cols-3">
               {SUGGESTIONS.map((s) => (
                 <li key={s.href}>
-                  <Link href={s.href} className={`${cardLift} ${focusRing} group flex h-full flex-col gap-2 p-4`}>
+                  <Link href={s.href} className={`${card} ${focusRing} group flex h-full flex-col gap-2 p-4`}>
                     <s.icon aria-hidden className="size-4 text-primary" />
                     <span className="flex items-center justify-between text-sm font-bold text-ink transition-colors group-hover:text-primary">
                       {s.label}

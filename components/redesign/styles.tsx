@@ -1,27 +1,30 @@
+import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-// Shared look for the redesigned sub-pages. Token colours only, so all data-theme themes follow.
+// Shared look for every page: near-black surfaces, thin borders, one accent. Token colours only, so all themes follow.
 export const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]'
 
+/** Flat panel. The thin light along its top edge turns to the accent on hover. */
 export const card =
-  'glass rounded-2xl border border-border transition-[border-color,transform,box-shadow] duration-300 hover:border-primary/50'
+  'rounded-[14px] border border-border bg-card shadow-[inset_0_1px_0_rgb(var(--ink-rgb)/0.05)] transition-[border-color,box-shadow] duration-300 hover:border-border-strong hover:shadow-[inset_0_1px_0_rgb(var(--primary-rgb)/0.5)]'
 
-export const cardLift = `${card} motion-safe:hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20`
+/** 1280px of content plus the page's side padding, so every block starts on the same line. */
+export const pageWidth = 'mx-auto w-full max-w-[83rem] px-4 sm:px-6'
 
-export const eyebrow =
-  'inline-flex items-center gap-2 rounded-full border border-primary/30 bg-[var(--bg-primary)]/60 px-3.5 py-1 font-mono text-xs tracking-wider text-ink backdrop-blur-md'
+/** Width and spacing of one home page section. */
+export const homeSection = `${pageWidth} py-20 md:py-28`
 
-/** The gradient shine CTA from HeroV2. */
-export const ctaShine = cn(
-  'group inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/30',
-  'bg-[linear-gradient(110deg,var(--gradient-start),45%,var(--gradient-end),55%,var(--gradient-start))] bg-[length:200%_100%]',
-  'animate-background-shine motion-reduce:animate-none',
+/** Small accent label above a title. */
+export const eyebrow = 'inline-flex items-center gap-2 font-mono text-xs tracking-wider text-primary'
+
+export const btnPrimary = cn(
+  'group inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-ink hover:text-canvas',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)]',
 )
 
 export const btnOutline = cn(
-  'inline-flex h-11 items-center gap-2 rounded-xl border border-border-strong bg-[var(--bg-primary)]/60 px-4 text-sm font-semibold text-ink backdrop-blur-md transition-colors hover:border-primary/60',
+  'inline-flex h-11 items-center justify-center gap-2 rounded-[10px] border border-border-strong bg-canvas/70 px-4 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary',
   focusRing,
 )
 
@@ -31,48 +34,43 @@ export const btnGhost = cn(
 )
 
 export const iconBtn = cn(
-  'inline-flex size-8 items-center justify-center rounded-lg border border-border bg-muted text-body transition-colors hover:border-primary/50 hover:text-ink',
+  'inline-flex size-9 items-center justify-center rounded-lg border border-border text-body transition-colors hover:border-primary hover:text-primary',
   focusRing,
 )
 
 /** Small stat / KPI tile. */
-export const statCard = `${cardLift} p-5`
+export const statCard = `${card} p-5`
 export const statLabel = 'font-mono text-xs uppercase tracking-wider text-muted-foreground'
 
 /** Native form controls: text input and select. */
 export const field = cn(
-  'rounded-lg border border-border bg-[var(--bg-primary)]/70 text-sm text-ink placeholder:text-muted-foreground transition-colors hover:border-border-strong',
+  'rounded-lg border border-border bg-canvas text-sm text-ink placeholder:text-muted-foreground transition-colors hover:border-border-strong',
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
 )
 
 /** Segmented / filter pill; pass the active state. */
 export const pill = (active: boolean) =>
   cn(
-    'rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors',
-    active ? 'bg-primary text-primary-foreground shadow-md shadow-black/20' : 'border border-border bg-muted text-body hover:border-primary/50 hover:text-ink',
+    'rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
+    active ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-body hover:border-border-strong hover:text-ink',
     focusRing,
   )
 
-export const chip ='inline-flex items-center gap-1.5 rounded-lg border border-border bg-muted/70 px-3 py-1 font-mono text-xs text-ink'
+export const chip = 'inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1 font-mono text-xs text-body'
 
-/** Pulsing dot used in eyebrow pills. */
+/** Dot used in front of eyebrow labels. */
 export function PulseDot() {
-  return (
-    <span aria-hidden className="relative flex size-2">
-      <span className="absolute inline-flex size-full rounded-full bg-primary opacity-60 motion-safe:animate-ping" />
-      <span className="relative inline-flex size-2 rounded-full bg-primary" />
-    </span>
-  )
+  return <span aria-hidden className="size-1.5 rounded-full bg-primary" />
 }
 
-export function SectionHeading({ kicker, title, sub, id }: { kicker?: string; title: string; sub?: string; id?: string }) {
+export function SectionHeading({ kicker, title, sub, id, large = false }: { kicker?: ReactNode; title: string; sub?: string; id?: string; large?: boolean }) {
   return (
-    <div className="mb-6">
-      {kicker && <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-primary">{kicker}</p>}
-      <h2 id={id} className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
+    <div className={large ? 'mb-10 md:mb-14' : 'mb-6'}>
+      {kicker && <p className={cn(eyebrow, 'mb-3')}>{kicker}</p>}
+      <h2 id={id} className={cn('font-display font-bold tracking-tight text-balance text-ink', large ? 'text-4xl leading-[1.05] md:text-6xl' : 'text-2xl md:text-3xl')}>
         {title}
       </h2>
-      {sub && <p className="mt-1.5 text-sm text-muted-foreground">{sub}</p>}
+      {sub && <p className={cn('text-pretty', large ? 'mt-4 max-w-2xl text-base leading-relaxed text-body' : 'mt-1.5 text-sm text-muted-foreground')}>{sub}</p>}
     </div>
   )
 }

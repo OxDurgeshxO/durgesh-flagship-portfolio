@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ExternalLink, Github, ArrowRight, Trophy, Eye, ShoppingBag } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
-import { cardLift, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
+import { card, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
 
 const MORE = ["jarvis-realtime-assistant", "fittrack"].map((slug) => {
   const c = CASE_STUDIES[slug];
@@ -29,10 +29,10 @@ export default function RecruiterProjects() {
         {projects.map((proj, i) => {
           const Icon = proj.icon;
           return (
-            <Reveal key={proj.slug} delay={i * 0.06} className={`${cardLift} p-6 md:p-7`}>
+            <Reveal key={proj.slug} delay={i * 0.06} className={`${card} p-6 md:p-7`}>
               <div className="mb-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-muted" style={{ color: proj.accent }}>
+                  <span className="inline-flex size-10 items-center justify-center rounded-[10px] border border-border text-primary">
                     <Icon aria-hidden className="size-5" />
                   </span>
                   <div>
@@ -87,7 +87,7 @@ export default function RecruiterProjects() {
 
       <div className="mt-5 grid grid-cols-1 gap-3 border-t border-border pt-5 sm:grid-cols-2">
         {MORE.map((m) => (
-          <Link key={m.href} href={m.href} className={`${cardLift} group flex items-center justify-between p-4 ${focusRing}`}>
+          <Link key={m.href} href={m.href} className={`${card} group flex items-center justify-between p-4 ${focusRing}`}>
             <div>
               <div className="text-sm font-bold text-ink transition-colors group-hover:text-primary">{m.title}</div>
               <div className="text-xs text-muted-foreground">{m.sub}</div>

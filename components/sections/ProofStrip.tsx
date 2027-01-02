@@ -53,59 +53,46 @@ const PROOF_ITEMS: ProofItem[] = [
   },
 ]
 
+const cell = 'group flex h-full flex-col gap-1.5 bg-canvas/90 p-4 sm:p-5'
+
 export default function ProofStrip() {
   return (
-    <section aria-label="Professional Proof & Quick Signals" className="relative z-20 -mt-8 sm:-mt-12 px-4 sm:px-6 max-w-7xl mx-auto mb-16">
-      <div className="glass rounded-2xl border border-border p-4 sm:p-6 shadow-2xl shadow-black/40 backdrop-blur-xl bg-[var(--bg-primary)]/85">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/5">
-          {PROOF_ITEMS.map((item, idx) => {
-            const Icon = item.icon
-            const content = (
-              <div className="flex flex-col gap-1.5 pt-3 sm:pt-0 sm:px-3 first:px-0">
-                <div className="flex items-center gap-2 text-muted-foreground text-xs font-mono tracking-wider uppercase">
-                  <Icon className="size-3.5 text-primary shrink-0" />
-                  <span className="truncate">{item.label}</span>
-                </div>
-                <div className="text-ink text-xs sm:text-sm font-semibold tracking-tight flex items-center gap-1 group-hover:text-primary transition-colors">
-                  <span>{item.value}</span>
-                  {item.href && (
-                    <ArrowUpRight className="size-3 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                  )}
-                </div>
-              </div>
-            )
-
-            if (!item.href) {
-              return <div key={idx}>{content}</div>
-            }
-
-            if (item.external) {
-              return (
+    <section id="quick-facts" aria-label="Professional Proof & Quick Signals" className="mx-auto w-full max-w-[83rem] px-4 pb-8 sm:px-6">
+      {/* One-pixel gaps over the border colour draw the dividing lines. */}
+      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
+        {PROOF_ITEMS.map(({ icon: Icon, label, value, href, external }) => {
+          const content = (
+            <>
+              <span className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                <Icon aria-hidden className="size-3.5 shrink-0 text-primary" />
+                <span>{label}</span>
+              </span>
+              <span className="flex items-center gap-1 text-sm font-semibold tracking-tight text-ink transition-colors group-hover:text-primary">
+                <span>{value}</span>
+                {href && <ArrowUpRight aria-hidden className="size-3 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />}
+              </span>
+            </>
+          )
+          const web = external && href?.startsWith('http')
+          return (
+            <li key={label}>
+              {href ? (
                 <a
-                  key={idx}
-                  href={item.href}
-                  target={item.href.startsWith('http') ? '_blank' : undefined}
-                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  download={item.href.endsWith('.pdf') ? 'Durgesh_Dutt_Sinha_Resume.pdf' : undefined}
-                  className="group block rounded-lg transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary rounded-lg outline-none"
+                  href={href}
+                  target={web ? '_blank' : undefined}
+                  rel={web ? 'noopener noreferrer' : undefined}
+                  download={href.endsWith('.pdf') ? 'Durgesh_Dutt_Sinha_Resume.pdf' : undefined}
+                  className={`${cell} outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary`}
                 >
                   {content}
                 </a>
-              )
-            }
-
-            return (
-              <a
-                key={idx}
-                href={item.href}
-                className="group block rounded-lg transition-transform duration-200 motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary rounded-lg outline-none"
-              >
-                {content}
-              </a>
-            )
-          })}
-        </div>
-      </div>
+              ) : (
+                <div className={cell}>{content}</div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

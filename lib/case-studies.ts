@@ -11,8 +11,13 @@ export interface TechnicalTradeoff {
   rationale: string;
 }
 
+/** Drawing on the project's card: see components/world/art.ts */
+export type ArtKind = 'match' | 'voice' | 'cluster' | 'pixels' | 'joint';
+
 export interface CaseStudy {
   slug: string;
+  /** Short name, one fact and drawing for the 3D cards and the project rows. */
+  card: { title: string; fact: string; art: ArtKind };
   title: string;
   tagline: string;
   category: string;
@@ -45,6 +50,7 @@ export interface CaseStudy {
 export const CASE_STUDIES: Record<string, CaseStudy> = {
   roleradar: {
     slug: 'roleradar',
+    card: { title: 'RoleRadar', fact: 'Résumé against 16 tech roles', art: 'match' },
     contribution: "Architected the Next.js full-stack platform, deterministic ATS keyword parsing engine, and scoring rules. Designed Drizzle ORM schemas and interactive ATS feedback UI.",
     title: 'RoleRadar',
     tagline: 'Resume to Role Matching with Skill Gap Analysis',
@@ -160,6 +166,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   fittrack: {
     slug: 'fittrack',
+    card: { title: 'FitTrack', fact: 'Rep counting from joint angles', art: 'joint' },
     contribution: 'Built the web demo and the rep counting library, including the joint angle math and the state machine that counts a rep.',
     title: 'FitTrack Fitness App',
     tagline: 'Web Demo and a Tested Rep Counting Library',
@@ -241,6 +248,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   'marketmatch-ai': {
     slug: 'marketmatch-ai',
+    card: { title: 'MarketMatch-AI', fact: '4,000 synthetic customers, grouped', art: 'cluster' },
     contribution: "Designed the RFM feature extraction pipeline, K-Means and DBSCAN clustering models in Python, PCA 2D/3D projection, and interactive Streamlit UI.",
     title: 'MarketMatch-AI',
     tagline: 'Customer Segmentation and Lookalike Search on Synthetic Data',
@@ -349,6 +357,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 
   'jarvis-realtime-assistant': {
     slug: 'jarvis-realtime-assistant',
+    card: { title: 'J.A.R.V.I.S.', fact: 'Voice assistant in the browser', art: 'voice' },
     contribution: "Built the React cockpit, voice input and spoken replies in the browser, a Cloudflare token proxy for owner-only Gemini Live voice, and a FastAPI WebSocket backend for local Gemini text chat.",
     title: 'jarvis-realtime-assistant',
     tagline: 'Browser Voice Assistant with a Sci-Fi Cockpit',
@@ -438,6 +447,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   'cnn-streamlit': {
     slug: 'cnn-streamlit',
+    card: { title: 'CNN classifier', fact: '89.3% test accuracy, Fashion-MNIST', art: 'pixels' },
     contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
     title: 'CNN-STREAMLIT',
     tagline: 'Fashion-MNIST Image Classifier with 89.3% Test Accuracy',
@@ -526,6 +536,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
 };
+
+/** Display order of the flagship projects: 3D tour and project rows. */
+export const FLAGSHIP_ORDER = ['roleradar', 'jarvis-realtime-assistant', 'marketmatch-ai', 'cnn-streamlit', 'fittrack'] as const;
 
 /** Every project once. Cards, search, the recruiter page and structured data read this. */
 export const PROJECTS: CaseStudy[] = Object.values(CASE_STUDIES);

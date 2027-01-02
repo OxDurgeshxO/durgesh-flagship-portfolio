@@ -303,7 +303,7 @@ export function FitTrackDemo() {
   };
 
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-6 shadow-xl space-y-6">
+    <div className="rounded-[14px] border border-border/80 bg-card p-6 shadow-xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/60 pb-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
@@ -346,7 +346,7 @@ export function FitTrackDemo() {
       {/* Main Visualizer + Stats Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Canvas Visualizer */}
-        <div className="lg:col-span-2 relative aspect-[4/3] rounded-xl overflow-hidden border border-border/80 bg-[#090d16] flex items-center justify-center shadow-inner">
+        <div className="lg:col-span-2 relative aspect-[4/3] rounded-[10px] overflow-hidden border border-border/80 bg-[#090d16] flex items-center justify-center shadow-inner">
           <canvas ref={canvasRef} width={640} height={480} className="w-full h-full object-contain" />
 
           {/* Live Warning Banner */}
@@ -362,13 +362,13 @@ export function FitTrackDemo() {
         <div className="flex flex-col justify-between space-y-4">
           <div className="space-y-4">
             {/* Rep Counter Card */}
-            <div className="rounded-xl border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] p-4 text-center">
+            <div className="rounded-[10px] border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] p-4 text-center">
               <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-lab)]">Reps in this animation</span>
-              <div className="text-5xl font-black text-foreground tracking-tight my-1">{repCount}</div>
+              <div className="text-5xl font-bold text-foreground tracking-tight my-1">{repCount}</div>
             </div>
 
             {/* Real-time Angles & Phase */}
-            <div className="space-y-2 rounded-xl border border-border/80 bg-background/50 p-4">
+            <div className="space-y-2 rounded-[10px] border border-border/80 bg-background/50 p-4">
               <div className="flex justify-between items-center text-xs">
                 <span className="text-muted-foreground">Current Phase:</span>
                 <span className="font-semibold text-foreground">{currentPhase}</span>

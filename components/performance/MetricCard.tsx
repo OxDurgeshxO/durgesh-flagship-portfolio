@@ -1,7 +1,7 @@
 import React from "react";
 import { PerformanceMetric } from "@/lib/performance";
 import { CheckCircle2, AlertCircle } from "lucide-react";
-import { cardLift } from "@/components/redesign/ui";
+import { card } from "@/components/redesign/ui";
 
 interface Props {
   metric: PerformanceMetric;
@@ -9,7 +9,7 @@ interface Props {
 
 export default function PerformanceMetricCard({ metric }: Props) {
   return (
-    <div className={`${cardLift} flex h-full flex-col p-5`}>
+    <div className={`${card} flex h-full flex-col p-5`}>
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="font-mono text-xs uppercase tracking-wider text-muted-foreground">{metric.category}</span>
         {metric.evidence === "measured" ? (
@@ -25,7 +25,7 @@ export default function PerformanceMetricCard({ metric }: Props) {
         )}
       </div>
 
-      <div className="mb-1 font-display text-3xl font-black tracking-tight text-ink">{metric.value}</div>
+      <div className="mb-1 font-display text-3xl font-bold tracking-tight text-ink">{metric.value}</div>
 
       <h3 className="mb-1.5 text-sm font-bold text-primary">{metric.name}</h3>
 

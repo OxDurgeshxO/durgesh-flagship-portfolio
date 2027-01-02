@@ -186,13 +186,9 @@ body {
 }
 
 .glass {
-  background: var(--card-glass);
-  /* Blur is a per-theme token: Graphite and Noir set it to 0 (flat paper /
-     gallery surfaces), the glass themes keep 14-16px. */
-  -webkit-backdrop-filter: blur(var(--glass-blur, 16px));
-  backdrop-filter: blur(var(--glass-blur, 16px));
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
+  /* Flat and solid: blur over the moving 3D canvas is slow and hurts contrast. */
+  background: var(--card);
+  border: 1px solid var(--border);
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
@@ -221,13 +217,6 @@ body {
 .glow-gold,
 .glow-sky {
   box-shadow: 0 0 30px rgba(244, 63, 94, 0.35);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .section-padding {

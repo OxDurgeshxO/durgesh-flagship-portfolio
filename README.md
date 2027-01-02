@@ -83,7 +83,7 @@ The portfolio is structured as a decoupled, zero-persistence static export serve
 
 | Route | Description | Technical Highlights |
 | :--- | :--- | :--- |
-| **[`/`](app/page.tsx)** | Cinematic 3D Flagship Home | Three.js neural core, WebGLErrorBoundary, Command HUD (`Ctrl+K`) |
+| **[`/`](app/page.tsx)** | Cinematic 3D Flagship Home | Scroll-driven Three.js scene, still pictures without WebGL, Command HUD (`Ctrl+K`) |
 | **[`/resume`](app/resume/page.tsx)** | Official HTML Resume | ATS-optimized typography, print CSS, verified PDF download |
 | **[`/recruiter`](app/recruiter/page.tsx)** | Recruiter Fast-Track Profile | 0 WebGL overhead, executive summary, verified metrics |
 | **[`/lab`](app/lab/page.tsx)** | AI Lab | Browser demos: resume keyword match, rep counting animation, customer segments, tokenizer |

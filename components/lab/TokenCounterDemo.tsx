@@ -59,7 +59,7 @@ export default function TokenCounterDemo() {
   };
 
   return (
-    <div className="glass rounded-2xl p-6 md:p-8 border border-border mb-8 bg-muted/60">
+    <div className="glass rounded-[14px] p-6 md:p-8 border border-border mb-8 bg-muted/60">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 border-b border-border pb-4">
         <div>
           <h3 className="text-lg md:text-xl font-bold text-ink tracking-tight flex items-center gap-2">
@@ -98,19 +98,19 @@ export default function TokenCounterDemo() {
 
       {/* Real-Time Metrics Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-        <div className="p-3.5 rounded-xl bg-muted border border-border/60">
+        <div className="p-3.5 rounded-[10px] bg-muted border border-border/60">
           <div className="text-[10px] font-mono uppercase text-muted-foreground">Total Tokens</div>
           <div className="text-xl font-bold text-primary">{tokenCount}</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-muted border border-border/60">
+        <div className="p-3.5 rounded-[10px] bg-muted border border-border/60">
           <div className="text-[10px] font-mono uppercase text-muted-foreground">Characters</div>
           <div className="text-xl font-bold text-ink">{charCount}</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-muted border border-border/60">
+        <div className="p-3.5 rounded-[10px] bg-muted border border-border/60">
           <div className="text-[10px] font-mono uppercase text-muted-foreground">Chars / Token</div>
           <div className="text-xl font-bold text-[var(--accent-signal)]">{ratio}</div>
         </div>
-        <div className="p-3.5 rounded-xl bg-muted border border-border/60">
+        <div className="p-3.5 rounded-[10px] bg-muted border border-border/60">
           <div className="text-[10px] font-mono uppercase text-muted-foreground">Gemini Flash Est.</div>
           <div className="text-xl font-bold text-[var(--accent-lab)]">${costGeminiFlash}</div>
         </div>
@@ -136,7 +136,7 @@ export default function TokenCounterDemo() {
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           rows={4}
-          className="w-full p-3.5 rounded-xl bg-card/80 border border-border text-ink font-mono text-xs focus:outline-none focus:border-primary/40 transition-colors"
+          className="w-full p-3.5 rounded-[10px] bg-card/80 border border-border text-ink font-mono text-xs focus:outline-none focus:border-primary/40 transition-colors"
           placeholder="Type or paste text to tokenize in real-time..."
         />
       </div>
@@ -147,7 +147,7 @@ export default function TokenCounterDemo() {
           <span>Segmented Subword Tokens ({tokenCount})</span>
           <span className="text-[11px] text-muted-foreground lowercase">hover token to inspect</span>
         </div>
-        <div className="p-4 rounded-xl bg-card/90 border border-border max-h-64 overflow-y-auto flex flex-wrap gap-1.5 font-mono text-xs leading-relaxed">
+        <div className="p-4 rounded-[10px] bg-card/90 border border-border max-h-64 overflow-y-auto flex flex-wrap gap-1.5 font-mono text-xs leading-relaxed">
           {tokens.map((tok, idx) => {
             const colorClass = TOKEN_COLORS[idx % TOKEN_COLORS.length];
             const isWhitespace = /^\s+$/.test(tok);
@@ -168,7 +168,7 @@ export default function TokenCounterDemo() {
       </div>
 
       {/* Pricing Comparison Matrix */}
-      <div className="p-4 rounded-xl bg-muted/60 border border-border/60 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-body">
+      <div className="p-4 rounded-[10px] bg-muted/60 border border-border/60 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-body">
         <div className="flex items-center gap-2">
           <DollarSign className="size-4 text-[var(--accent-lab)]" />
           <span>Cost Estimates:</span>

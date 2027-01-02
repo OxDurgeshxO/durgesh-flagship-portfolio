@@ -44,7 +44,7 @@ export function HealthDashboardClient() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className={statCard}>
           <div className="text-xs font-mono uppercase text-muted-foreground">Portfolio Ecosystem</div>
-          <div className="font-display text-3xl font-black text-foreground mt-1">{summary.total} Repositories</div>
+          <div className="font-display text-3xl font-bold text-foreground mt-1">{summary.total} Repositories</div>
           <div className="text-xs text-[var(--accent-lab)] flex items-center gap-1 mt-1">
             <CheckCircle2 className="h-3 w-3" /> {summary.productionCount} Production-Ready
           </div>
@@ -52,7 +52,7 @@ export function HealthDashboardClient() {
 
         <div className={statCard}>
           <div className="text-xs font-mono uppercase text-muted-foreground">Automated Test Suites</div>
-          <div className="font-display text-3xl font-black text-[var(--accent-lab)] mt-1">{summary.verifiedTestsCount} Repos</div>
+          <div className="font-display text-3xl font-bold text-[var(--accent-lab)] mt-1">{summary.verifiedTestsCount} Repos</div>
           <div className="text-xs text-muted-foreground mt-1">Repositories with Tests</div>
         </div>
 
@@ -66,12 +66,12 @@ export function HealthDashboardClient() {
 
         <div className={statCard}>
           <div className="text-xs font-mono uppercase text-muted-foreground">Open Source Codebases</div>
-          <div className="font-display text-3xl font-black text-foreground mt-1">100% Public</div>
+          <div className="font-display text-3xl font-bold text-foreground mt-1">100% Public</div>
           <div className="text-xs text-muted-foreground mt-1">All Repos Reachable on GitHub</div>
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 glass rounded-2xl border border-border">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 glass rounded-[14px] border border-border">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
