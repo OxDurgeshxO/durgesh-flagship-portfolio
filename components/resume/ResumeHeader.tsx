@@ -24,7 +24,7 @@ export default function ResumeHeader() {
       <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1 text-[11px] sm:text-xs text-slate-700 mt-2 pt-1.5 border-t border-slate-200">
         <a
           href={`mailto:${OWNER.email}`}
-          className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
+          className="min-h-6 hover:text-blue-700 hover:underline flex items-center gap-1 font-medium transition-colors"
           aria-label="Email Durgesh Dutt Sinha"
         >
           <Mail className="size-3 text-slate-600" aria-hidden="true" />
@@ -36,7 +36,7 @@ export default function ResumeHeader() {
             <span className="text-slate-400 hidden sm:inline" aria-hidden="true">|</span>
             <a
               href={`tel:${OWNER.phone}`}
-              className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
+              className="min-h-6 hover:text-blue-700 hover:underline flex items-center gap-1 font-medium transition-colors"
               aria-label="Call Durgesh Dutt Sinha"
             >
               <Phone className="size-3 text-slate-600" aria-hidden="true" />
@@ -50,7 +50,7 @@ export default function ResumeHeader() {
           href={OWNER.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
+          className="min-h-6 hover:text-blue-700 hover:underline flex items-center gap-1 font-medium transition-colors"
         >
           <Linkedin className="size-3 text-slate-600" aria-hidden="true" />
           <span>{OWNER.linkedin.replace(/^https?:\/\/(www\.)?/, "")}</span>
@@ -61,7 +61,7 @@ export default function ResumeHeader() {
           href={OWNER.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
+          className="min-h-6 hover:text-blue-700 hover:underline flex items-center gap-1 font-medium transition-colors"
         >
           <Github className="size-3 text-slate-600" aria-hidden="true" />
           <span>{OWNER.github.replace(/^https?:\/\//, "")}</span>
@@ -72,7 +72,7 @@ export default function ResumeHeader() {
           href="https://durgesh-portfolio.pages.dev"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-blue-600 hover:underline flex items-center gap-1 font-medium transition-colors"
+          className="min-h-6 hover:text-blue-700 hover:underline flex items-center gap-1 font-medium transition-colors"
           aria-label="Durgesh Dutt Sinha Portfolio"
         >
           <Globe className="size-3 text-slate-600" aria-hidden="true" />

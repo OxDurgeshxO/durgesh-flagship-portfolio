@@ -123,9 +123,9 @@ export default async function CaseStudyPage({ params }: Props) {
         >
           <p>{caseStudy.problem}</p>
           <div className={`${card} mt-4 p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
               Target User Personas:
-            </h4>
+            </h3>
             <ul className="space-y-2">
               {caseStudy.targetUsers.map((u, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-body">
@@ -243,9 +243,9 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* 8. Known Limitations & Roadmap */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 my-14">
           <div className={`${card} p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <RefreshCw className="size-3.5 text-[var(--accent-warm)]" /> Known Limitations
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               {caseStudy.limitations.map((l, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -257,9 +257,9 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
 
           <div className={`${card} p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <Compass className="size-3.5 text-primary" /> Future Roadmap
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               {caseStudy.futureRoadmap.map((rm, i) => (
                 <li key={i} className="flex items-start gap-2">

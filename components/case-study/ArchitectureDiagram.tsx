@@ -36,7 +36,7 @@ export default function ArchitectureDiagram({
 
   return (
     <div className="glass rounded-[14px] p-6 md:p-8 border border-border my-8">
-      <div className="flex items-center justify-between gap-4 mb-6 border-b border-border pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6 border-b border-border pb-4">
         <div className="flex items-center gap-3">
           <div
             className="p-2.5 rounded-[10px] border border-border text-primary"
