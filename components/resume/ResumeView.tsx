@@ -4,10 +4,17 @@ import React, { useState } from "react";
 import ResumeHeader from "@/components/resume/ResumeHeader";
 import ResumeSection from "@/components/resume/ResumeSection";
 import ResumeActions, { ResumeTheme } from "@/components/resume/ResumeActions";
-import { EDUCATION, CERTIFICATIONS, EXPERIENCE } from "@/lib/data";
+import { RESUME } from "@/lib/resume";
 
-// Dates come from lib/data.ts so the resume and the portfolio never disagree.
-const periodOf = (company: string) => EXPERIENCE.find((e) => e.company === company)?.period ?? "";
+const smallLink = "inline-flex min-h-6 items-center hover:underline";
+
+const Points = ({ items }: { items: string[] }) => (
+  <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
 
 export default function ResumeView() {
   const [theme, setTheme] = useState<ResumeTheme>("pure-white");
@@ -58,192 +65,68 @@ export default function ResumeView() {
       >
         <ResumeHeader />
 
-        {/* Professional Summary */}
-        <ResumeSection title="Professional Summary">
-          <p className="leading-snug text-xs sm:text-[12px] text-slate-800">
-            Results-driven <strong className="font-semibold text-slate-950">AI/ML Engineer & Full-Stack Developer</strong> with practical experience building and deploying intelligent web applications, computer vision tools, and machine learning pipelines. Creator of open-source projects including real-time multimodal voice assistants, e-commerce customer segmentation systems, and deep learning image classifiers. Proficient in Python, TypeScript, React, Next.js, FastAPI, and TensorFlow/Keras, with a track record of delivering clean architectures from concept to live production.
-          </p>
+        <ResumeSection title="Summary">
+          <p className="leading-snug text-xs sm:text-[12px] text-slate-800">{RESUME.summary}</p>
         </ResumeSection>
 
-        {/* Technical Skills */}
+        <ResumeSection title="Education">
+          {RESUME.education.map((e) => (
+            <div key={e.what} className="text-xs sm:text-[11.5px] leading-tight">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                <h3 className="font-bold text-slate-950">
+                  {e.what} <span className="font-medium text-slate-600">– {e.where}</span>
+                </h3>
+                <span className="font-medium text-slate-700 shrink-0">{e.when}</span>
+              </div>
+              {e.note && <div className="text-[11px] text-slate-600">{e.note}</div>}
+            </div>
+          ))}
+        </ResumeSection>
+
         <ResumeSection title="Technical Skills">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs sm:text-[11.5px] leading-tight">
-            <div>
-              <span className="font-bold text-slate-950">Languages: </span>
-              <span className="text-slate-800">Python, TypeScript, JavaScript, SQL, HTML5, CSS3, C/C++</span>
-            </div>
-            <div>
-              <span className="font-bold text-slate-950">AI & Machine Learning: </span>
-              <span className="text-slate-800">TensorFlow/Keras, Scikit-Learn, Computer Vision (MediaPipe, CNN), Whisper STT, Gemini API, Pandas, NumPy, K-Means, DBSCAN</span>
-            </div>
-            <div>
-              <span className="font-bold text-slate-950">Full-Stack & Backend: </span>
-              <span className="text-slate-800">Next.js, React, FastAPI, Streamlit, WebSockets, Node.js, RESTful APIs, Tailwind CSS</span>
-            </div>
-            <div>
-              <span className="font-bold text-slate-950">Cloud, Database & Tools: </span>
-              <span className="text-slate-800">PostgreSQL (Neon), Drizzle ORM, Docker, Cloudflare Workers &amp; Pages, Git &amp; GitHub, AWS Educate</span>
-            </div>
+          <div className="space-y-0.5 text-xs sm:text-[11.5px] leading-tight">
+            {RESUME.skills.map(([name, list]) => (
+              <p key={name}>
+                <span className="font-bold text-slate-950">{name}: </span>
+                <span className="text-slate-800">{list}</span>
+              </p>
+            ))}
           </div>
         </ResumeSection>
 
-        {/* Featured Engineering Projects */}
-        <ResumeSection title="Featured Projects">
-          <div className="space-y-2">
-            {/* Project 1: J.A.R.V.I.S. */}
-            <div className="project-item avoid-break">
+        <ResumeSection title="Projects">
+          {RESUME.projects.map((p) => (
+            <div key={p.name} className="project-item avoid-break">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  J.A.R.V.I.S. <span className="font-medium text-slate-600">— AI Voice Assistant</span>
-                </h3>
-                <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
-                  <a href="https://github.com/OxDurgeshxO/jarvis-realtime-assistant" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="https://jarvis-assistant.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
+                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">{p.name}</h3>
+                <div className="text-[11px] sm:text-xs text-blue-700 font-medium shrink-0 flex gap-4">
+                  <a href={p.code} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: code on GitHub`} className={smallLink}>GitHub</a>
+                  {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.name}: live demo`} className={smallLink}>Live Demo</a>}
                 </div>
               </div>
               <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> React | TypeScript | Web Speech API | FastAPI | Python | WebSockets | Gemini 3.8 Flash + Live | Cloudflare Workers
+                <span className="font-semibold text-slate-900">Tech:</span> {p.tech}
               </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Built a voice and text assistant in React and TypeScript with browser speech input and spoken replies, plus an optional FastAPI WebSocket backend for local Gemini text chat.</li>
-                <li>Set up GitHub Actions to run pytest on the Python backend and build the React front end; the front end is hosted on Cloudflare Workers.</li>
-              </ul>
+              <Points items={p.points} />
             </div>
-
-            {/* Project 2: RoleRadar */}
-            <div className="project-item avoid-break">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  RoleRadar <span className="font-medium text-slate-600">— Resume to Role Matching</span>
-                </h3>
-                <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
-                  <a href="https://github.com/OxDurgeshxO/RoleRadar" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="https://roleradar.durgeshdsinha.workers.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
-                </div>
-              </div>
-              <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> Next.js | React | TypeScript | Drizzle ORM | PostgreSQL (Neon) | Tailwind CSS | unpdf &amp; mammoth
-              </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Developed full-stack platform parsing candidate resumes (.pdf/.docx) to evaluate alignment against 16 canonical tech role benchmarks.</li>
-                <li>Implemented ATS compatibility scoring, keyword density extraction, and structured recommendations with Drizzle ORM persistence.</li>
-              </ul>
-            </div>
-
-            {/* Project 3: MarketMatch-AI */}
-            <div className="project-item avoid-break">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  MarketMatch-AI <span className="font-medium text-slate-600">— Customer Segmentation & Lookalike Analytics Studio</span>
-                </h3>
-                <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
-                  <a href="https://github.com/OxDurgeshxO/MarketMatch-AI" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="https://marketmatch-ai.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
-                </div>
-              </div>
-              <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> Python 3.11 | Scikit-Learn | Streamlit | Plotly 3D | Pandas & NumPy | Joblib
-              </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Built an end-to-end unsupervised ML pipeline processing 4,000+ retail records using RFM (Recency, Frequency, Monetary) feature extraction.</li>
-                <li>Applied K-Means (K=5) and DBSCAN anomaly detection with log-scaling; built an interactive Streamlit UI with 3D Plotly visual projections.</li>
-              </ul>
-            </div>
-
-            {/* Project 4: Fashion-MNIST CNN */}
-            <div className="project-item avoid-break">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  Fashion-MNIST Classifier <span className="font-medium text-slate-600">— Deep Learning CNN Streamlit App</span>
-                </h3>
-                <div className="text-[11px] sm:text-xs text-blue-600 font-medium space-x-1.5 shrink-0">
-                  <a href="https://github.com/OxDurgeshxO/CNN-STREAMLIT" target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub</a>
-                  <span aria-hidden="true">|</span>
-                  <a href="https://cnn-fashion-classifier.durgeshdsinha.workers.dev/" target="_blank" rel="noopener noreferrer" className="hover:underline">Live Demo</a>
-                </div>
-              </div>
-              <div className="text-[11px] sm:text-[11.5px] text-slate-700 font-medium">
-                <span className="font-semibold text-slate-900">Tech Stack:</span> TensorFlow/Keras | Python | Streamlit | Computer Vision | NumPy
-              </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Trained a custom multi-layer CNN in TensorFlow/Keras on the Fashion-MNIST dataset, achieving 89.3% test accuracy.</li>
-                <li>Deployed the Streamlit app to run fully in the browser (stlite on Cloudflare Workers), letting users upload clothing images and get real-time predictions.</li>
-              </ul>
-            </div>
-          </div>
+          ))}
         </ResumeSection>
 
-        {/* Experience & Fellowships */}
-        <ResumeSection title="Experience & Fellowships">
-          <div className="space-y-1.5">
-            <div className="experience-item avoid-break">
+        <ResumeSection title="Experience">
+          {RESUME.experience.map((e) => (
+            <div key={e.what} className="experience-item avoid-break">
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  AI Program Fellow <span className="font-medium text-slate-600">— UNLOX</span>
-                </h3>
-                <span className="text-[11px] sm:text-xs font-medium text-slate-700 shrink-0">{periodOf("UNLOX®")} | Remote</span>
+                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">{e.what}</h3>
+                <span className="text-[11px] sm:text-xs font-medium text-slate-700 shrink-0">{e.when}</span>
               </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Constructed and tested containerized AI deployment pipelines; evaluated autonomous agent workflows and machine learning models under technical mentorship.</li>
-              </ul>
+              {e.points.length > 0 && <Points items={e.points} />}
             </div>
-
-            <div className="experience-item avoid-break">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  AI Cohort Member <span className="font-medium text-slate-600">— Be10x</span>
-                </h3>
-                <span className="text-[11px] sm:text-xs font-medium text-slate-700 shrink-0">{periodOf("Be10x")} | India</span>
-              </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Built prompt-chaining architectures and full-stack AI concept prototypes, demonstrating practical AI productivity automations.</li>
-              </ul>
-            </div>
-
-            <div className="experience-item avoid-break">
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
-                <h3 className="font-bold text-xs sm:text-[12.5px] text-slate-950">
-                  Web Development Intern <span className="font-medium text-slate-600">— InAmigos Foundation (IAF)</span>
-                </h3>
-                <span className="text-[11px] sm:text-xs font-medium text-slate-600 shrink-0">Remote</span>
-              </div>
-              <ul className="list-disc ml-4 space-y-0.5 text-xs sm:text-[11.5px] text-slate-800 leading-tight mt-0.5">
-                <li>Developed and maintained responsive web pages and components for non-profit social initiatives, ensuring mobile responsiveness and accessibility.</li>
-              </ul>
-            </div>
-          </div>
+          ))}
         </ResumeSection>
 
-        {/* Two-Column Bottom Row: Education & Certifications */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 avoid-break">
-          {/* Education */}
-          <ResumeSection title="Education" className="mb-0">
-            <div className="space-y-1.5">
-              {EDUCATION.map((edu) => (
-                <div key={edu.degree} className="text-xs sm:text-[11.5px] leading-tight">
-                  <h3 className="font-bold text-slate-950">{edu.degree}</h3>
-                  <div className="text-slate-700 font-medium">{edu.institution} | {edu.period}</div>
-                  <div className="text-[11px] text-slate-600">{edu.grade}</div>
-                </div>
-              ))}
-            </div>
-          </ResumeSection>
-
-          {/* Credentials & Certifications */}
-          <ResumeSection title="Certifications & Community" className="mb-0">
-            <ul className="list-disc ml-4 space-y-1 text-xs sm:text-[11.5px] text-slate-800 leading-tight">
-              {CERTIFICATIONS.map((cert) => (
-                <li key={cert.name}>
-                  <strong className="font-semibold text-slate-950">{cert.name}</strong>
-                  <div className="text-[11px] text-slate-600">{cert.issuer}</div>
-                </li>
-              ))}
-            </ul>
-          </ResumeSection>
-        </div>
+        <ResumeSection title="Certifications" className="mb-0">
+          <p className="text-xs sm:text-[11.5px] leading-tight">{RESUME.certifications}</p>
+        </ResumeSection>
       </article>
     </div>
   );

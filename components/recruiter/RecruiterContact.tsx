@@ -37,8 +37,8 @@ export default function RecruiterContact() {
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="mb-2 font-mono text-xs uppercase tracking-[0.18em] text-primary">Get in touch</p>
-          <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">Initiate Interview or Connect Directly</h2>
-          <p className="mt-1.5 text-sm text-muted-foreground">Direct verified contact channels for technical recruiters and engineering leaders.</p>
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">Set up an interview</h2>
+          <p className="mt-1.5 text-sm text-muted-foreground">Email is the fastest way to reach me.</p>
         </div>
         <div className="inline-flex items-center gap-2 self-start rounded-full border border-[var(--accent-lab-border)] bg-[var(--accent-lab-bg)] px-3.5 py-1.5 font-mono text-xs text-[var(--accent-lab)] md:self-auto">
           <Clock aria-hidden className="size-3.5" />
@@ -99,7 +99,7 @@ export default function RecruiterContact() {
           ) : (
             <div>
               <div className={tileLabel}>Direct Phone</div>
-              <div className={tileValue}>Available via Email Request</div>
+              <div className={tileValue}>On request, by email</div>
             </div>
           )}
         </li>

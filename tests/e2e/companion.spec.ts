@@ -62,21 +62,31 @@ test.describe('Robot guide', () => {
     await expect(bubble).toBeHidden({ timeout: 2_000 });
   });
 
-  test('mobile: a lightweight guide opens as a dialog, with no 3D robot', async ({ page, isMobile }) => {
-    test.skip(!isMobile, 'the lightweight guide is for small screens');
+  test('desktop: no greeting when the visitor scrolls before the robot loads', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the 3D robot is desktop-only');
+    await page.addInitScript(() => sessionStorage.removeItem('cyberbot_greeted'));
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2, behavior: 'instant' }));
+
+    const robot = page.getByRole('button', { name: 'Robot guide', exact: true });
+    await expect(robot).toBeVisible({ timeout: 15_000 });
+    await expect(robot).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('mobile: nothing floats over the text, and the menu opens the accessibility panel', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'phones only');
     await page.goto('/');
 
-    const open = page.getByRole('button', { name: 'Open robot guide' });
-    await expect(open).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: 'Robot guide', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+    const entry = page.locator('#mobile-nav-menu').getByRole('button', { name: 'Accessibility' });
+    await expect(entry).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Open robot guide' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Open Accessibility Panel/ })).toBeHidden();
 
-    await open.click();
-    const sheet = page.getByRole('dialog', { name: 'Robot guide' });
-    await expect(sheet).toBeVisible();
-    await expect(sheet.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact');
-
+    await entry.click();
+    const panel = page.getByRole('dialog');
+    await expect(panel).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(sheet).toBeHidden();
-    await expect(open).toBeFocused();
+    await expect(panel).toBeHidden();
   });
 });

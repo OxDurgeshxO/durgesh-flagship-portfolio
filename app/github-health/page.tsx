@@ -7,7 +7,7 @@ import PageBackdrop from '@/components/redesign/PageBackdrop'
 import { PageHeader } from '@/components/redesign/ui'
 
 export const metadata: Metadata = {
-  title: 'GitHub Project Health & Technical Snapshot | Durgesh Dutt Sinha',
+  title: 'Code health | Durgesh Dutt Sinha',
   description:
     'Point-in-time snapshot of public repositories across the Durgesh portfolio ecosystem, recorded ' + GITHUB_HEALTH_SNAPSHOT_DATE + '.',
   alternates: {

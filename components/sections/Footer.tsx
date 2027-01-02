@@ -25,7 +25,7 @@ const PORTFOLIO_LIVE = 'https://durgesh-portfolio.pages.dev'
 export default function Footer() {
   useEffect(() => {
     console.log(
-      "%c CYBER RONIN // NEURAL CORE %c\n%cDurgesh Dutt Sinha - AI/ML Engineer & Full-Stack Architect\nInterested in production architectures or collaborating? Email: durgeshdsinha@gmail.com\nPress Cmd+K for command palette navigation.",
+      "%c DDS PORTFOLIO %c\n%cDurgesh Dutt Sinha - AI/ML engineer, open to internships\nEmail: durgeshdsinha@gmail.com\nPress Cmd+K for command palette navigation.",
       "background: #5eead4; color: #04211b; font-weight: bold; font-size: 13px; padding: 4px 8px; border-radius: 4px;",
       "",
       "color: #5eead4; font-family: monospace; font-size: 11px; font-weight: normal;"
@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:pr-44 min-[1640px]:pr-0 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Link href="/" className="font-mono text-xl font-bold tracking-tight text-ink">DDS</Link>
-          <p className="mt-3 text-body">{OWNER.title}. Building useful AI products and intelligent interfaces from {OWNER.location.split(",")[0]}.</p>
+          <p className="mt-3 text-body">AI/ML engineer and MCA student in {OWNER.location.split(",")[0]}, graduating in 2027.</p>
           <div className="mt-5 flex gap-2">
             {SOCIALS.map(({ href, label, Icon, external }) => (
               <a

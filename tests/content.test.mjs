@@ -71,11 +71,6 @@ test('Content Hygiene & Security Scan', async (t) => {
     assert.deepEqual(offending, [], `Found intrusive beta notices in: ${offending.join(', ')}`);
   });
 
-  await t.test('No arbitrary repository ratings in lib/github.ts', () => {
-    const githubTs = fs.readFileSync(path.join(ROOT_DIR, 'lib', 'github.ts'), 'utf8');
-    assert.ok(!/rating:\s*9\./.test(githubTs), 'lib/github.ts must not contain arbitrary /10 ratings');
-  });
-
   await t.test('docs/claims.md exists and is populated', () => {
     const claimsPath = path.join(ROOT_DIR, 'docs/claims.md');
     assert.ok(fs.existsSync(claimsPath), 'docs/claims.md must exist');

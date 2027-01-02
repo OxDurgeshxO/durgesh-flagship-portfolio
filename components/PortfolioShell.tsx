@@ -39,7 +39,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   const [perfMode, setPerfMode] = useState<PerformanceMode>("immersive");
   const [isDesktop, setIsDesktop] = useState(false);
 
-  // The 3D robot is desktop-only; phones get the lightweight guide and never load WebGL.
+  // The robot guide is for wider screens. On a phone it would sit on top of the text.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 640px)");
     const sync = () => setIsDesktop(mq.matches);
@@ -63,6 +63,19 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("performance-mode-change", handleModeChange);
   }, []);
 
+  // The robot file is 465 KB. Fetch it on the first move, tap or key, or 5 seconds in, so it never competes with the first paint.
+  const [robotReady, setRobotReady] = useState(false);
+  useEffect(() => {
+    const ready = () => setRobotReady(true);
+    const timer = setTimeout(ready, 5000);
+    const events = ["pointermove", "pointerdown", "keydown", "scroll"] as const;
+    events.forEach((name) => window.addEventListener(name, ready, { once: true, passive: true }));
+    return () => {
+      clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, ready));
+    };
+  }, []);
+
   const isLowBandwidth = perfMode === "low-bandwidth";
 
   return (
@@ -70,9 +83,9 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
       {/* Background with zero pointer event interference */}
       <Background />
 
-      {/* Robot guide: 3D on desktop; lightweight on phones, in low-bandwidth mode, or if WebGL fails */}
-      {mounted && (
-        isDesktop && !isLowBandwidth ? (
+      {/* Robot guide: 3D on desktop; lightweight in low-bandwidth mode or if WebGL fails. Phones have the menu instead. */}
+      {mounted && isDesktop && robotReady && (
+        !isLowBandwidth ? (
           <SafeCompanionBoundary fallback={<CompanionLite />}>
             <RoamingCompanion3D />
           </SafeCompanionBoundary>

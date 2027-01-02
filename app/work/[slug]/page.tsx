@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { CASE_STUDIES } from "@/lib/case-studies";
+import { CASE_STUDIES, FLAGSHIP_ORDER } from "@/lib/case-studies";
 import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
 import CaseStudySection from "@/components/case-study/CaseStudySection";
 import ArchitectureDiagram from "@/components/case-study/ArchitectureDiagram";
@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // fitness-platform is an alias of fittrack. Images come from scripts/generate-og-cards.mjs
   const ogImage = `/images/og/${slug === 'fitness-platform' ? 'fittrack' : slug}.png`;
   return {
-    title: `${caseStudy.title} — Deep Engineering Case Study | Durgesh Dutt Sinha`,
+    title: `${caseStudy.title} case study | Durgesh Dutt Sinha`,
     alternates: {
       // Duplicate-content guard: /work/fitness-platform is a byte-identical alias of /work/fittrack
       canonical: slug === 'fitness-platform' ? '/work/fittrack' : `/work/${slug}`,
     },
     description: caseStudy.overview,
     openGraph: {
-      title: `${caseStudy.title} — Engineering Case Study | Durgesh Dutt Sinha`,
+      title: `${caseStudy.title} case study | Durgesh Dutt Sinha`,
       description: caseStudy.overview,
       url: `https://durgesh-portfolio.pages.dev/work/${slug}`,
       siteName: 'Durgesh Dutt Sinha Flagship Portfolio',
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${caseStudy.title} — Technical Case Study`,
+      title: `${caseStudy.title} case study`,
       description: caseStudy.overview,
       images: [ogImage],
     },
@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const caseStudy = CASE_STUDIES[slug];
   if (!caseStudy) notFound();
 
-  const canonicalSlugs = ['roleradar', 'fittrack', 'marketmatch-ai', 'jarvis-realtime-assistant', 'cnn-streamlit'];
+  const canonicalSlugs: string[] = [...FLAGSHIP_ORDER, 'cnn-streamlit'];
   const currentKey = slug === 'fitness-platform' ? 'fittrack' : slug;
   const currentIdx = canonicalSlugs.indexOf(currentKey) >= 0 ? canonicalSlugs.indexOf(currentKey) : 0;
   const prevSlug = canonicalSlugs[(currentIdx - 1 + canonicalSlugs.length) % canonicalSlugs.length];
@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: Props) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "TechArticle",
-            headline: `${caseStudy.title} - Deep Technical Case Study`,
+            headline: `${caseStudy.title} case study`,
             description: caseStudy.overview,
             author: {
               "@type": "Person",
@@ -123,9 +123,9 @@ export default async function CaseStudyPage({ params }: Props) {
         >
           <p>{caseStudy.problem}</p>
           <div className={`${card} mt-4 p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3">
               Target User Personas:
-            </h4>
+            </h3>
             <ul className="space-y-2">
               {caseStudy.targetUsers.map((u, i) => (
                 <li key={i} className="flex items-start gap-2.5 text-xs md:text-sm text-body">
@@ -243,9 +243,9 @@ export default async function CaseStudyPage({ params }: Props) {
         {/* 8. Known Limitations & Roadmap */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 my-14">
           <div className={`${card} p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <RefreshCw className="size-3.5 text-[var(--accent-warm)]" /> Known Limitations
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               {caseStudy.limitations.map((l, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -257,9 +257,9 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
 
           <div className={`${card} p-5`}>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
               <Compass className="size-3.5 text-primary" /> Future Roadmap
-            </h4>
+            </h3>
             <ul className="space-y-2 text-xs text-muted-foreground">
               {caseStudy.futureRoadmap.map((rm, i) => (
                 <li key={i} className="flex items-start gap-2">

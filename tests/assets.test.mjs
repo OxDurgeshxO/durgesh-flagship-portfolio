@@ -64,5 +64,9 @@ test('Required Public Assets Verification', async (t) => {
       assert.equal(png.toString('latin1', 1, 4), 'PNG', `${slug}.png must be a PNG (LinkedIn ignores SVG)`);
       assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2400, 1260], `${slug}.png size`);
     }
+    for (const slug of slugs) {
+      const shot = path.join(ROOT_DIR, 'public/images/projects', `${slug}.webp`);
+      assert.ok(fs.existsSync(shot), `${slug}.webp is missing: add a 960x600 screenshot of the demo`);
+    }
   });
 });

@@ -5,12 +5,12 @@ import PageBackdrop from '@/components/redesign/PageBackdrop'
 import "@/styles/resume.css";
 
 export const metadata: Metadata = {
-  title: "Resume | Durgesh Dutt Sinha — AIML Engineer & Full-Stack Architect",
+  title: "Résumé | Durgesh Dutt Sinha, AI/ML Engineer",
   alternates: {
     canonical: "/resume",
   },
   description:
-    "Official resume of Durgesh Dutt Sinha. MCA in AIML at Sri Balaji University Pune. UNLOX AI Fellow, Autonomous AI systems, computer vision, and modern full-stack.",
+    "Résumé of Durgesh Dutt Sinha, MCA (AI & Machine Learning) student in Pune graduating in 2027, looking for AI/ML internships. Python, PyTorch, scikit-learn, FastAPI, React.",
   openGraph: {
     title: "Resume | Durgesh Dutt Sinha",
     description: "One-page resume with live demo links and a PDF download.",

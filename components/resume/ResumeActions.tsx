@@ -4,7 +4,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import React, { useState } from "react";
 import Link from "next/link";
 import { Download, Printer, Copy, Check, ArrowLeft, Palette } from "lucide-react";
-import { OWNER } from "@/lib/data";
+import { COPY_SUMMARY } from "@/lib/resume";
 import { btnPrimary, focusRing } from "@/components/redesign/ui";
 
 export type ResumeTheme = "pure-white" | "warm-ivory" | "light-gray";
@@ -25,11 +25,7 @@ export default function ResumeActions({
   };
 
   const handleCopySummary = async () => {
-    const text = `${OWNER.name} — ${OWNER.title}
-MCA (AIML) at Sri Balaji University Pune (2025–2027) | UNLOX® AI Fellow | Be10x AI Cohort Member.
-Autonomous AI systems, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
-Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
-    const ok = await copyToClipboard(text);
+    const ok = await copyToClipboard(COPY_SUMMARY);
     if (ok) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -37,7 +33,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
   };
 
   const themes: { id: ResumeTheme; name: string; bgClass: string; desc: string }[] = [
-    { id: "pure-white", name: "Pure White", bgClass: "bg-white border-slate-300", desc: "ATS Gold Standard (Recommended)" },
+    { id: "pure-white", name: "Pure White", bgClass: "bg-white border-slate-300", desc: "Best for printing" },
     { id: "warm-ivory", name: "Warm Ivory", bgClass: "bg-[#FAF9F5] border-stone-300", desc: "Editorial Off-White" },
     { id: "light-gray", name: "Light Gray", bgClass: "bg-[#F8FAFC] border-slate-300", desc: "Modern Minimal" },
   ];
@@ -119,10 +115,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
           className={`${btnPrimary} h-8 px-4 text-xs`}
         >
           <Download className="size-3.5" />
-          <span>Official PDF</span>
-          <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-white/20 border border-white/30">
-            BETA
-          </span>
+          <span>Download PDF</span>
         </a>
       </div>
     </div>

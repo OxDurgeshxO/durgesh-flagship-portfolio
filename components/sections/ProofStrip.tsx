@@ -1,8 +1,7 @@
 import { STATS } from '@/lib/stats';
 import React from 'react'
 import Link from 'next/link'
-import { FolderGit2, Code2, Globe, Github, FileDown, Mail, ArrowUpRight } from 'lucide-react'
-import { OWNER } from '@/lib/data'
+import { FolderGit2, Code2, Globe, GraduationCap, FileDown, Mail, ArrowUpRight } from 'lucide-react'
 import CountUp from '@/components/redesign/CountUp'
 
 interface ProofItem {
@@ -16,39 +15,38 @@ interface ProofItem {
 const PROOF_ITEMS: ProofItem[] = [
   {
     icon: FolderGit2,
-    label: 'Shipped Projects',
-    value: <><CountUp to={STATS.aiProjects} /> AI &amp; OSS Projects</>,
+    label: 'Projects',
+    value: <><CountUp to={STATS.aiProjects} /> AI projects</>,
     href: '#projects',
   },
   {
     icon: Code2,
-    label: 'Main Technologies',
-    value: 'Next.js · TS · Python',
+    label: 'Main tools',
+    value: 'Python · FastAPI · React',
   },
   {
     icon: Globe,
-    label: 'Live Deployments',
-    value: <><CountUp to={STATS.verifiedDeployments} /> Live Sites</>,
+    label: 'Online now',
+    value: <><CountUp to={STATS.verifiedDeployments} /> live sites</>,
     href: '#featured-projects',
   },
   {
-    icon: Github,
-    label: 'GitHub Profile',
-    value: '@OxDurgeshxO',
-    href: OWNER.github,
-    external: true,
+    icon: GraduationCap,
+    label: 'Degree',
+    value: 'MCA (AI & ML), 2027',
+    href: '#education',
   },
   {
     icon: FileDown,
-    label: 'Resume Download',
-    value: 'Verified ATS & PDF',
+    label: 'Résumé',
+    value: 'One page, PDF',
     href: '/resume.pdf',
     external: true,
   },
   {
     icon: Mail,
-    label: 'Contact Method',
-    value: 'Direct Email & Form',
+    label: 'Contact',
+    value: 'Email or form',
     href: '#contact',
   },
 ]
@@ -57,7 +55,7 @@ const cell = 'group flex h-full flex-col gap-1.5 bg-canvas/90 p-4 sm:p-5'
 
 export default function ProofStrip() {
   return (
-    <section id="quick-facts" aria-label="Professional Proof & Quick Signals" className="mx-auto w-full max-w-[83rem] px-4 pb-8 sm:px-6">
+    <section id="quick-facts" aria-label="Quick facts" className="mx-auto w-full max-w-[83rem] px-4 pb-8 sm:px-6">
       {/* One-pixel gaps over the border colour draw the dividing lines. */}
       <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border md:grid-cols-3 lg:grid-cols-6">
         {PROOF_ITEMS.map(({ icon: Icon, label, value, href, external }) => {

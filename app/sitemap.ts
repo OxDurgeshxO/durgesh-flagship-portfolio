@@ -7,7 +7,7 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://durgesh-portfolio.
 
 // Stable content date (repo ground truth: GITHUB_HEALTH_SNAPSHOT_DATE in lib/github-health.ts,
 // docs/performance-evidence.md audit date). Fixed so lastmod does not churn on every rebuild.
-const CONTENT_LAST_MODIFIED = '2026-09-21'
+const CONTENT_LAST_MODIFIED = '2027-01-02'
 
 // /work/fitness-platform is a byte-identical alias of /work/fittrack and is excluded from the
 // sitemap; its canonical points at /work/fittrack (see app/work/[slug]/page.tsx).

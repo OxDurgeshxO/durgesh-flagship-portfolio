@@ -1,19 +1,19 @@
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, Github, ArrowRight, Trophy, Eye, ShoppingBag } from "lucide-react";
+import { ExternalLink, Github, ArrowRight, TrendingUp, Mic, Search } from "lucide-react";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { card, focusRing, iconBtn, Reveal, SectionHeading } from "@/components/redesign/ui";
 
-const MORE = ["jarvis-realtime-assistant", "fittrack"].map((slug) => {
+const MORE = ["marketmatch-ai", "cnn-streamlit"].map((slug) => {
   const c = CASE_STUDIES[slug];
   return { href: `/work/${slug}`, title: c.title, sub: `${c.badge} • ${c.tagline}` };
 });
 
 export default function RecruiterProjects() {
   const projects = [
-    { ...CASE_STUDIES.roleradar, icon: Trophy },
-    { ...CASE_STUDIES["cnn-streamlit"], icon: Eye },
-    { ...CASE_STUDIES["marketmatch-ai"], icon: ShoppingBag },
+    { ...CASE_STUDIES["bank-churn"], icon: TrendingUp },
+    { ...CASE_STUDIES["jarvis-realtime-assistant"], icon: Mic },
+    { ...CASE_STUDIES.roleradar, icon: Search },
   ];
 
   return (
@@ -21,8 +21,8 @@ export default function RecruiterProjects() {
       <SectionHeading
         id="recruiter-projects"
         kicker="Selected work"
-        title="Top 3 Flagship Engineering Showcases"
-        sub="Selected platforms with full architecture specs, tradeoffs and limitations"
+        title="Three projects to start with"
+        sub="Each case study says how it was built, what was measured and where it falls short"
       />
 
       <div className="space-y-5">

@@ -13,7 +13,7 @@ export const card =
 export const pageWidth = 'mx-auto w-full max-w-[83rem] px-4 sm:px-6'
 
 /** Width and spacing of one home page section. */
-export const homeSection = `${pageWidth} py-20 md:py-28`
+export const homeSection = `${pageWidth} py-14 md:py-28`
 
 /** Small accent label above a title. */
 export const eyebrow = 'inline-flex items-center gap-2 font-mono text-xs tracking-wider text-primary'

@@ -71,11 +71,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://durgesh-portfolio.
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Durgesh Dutt Sinha | AI/ML Engineer & Intelligent Systems Developer',
+  title: 'Durgesh Dutt Sinha | AI/ML Engineer, Pune',
   alternates: {
     canonical: '/',
   },
-  description: 'AI/ML Engineer building useful AI products, ML pipelines, and intelligent interfaces. Explore 5 flagship platforms, architecture deep dives, and production deployments.',
+  description: 'Portfolio of Durgesh Dutt Sinha, an MCA (AI & Machine Learning) student in Pune looking for an AI/ML internship. Projects you can open and try, with results and limits.',
   keywords: [
     'AI/ML engineer portfolio',
     'Full-stack AI developer',
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Durgesh Dutt Sinha | AI/ML Engineer & Developer',
-    description: 'I design and ship AI applications, ML systems, and high-performance web experiences. View 5 flagship platforms and verified architecture case studies.',
+    description: 'MCA (AI & Machine Learning) student in Pune, graduating in 2027. Machine learning and LLM projects you can open and try, each with its results and limits.',
     url: SITE_URL,
     siteName: 'Durgesh Dutt Sinha Portfolio',
     images: [
@@ -112,7 +112,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Durgesh Dutt Sinha | AI/ML Engineer & Developer',
-    description: 'I design and ship AI applications, ML systems, and high-performance web experiences. View 5 flagship platforms and verified architecture case studies.',
+    description: 'MCA (AI & Machine Learning) student in Pune, graduating in 2027. Machine learning and LLM projects you can open and try, each with its results and limits.',
     images: ['/og-image.png'],
   },
 }
@@ -125,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
         name: 'Durgesh Dutt Sinha',
-        jobTitle: 'AIML Engineer & Full-Stack Developer',
+        jobTitle: 'AI/ML Engineer',
         url: SITE_URL,
         image: `${SITE_URL}/og-image.png`,
         sameAs: [

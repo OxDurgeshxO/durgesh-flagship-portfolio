@@ -5,7 +5,22 @@ export type { ArtKind }
 export function drawProjectArt(g: CanvasRenderingContext2D, kind: ArtKind, accent: string) {
   const ink = 'rgba(242,245,247,0.9)', dim = 'rgba(242,245,247,0.28)'
   g.save(); g.lineCap = 'round'; g.lineJoin = 'round'
-  if (kind === 'match') {
+  if (kind === 'roc') {
+    // A ROC curve whose area is exactly the model's 0.870, above the coin-toss diagonal
+    const x0 = 300, y0 = 410, w = 424, h = 340, k = (1 - 0.87) / 0.87
+    const at = (x: number): [number, number] => [x0 + x * w, y0 - x ** k * h]
+    g.beginPath(); g.moveTo(x0, y0)
+    for (let i = 0; i <= 120; i++) g.lineTo(...at((i / 120) ** 3))
+    g.lineTo(x0 + w, y0); g.closePath()
+    const fill = g.createLinearGradient(0, y0 - h, 0, y0)
+    fill.addColorStop(0, 'rgba(242,245,247,0.24)'); fill.addColorStop(1, 'rgba(242,245,247,0.03)')
+    g.fillStyle = fill; g.fill()
+    g.strokeStyle = dim; g.lineWidth = 3; g.setLineDash([10, 12]); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + w, y0 - h); g.stroke(); g.setLineDash([])
+    g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); g.moveTo(x0, y0 - h); g.lineTo(x0, y0); g.lineTo(x0 + w, y0); g.stroke()
+    g.strokeStyle = accent; g.lineWidth = 9; g.beginPath(); g.moveTo(x0, y0)
+    for (let i = 1; i <= 120; i++) g.lineTo(...at((i / 120) ** 3))
+    g.stroke()
+  } else if (kind === 'match') {
     // Skills a role asks for (outline) and the ones a résumé has (filled)
     const have = [0.92, 0.55, 0.8, 0.3, 0.68]
     have.forEach((v, i) => {

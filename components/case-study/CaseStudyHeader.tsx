@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ExternalLink, Github, Calendar, UserCheck, Clock, Briefcase } from "lucide-react";
 import { CaseStudy } from "@/lib/case-studies";
-import ProjectArt from "@/components/redesign/ProjectArt";
+import ProjectShot from "@/components/redesign/ProjectShot";
 import { btnGhost, btnOutline, chip, btnPrimary, eyebrow, PulseDot } from "@/components/redesign/ui";
 
 interface Props {
@@ -24,11 +24,11 @@ export default function CaseStudyHeader({ caseStudy }: Props) {
       <motion.nav {...rise(0)} aria-label="Case study navigation" className="mb-8 flex items-center justify-between gap-4">
         <Link href="/#projects" className={`${btnGhost} group -ml-3 font-mono text-xs`}>
           <ArrowLeft aria-hidden className="size-3.5 transition-transform group-hover:-translate-x-1" />
-          Back to Featured Projects
+          All projects
         </Link>
         <Link href="/recruiter" className={`${btnGhost} font-mono text-xs`}>
           <Briefcase aria-hidden className="size-3.5 text-primary" />
-          Recruiter Mode
+          For recruiters
         </Link>
       </motion.nav>
 
@@ -68,20 +68,18 @@ export default function CaseStudyHeader({ caseStudy }: Props) {
         {caseStudy.demoUrl && (
           <a href={caseStudy.demoUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
             <ExternalLink aria-hidden className="size-4" />
-            Launch Live Production App
+            Open the live demo
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         )}
         <a href={caseStudy.githubUrl} target="_blank" rel="noopener noreferrer" className={btnOutline}>
           <Github aria-hidden className="size-4 text-primary" />
-          View Source Repository
+          Read the code
           <span className="sr-only">(opens in a new tab)</span>
         </a>
       </motion.div>
 
-      <div className="mt-10 rounded-[14px] border border-border bg-card p-3 sm:p-5">
-        <ProjectArt kind={caseStudy.card.art} className="mx-auto max-w-2xl" />
-      </div>
+      <ProjectShot slug={caseStudy.slug} title={caseStudy.title} eager className="mt-10" />
     </header>
   );
 }

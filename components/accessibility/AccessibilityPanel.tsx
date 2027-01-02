@@ -153,11 +153,11 @@ export function AccessibilityPanel() {
 
   return (
     <>
-      {/* Floating Trigger Button */}
+      {/* Floating button. On phones it would cover text, so the menu opens this panel instead. */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-5 left-5 z-40 p-2.5 rounded-full glass border border-primary/40 bg-popover/90 text-primary hover:text-ink hover:border-primary transition-colors shadow-lg shadow-black/20 cursor-pointer"
+        className="max-sm:hidden fixed bottom-5 left-5 z-40 p-2.5 rounded-full glass border border-primary/40 bg-popover/90 text-primary hover:text-ink hover:border-primary transition-colors shadow-lg shadow-black/20 cursor-pointer"
         aria-label="Open Accessibility Panel (Alt + A)"
         title="Accessibility & Contrast Settings (Alt + A)"
       >
@@ -182,6 +182,8 @@ export function AccessibilityPanel() {
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              ref={panelRef}
+              onKeyDown={handleKeyDownTrap}
               role="dialog"
               aria-modal="true"
               aria-label="Accessibility & Display Preferences"

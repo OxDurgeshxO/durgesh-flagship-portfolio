@@ -12,7 +12,7 @@ export interface TechnicalTradeoff {
 }
 
 /** Drawing on the project's card: see components/world/art.ts */
-export type ArtKind = 'match' | 'voice' | 'cluster' | 'pixels' | 'joint';
+export type ArtKind = 'roc' | 'match' | 'voice' | 'cluster' | 'pixels' | 'joint';
 
 export interface CaseStudy {
   slug: string;
@@ -48,6 +48,98 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
+  'bank-churn': {
+    slug: 'bank-churn',
+    card: { title: 'Bank Churn Studio', fact: '0.870 ROC-AUC on 2,000 test customers', art: 'roc' },
+    contribution: 'Trained and compared five models on the same split, saved the chosen one with its preprocessing as one pipeline, and built the Streamlit app with a reason for every score and a campaign simulator.',
+    title: 'Bank Churn Studio',
+    tagline: 'Churn Prediction with a Reason for Every Score',
+    category: 'Machine Learning',
+    badge: 'Live Demo',
+    role: 'Solo Developer',
+    timeline: 'August 2026 – Present',
+    githubUrl: 'https://github.com/OxDurgeshxO/bank-churn-prediction-studio',
+    demoUrl: 'https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/',
+    accent: '#34d399',
+    overview:
+      'Estimates which bank customers may leave, shows what pushed each score up or down, and tests what a retention campaign could return. A learning project on a public dataset of 10,000 customers.',
+    problem:
+      'A bank can offer a customer a reason to stay, but only if it knows who is likely to leave. A score alone is hard to act on, so the person using it also needs to see why it is high.',
+    targetUsers: [
+      'Retention teams who need a reason next to every score',
+      'Students who want to see five models compared fairly on the same data',
+    ],
+    metrics: [
+      { label: 'Test ROC-AUC', value: '0.870', detail: 'Gradient Boosting, on 2,000 customers it never saw' },
+      { label: 'Accuracy', value: '87.05%', detail: 'Guessing that nobody leaves scores 79.65%' },
+      { label: 'Cross-validation', value: '0.862', detail: 'Average ROC-AUC over five folds' },
+      { label: 'Models compared', value: '5', detail: 'Same split and same preprocessing for each' },
+    ],
+    technologies: [
+      { name: 'Python', category: 'Language' },
+      { name: 'scikit-learn', category: 'Machine Learning' },
+      { name: 'XGBoost', category: 'Machine Learning' },
+      { name: 'SMOTE', category: 'Class Balancing, Compared' },
+      { name: 'SHAP', category: 'Explanations' },
+      { name: 'Streamlit', category: 'Web App' },
+      { name: 'GitHub Actions', category: 'CI' },
+    ],
+    architecture: {
+      summary:
+        'One training script compares five models and saves the chosen one together with its preprocessing. The Streamlit app loads that single file, scores a customer and explains the score.',
+      nodes: [
+        { name: 'Preprocessing', type: 'engine', description: 'Scales the numbers and one-hot encodes country and gender.' },
+        { name: 'Model comparison', type: 'engine', description: 'Gradient Boosting, XGBoost, two Random Forests and logistic regression, with five-fold cross-validation.' },
+        { name: 'Saved pipeline', type: 'storage', description: 'The chosen model and its preprocessing in one file, so the app cannot prepare data differently.' },
+        { name: 'SHAP explainer', type: 'engine', description: 'Charts the eight details that moved this score the most.' },
+        { name: 'Streamlit app', type: 'client', description: 'Single customer score, campaign simulator, data charts and results by group.' },
+      ],
+      dataFlowSteps: [
+        'The data is split once: 8,000 customers to train on and 2,000 to test on, with the same share of leavers in both.',
+        'Five models are trained and compared with five-fold cross-validation.',
+        'The chosen model and its preprocessing are saved together as one pipeline.',
+        'The app loads that pipeline, scores a customer and explains the score.',
+      ],
+      diagramAscii: '[10,000 customers] -> [Train 8,000 / Test 2,000] -> [Five models] -> [Saved pipeline] -> [App: score + SHAP reasons]',
+    },
+    tradeoffs: [
+      {
+        decision: 'Where to cut the score',
+        chosen: 'Flag a customer at 0.27 risk or more',
+        alternative: 'The default cut-off of 0.5',
+        rationale: 'It gave the best balance of precision and recall on held-out training data. The test customers were not used to choose it.',
+      },
+      {
+        decision: 'How to explain a score',
+        chosen: 'SHAP values for each customer',
+        alternative: 'One importance chart for the whole model',
+        rationale: 'Two customers with the same score can have different reasons for it.',
+      },
+    ],
+    failureHandling: [
+      'The campaign simulator counts only customers who were really going to leave, using the precision measured on the test set.',
+      'The demo sleeps when nobody uses it. A button on its page wakes it, which can take a minute.',
+    ],
+    securityPrivacy: [
+      'The data is a public practice dataset, not customers of a real bank.',
+      'The project is for learning and not for real decisions about people.',
+    ],
+    resultsAndImpact: [
+      '0.870 ROC-AUC and 87.05% accuracy on 2,000 test customers.',
+      'At the 0.27 cut-off it finds 68% of the customers who left, and 59% of the customers it flags did leave.',
+      'Gradient Boosting and XGBoost are level: the gap between them is smaller than the spread between folds.',
+    ],
+    limitations: [
+      'It wrongly flags women nearly twice as often as men, and finds only 1 in 5 leavers under 35.',
+      'The model was first picked for its test score, so 0.870 may be slightly optimistic.',
+      'Campaign cost, customer value and success rate are assumptions the user sets.',
+    ],
+    futureRoadmap: [
+      'Pick the model by cross-validation alone, then test it once.',
+      'Try a separate cut-off for each age group and compare the errors.',
+    ],
+  },
+
   roleradar: {
     slug: 'roleradar',
     card: { title: 'RoleRadar', fact: 'Résumé against 16 tech roles', art: 'match' },
@@ -168,7 +260,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'fittrack',
     card: { title: 'FitTrack', fact: 'Rep counting from joint angles', art: 'joint' },
     contribution: 'Built the web demo and the rep counting library, including the joint angle math and the state machine that counts a rep.',
-    title: 'FitTrack Fitness App',
+    title: 'FitTrack',
     tagline: 'Web Demo and a Tested Rep Counting Library',
     category: 'Full Stack & Fitness',
     badge: 'Prototype',
@@ -249,7 +341,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   'marketmatch-ai': {
     slug: 'marketmatch-ai',
     card: { title: 'MarketMatch-AI', fact: '4,000 synthetic customers, grouped', art: 'cluster' },
-    contribution: "Designed the RFM feature extraction pipeline, K-Means and DBSCAN clustering models in Python, PCA 2D/3D projection, and interactive Streamlit UI.",
+    contribution: 'Built the recency, frequency and spend features, the K-Means segments, the lookalike search and the Streamlit app.',
     title: 'MarketMatch-AI',
     tagline: 'Customer Segmentation and Lookalike Search on Synthetic Data',
     category: 'Applied AI & Customer Intelligence',
@@ -260,19 +352,18 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     demoUrl: 'https://marketmatch-ai.durgeshdsinha.workers.dev/',
     accent: '#f43f5e',
     overview:
-      'A customer segmentation app that groups 4,000 synthetic customer records by recency, frequency and spend, using K-Means (K=5), Gaussian Mixture Models (GMM) and DBSCAN.',
+      'Groups 4,000 synthetic customers by how recently, how often and how much they buy, then finds more customers like the best ones. Five segments, and 96% of customers land in the group they were generated from.',
     problem:
-      'Retail organizations frequently execute uniform marketing campaigns that burn capital on inactive customers while failing to nurture high-spending VIPs. High-dimensional transaction logs contain non-linear spend distributions and extreme outliers that distort traditional segmentation.',
+      'Sending every customer the same offer wastes money on some and ignores others. Spending is also very uneven, and a few big spenders can pull every group out of shape.',
     targetUsers: [
-      'E-Commerce Growth Marketing Managers allocating campaign spend across Meta and Google Ads',
-      'Retention Leads designing automated win-back and loyalty VIP discount campaigns',
-      'Data Analysts modeling customer lifetime value (CLV) and churn probabilities',
+      'Marketing teams deciding who should get which offer',
+      'Students learning how clustering results can be checked',
     ],
     metrics: [
       { label: 'Customer Cohort', value: '4,000 Records', detail: 'Synthetic data created for this project' },
-      { label: 'Cluster Quality', value: '0.507 Silhouette', detail: 'K-Means at K=5, on the synthetic data' },
+      { label: 'Match to True Groups', value: '96.0%', detail: 'Adjusted Rand index 0.90, on the synthetic data' },
       { label: 'Audience Export', value: '1-Click CSV', detail: 'Download the labelled customers' },
-      { label: 'Methods', value: '3 Algorithms', detail: 'K-Means, GMM and DBSCAN' },
+      { label: 'Silhouette', value: '0.507', detail: 'At K=5. K=3 scores higher: 0.550' },
     ],
     technologies: [
       { name: 'Python 3.11', category: 'Language' },
@@ -284,12 +375,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     architecture: {
       summary:
-        'An end-to-end unsupervised pipeline combining log-normal transformation, multi-algorithm clustering (K-Means, GMM, DBSCAN), and a nearest-neighbor lookalike recommendation engine with 3D interactive Plotly visualization.',
+        'K-Means makes the segments. A Gaussian mixture model shows how sure it is about its own groups, DBSCAN flags odd records, and a nearest neighbour search finds lookalikes.',
       nodes: [
         { name: 'RFM Feature Transformer', type: 'engine', description: 'Computes Recency, Frequency, and Monetary metrics with log1p scaling.' },
         { name: 'K-Means Clusterer (K=5)', type: 'engine', description: 'Segments users into Champions, Regulars, Potential, At-Risk, and Lost.' },
         { name: 'Gaussian Mixture Model', type: 'engine', description: 'Outputs soft probabilistic membership confidence percentages.' },
-        { name: 'DBSCAN Anomaly Detector', type: 'engine', description: 'Flags spending whales and fraud anomalies in spatial density space.' },
+        { name: 'DBSCAN Odd Records Check', type: 'engine', description: 'Flags customers with few similar neighbours: 5 of 4,000 at the default settings. Useful for spotting odd records, not big spenders.' },
         { name: 'k-NN Lookalike Engine', type: 'service', description: 'Calculates cosine similarity to match new leads to top cohorts.' },
       ],
       dataFlowSteps: [
@@ -297,7 +388,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         'Recency, frequency and monetary value describe each customer.',
         'Log1p scaling and StandardScaler normalize skewed monetary distributions.',
         'K-Means (K=5) groups customers into 5 personas.',
-        'GMM computes soft cluster assignment probabilities; DBSCAN separates high-value outliers.',
+        'GMM gives each customer a confidence score, and DBSCAN flags odd records to look at.',
         'Interactive Streamlit studio renders 3D Plotly visual coordinates and ROI marketing simulators.',
       ],
       diagramAscii: `
@@ -308,7 +399,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
                                    │
               ┌────────────────────┼────────────────────┐
               ▼                    ▼                    ▼
-     [K-Means Clusterer]     [GMM Soft Prob]     [DBSCAN Anomalies]
+     [K-Means Clusterer]     [GMM Soft Prob]     [DBSCAN Odd Recs]
               │                    │                    │
               └────────────────────┬────────────────────┘
                                    ▼
@@ -327,11 +418,11 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
           'E-Commerce monetary spend follows a heavy power-law distribution. Standardizing raw data without log transformation compresses 95% of customers into an overlapping cluster due to extreme high spenders. Log scaling creates a Gaussian distribution ideal for distance-based clustering.',
       },
       {
-        decision: 'K-Means + GMM Hybrid vs Single Clustering Model',
-        chosen: 'Dual Unsupervised Model Suite',
-        alternative: 'K-Means Only',
+        decision: 'Five segments vs three',
+        chosen: 'K=5, picked by hand',
+        alternative: 'K=3, which has the best silhouette score',
         rationale:
-          'K-Means assigns hard boundaries, which can misclassify borderline users. GMM delivers soft probability percentages (e.g. 70% Champion, 30% Loyal Regular), enabling precise budget weighting for ad campaigns.',
+          'Five groups match five different marketing actions. K=3 scores higher on silhouette (0.550 against 0.507), but it merges groups that need different offers.',
       },
     ],
     failureHandling: [
@@ -342,12 +433,12 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'The hosted demo runs in the browser with stlite.',
     ],
     resultsAndImpact: [
-      'Five readable customer personas, with a silhouette score of 0.507.',
+      'Five readable segments. 96.0% of customers land in the group they were generated from.',
       'CSV export of the results.',
     ],
     limitations: [
       'Results come from synthetic data and have not been tested on real customers.',
-      'Does not incorporate qualitative customer review sentiment.',
+      'The data was built from five groups, so expect weaker results on real customers.',
     ],
     futureRoadmap: [
       'Transformer-based sequential transaction modeling (Next-Basket Prediction).',
@@ -359,7 +450,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     slug: 'jarvis-realtime-assistant',
     card: { title: 'J.A.R.V.I.S.', fact: 'Voice assistant in the browser', art: 'voice' },
     contribution: "Built the React cockpit, voice input and spoken replies in the browser, a Cloudflare token proxy for owner-only Gemini Live voice, and a FastAPI WebSocket backend for local Gemini text chat.",
-    title: 'jarvis-realtime-assistant',
+    title: 'J.A.R.V.I.S.',
     tagline: 'Browser Voice Assistant with a Sci-Fi Cockpit',
     category: 'Browser Voice AI',
     badge: 'Voice Assistant',
@@ -369,7 +460,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
     demoUrl: 'https://jarvis-assistant.durgeshdsinha.workers.dev/',
     accent: '#38bdf8',
     overview:
-      'A voice and text assistant with a sci-fi cockpit. Speech recognition and spoken replies run through the browser. It answers simple commands itself, looks up facts on Wikipedia and sends open questions to a public AI text service. An optional FastAPI backend adds Gemini text chat for local use.',
+      'A voice and text assistant with a sci-fi cockpit. Speech recognition and spoken replies run through the browser. It answers simple commands itself, looks up facts on Wikipedia and sends open questions to a public AI text service. My own voice mode streams live audio to Gemini Live; visitors get the browser version.',
     problem:
       'Talking to an AI model by voice needs speech recognition, a language model and speech synthesis working as one conversation.',
     targetUsers: [
@@ -447,9 +538,9 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   'cnn-streamlit': {
     slug: 'cnn-streamlit',
-    card: { title: 'CNN classifier', fact: '89.3% test accuracy, Fashion-MNIST', art: 'pixels' },
+    card: { title: 'Fashion classifier', fact: '89.3% test accuracy, Fashion-MNIST', art: 'pixels' },
     contribution: "Trained a custom TensorFlow/Keras CNN on Fashion-MNIST, exported the weights to NumPy, and built a Streamlit app that runs the forward pass in the browser.",
-    title: 'CNN-STREAMLIT',
+    title: 'Fashion Image Classifier',
     tagline: 'Fashion-MNIST Image Classifier with 89.3% Test Accuracy',
     category: 'Computer Vision & Deep Learning',
     badge: 'TensorFlow/Keras Vision',
@@ -489,10 +580,10 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         { name: 'Conv Block 1', type: 'engine', description: 'Conv2D (1->32 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
         { name: 'Conv Block 2', type: 'engine', description: 'Conv2D (32->64 channels, 3x3 kernel) + ReLU + MaxPool(2x2).' },
         { name: 'Dense Classifier', type: 'engine', description: 'Flatten (1600) + Dense(64, ReLU) + Dense(10, softmax).' },
-        { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser; users upload a clothing photo or pick a sample image for live predictions.' },
+        { name: 'Streamlit UI (stlite)', type: 'client', description: 'Runs in the browser. Pick a sample image for a prediction; uploading your own photo is experimental.' },
       ],
       dataFlowSteps: [
-        'User uploads a clothing photo or picks one of the bundled sample images.',
+        'The visitor picks a bundled sample image. Photo upload is there too, but experimental.',
         'Image preprocessor converts input to 28x28 grayscale, inverts colors if needed, and scales pixels to [0, 1].',
         'The 28x28 array is passed through a NumPy re-implementation of the trained Keras forward pass (weights from model_weights.npz).',
         'Conv2D layers extract hierarchical edges, textures, and apparel shape contours.',
@@ -527,7 +618,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
       'Interactive UI enabling real-time testing of custom user images.',
     ],
     limitations: [
-      'Input images must be cropped closely to the garment to match Fashion-MNIST distribution.',
+      'It has only seen Fashion-MNIST pictures, so it often misreads real photos, sometimes with high confidence. The 89.3% does not apply to photos.',
       'Low 28x28 resolution limits classification of complex layered outfits.',
     ],
     futureRoadmap: [
@@ -538,7 +629,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 };
 
 /** Display order of the flagship projects: 3D tour and project rows. */
-export const FLAGSHIP_ORDER = ['roleradar', 'jarvis-realtime-assistant', 'marketmatch-ai', 'cnn-streamlit', 'fittrack'] as const;
+// The 3D tour has room for five. The image classifier keeps its page, demo and search entry.
+export const FLAGSHIP_ORDER = ['bank-churn', 'jarvis-realtime-assistant', 'marketmatch-ai', 'roleradar', 'fittrack'] as const;
 
 /** Every project once. Cards, search, the recruiter page and structured data read this. */
 export const PROJECTS: CaseStudy[] = Object.values(CASE_STUDIES);
