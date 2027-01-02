@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="%MODE%">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -981,6 +981,8 @@
       0%, 100% { border-color: #ef4444; }
       50% { border-color: rgba(239, 68, 68, 0.2); }
     }
+    /* The portfolio's security headers block scripts from text and the microphone, so these can't work there. */
+    [data-mode="portfolio"] :is(#btn-open-ide, #code-ide-modal, #btn-voice-chat) { display: none !important; }
   </style>
 </head>
 <body>

@@ -6,7 +6,7 @@ import PageBackdrop from '@/components/redesign/PageBackdrop'
 import { card, btnPrimary, PageHeader, Reveal } from '@/components/redesign/ui'
 
 export const metadata: Metadata = {
-  title: 'Privacy Center & Data Policy | Durgesh Dutt Sinha',
+  title: 'Privacy | Durgesh Dutt Sinha',
   alternates: {
     canonical: '/privacy',
   },

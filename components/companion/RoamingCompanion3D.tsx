@@ -109,7 +109,9 @@ export default function RoamingCompanion3D() {
     const closeGreeting = () => {
       if (!pinned.current) setBubbleOpen(false)
     }
-    if (!sessionStorage.getItem(GREETED_KEY) && localStorage.getItem(HIDDEN_KEY) !== 'true') {
+    // The robot can load after the visitor has scrolled on. Then the greeting would open over the content, so skip it.
+    const atTop = window.scrollY < window.innerHeight / 2
+    if (atTop && !sessionStorage.getItem(GREETED_KEY) && localStorage.getItem(HIDDEN_KEY) !== 'true') {
       sessionStorage.setItem(GREETED_KEY, '1')
       setMessage(greeting())
       setBubbleOpen(true)

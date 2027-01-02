@@ -32,6 +32,7 @@ import { useRouter } from "next/navigation";
 import { copyToClipboard } from "@/lib/clipboard";
 import { OWNER } from "@/lib/data";
 import { PROJECTS } from "@/lib/case-studies";
+import { COPY_SUMMARY } from "@/lib/resume";
 import { trackEvent } from "@/lib/analytics";
 import { saveExperienceMode } from "@/lib/experience-mode";
 import { getSavedPerformanceMode, savePerformanceMode, PerformanceMode } from "@/lib/performance";
@@ -152,8 +153,8 @@ export default function CommandPalette() {
       {
         id: "download-pdf",
         category: "Quick Actions",
-        title: "Download Official Verified PDF Resume",
-        subtitle: "Verified PDF document with ATS-optimised formatting",
+        title: "Download résumé (PDF)",
+        subtitle: "One page, easy to read and print",
         icon: Download,
         shortcut: "PDF",
         aliases: ["download", "pdf", "download resume", "cv pdf"],
@@ -186,11 +187,7 @@ export default function CommandPalette() {
         shortcut: "COPY",
         aliases: ["copy", "summary", "candidate", "candidate summary", "bio"],
         perform: async () => {
-          const text = `${OWNER.name} - ${OWNER.title}
-MCA (AIML) at Sri Balaji University Pune (2025-2027) | UNLOX® AI Fellow | Be10x AI Cohort Member.
-Autonomous AI systems, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
-Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
-          await copyToClipboard(text);
+          await copyToClipboard(COPY_SUMMARY);
           triggerToast("✓ Candidate summary copied to clipboard!");
         },
       },
@@ -394,8 +391,8 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
       {
         id: "nav-github",
         category: "Navigation",
-        title: "Curated GitHub Repositories",
-        subtitle: "Jump to Top 5 GitHub Showcases",
+        title: "More projects",
+        subtitle: "Other projects and all code on GitHub",
         icon: Cpu,
         shortcut: "#github",
         aliases: ["repositories", "repos", "github section"],
@@ -411,7 +408,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
       {
         id: "nav-education",
         category: "Navigation",
-        title: "Academic Pedigree & Credentials",
+        title: "Education and certifications",
         subtitle: "MCA AIML at Sri Balaji University & AWS Credentials",
         icon: GraduationCap,
         shortcut: "#education",
@@ -696,7 +693,7 @@ Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
                 <span>↵ Select</span>
               </div>
               <div className="flex items-center gap-1.5 text-primary">
-                <span>Neo-Tokyo HUD</span>
+                <span>Quick search</span>
                 <span>•</span>
                 <span>DDS Portfolio</span>
               </div>

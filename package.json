@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "scripts": {
-    "build:skillverse": "npm --prefix apps/skillverse install && npm --prefix apps/skillverse run build -- --outDir ../../public/skillverse --emptyOutDir",
+    "build:skillverse": "npm --prefix apps/skillverse install && npm --prefix apps/skillverse run build -- --mode portfolio --outDir ../../public/skillverse --emptyOutDir",
     "dev": "next dev",
     "build": "next build",
     "start": "npx serve@14 out -l 3000",

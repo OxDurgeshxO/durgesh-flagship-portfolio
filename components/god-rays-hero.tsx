@@ -63,9 +63,9 @@ function GodRaysHero({
         <span className="border border-white/20 bg-white/5 px-3 py-1 font-mono text-[11px] tracking-widest text-white/80 uppercase backdrop-blur">
           {eyebrow}
         </span>
-        <h1 className="font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
+        <h3 className="font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl">
           {title}
-        </h1>
+        </h3>
         <p className="max-w-lg text-base text-pretty text-white/70 sm:text-lg">
           {description}
         </p>

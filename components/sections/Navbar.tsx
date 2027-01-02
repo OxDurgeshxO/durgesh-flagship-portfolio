@@ -1,16 +1,17 @@
 "use client"
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { OWNER } from '@/lib/data'
-import { Activity, ArrowUpRight, Briefcase, FileText, FlaskConical, Menu, Search, X } from 'lucide-react'
+import { Accessibility, Activity, ArrowUpRight, Briefcase, FileText, FlaskConical, Menu, Search, X } from 'lucide-react'
 import ThemeControl from '@/components/ThemeControl'
 import { focusRing, iconBtn } from '@/components/redesign/styles'
 
 const NAV_LINKS = ['Projects', 'About', 'Experience', 'Education', 'Contact']
 const PAGE_LINKS = [
   { href: '/lab', label: 'AI Lab', title: 'Interactive AI Engineering Lab', Icon: FlaskConical },
-  { href: '/recruiter', label: 'Recruiter Mode', title: 'Recruiter Fast-Track', Icon: Briefcase },
-  { href: '/resume', label: 'Resume', title: 'ATS Resume', Icon: FileText },
+  { href: '/recruiter', label: 'For recruiters', title: 'One page for recruiters', Icon: Briefcase },
+  { href: '/resume', label: 'Résumé', title: 'Résumé', Icon: FileText },
 ]
 const barLink = `rounded-lg px-2.5 py-1.5 text-sm transition-colors ${focusRing}`
 const menuLink = `flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-body ${focusRing}`
@@ -18,6 +19,10 @@ const menuLink = `flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-bo
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  // The accessibility panel is part of the home page shell, so only the home page menu offers it.
+  const isHome = usePathname() === '/'
+  const barRef = useRef<HTMLDivElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,19 +52,33 @@ export default function Navbar() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpen(false)
+        menuButton.current?.focus()
       }
     }
+    const handleOutside = (e: PointerEvent) => {
+      if (!barRef.current?.contains(e.target as Node)) setOpen(false)
+    }
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handleOutside)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handleOutside)
+    }
   }, [open])
 
   const triggerPalette = () => {
     window.dispatchEvent(new CustomEvent('open-command-palette'))
   }
 
+  const openAccessibility = () => {
+    setOpen(false)
+    menuButton.current?.focus() // the panel gives focus back to this button when it closes
+    window.dispatchEvent(new CustomEvent('open-accessibility-panel'))
+  }
+
   return (
     <nav aria-label="Main" className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3 print:hidden">
-      <div className="mx-auto max-w-[82rem] rounded-[14px] border border-border bg-canvas/95">
+      <div ref={barRef} className={`mx-auto max-w-[82rem] rounded-[14px] border border-border ${open ? 'bg-canvas' : 'bg-canvas/95'}`}>
         <div className="flex items-center justify-between gap-4 px-3 py-2 sm:px-4">
           <Link href="/" className={`flex items-center gap-1 rounded font-mono text-lg font-bold tracking-tight text-ink ${focusRing}`}>
             DDS
@@ -117,6 +136,7 @@ export default function Navbar() {
             </button>
             <ThemeControl />
             <button
+              ref={menuButton}
               type="button"
               onClick={() => setOpen(!open)}
               aria-label="Toggle navigation menu"
@@ -159,6 +179,12 @@ export default function Navbar() {
                   {name}
                 </a>
               ))}
+              {isHome && (
+                <button type="button" onClick={openAccessibility} className={menuLink}>
+                  <Accessibility aria-hidden className="size-4 text-primary" />
+                  Accessibility
+                </button>
+              )}
             </div>
           </div>
         )}

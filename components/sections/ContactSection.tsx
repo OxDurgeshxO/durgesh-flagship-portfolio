@@ -10,6 +10,8 @@ import { btnOutline, btnPrimary, field, focusRing, pageWidth, pill, SectionHeadi
 // Spam check. Off until this key is set at build time, together with TURNSTILE_SECRET_KEY on the server.
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+// Longer than the server's own two 10-second limits, so its answer normally arrives first.
+const SEND_TIMEOUT_MS = 25_000
 
 type Turnstile = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -111,6 +113,7 @@ export default function ContactSection() {
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name,
@@ -135,7 +138,14 @@ export default function ContactSection() {
       }
       setStatus('sent')
     } catch (err: any) {
-      setError(err.message || 'Transmission failed. You can copy the draft or use your email client directly.')
+      // fetch() throws a TypeError ("Failed to fetch") when there is no connection.
+      setError(
+        err instanceof TypeError
+          ? 'Your message was not sent, because this device seems to be offline. Your text is still here, so please try again.'
+          : err.name === 'TimeoutError'
+            ? 'There was no answer, so your message may not have been sent. Your text is still here. Please try again, or email me directly.'
+            : err.message || 'Your message was not sent. Please try again, or email me directly.'
+      )
     } finally {
       setLoading(false)
       // Tokens are single-use, so a retry needs a new one.
@@ -154,9 +164,9 @@ export default function ContactSection() {
           <div className="landscape:max-w-[52%]">
             <SectionHeading
               large
-              kicker="Available for AIML & Full-Stack Engineering Roles"
-              title="Get In Touch"
-              sub="Whether you have an opportunity, an AI architecture question, or want to collaborate on cutting-edge models, I'd love to connect."
+              kicker="Open to AI/ML internships"
+              title="Get in touch"
+              sub="Have an internship, a project or a question? Email me or use the form."
             />
           </div>
         </div>
@@ -166,7 +176,7 @@ export default function ContactSection() {
         <div className={`${pageWidth} grid items-start gap-10 pb-20 md:pb-28 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <dl className="divide-y divide-border rounded-[14px] border border-border bg-card px-5 sm:px-6">
             <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 py-4">
-              <dt className="font-mono text-xs text-muted-foreground">Direct Email</dt>
+              <dt className="font-mono text-xs text-muted-foreground">Email</dt>
               <dd className="mt-1 break-all text-sm font-semibold text-ink sm:text-base">{OWNER.email}</dd>
               <dd className="col-start-2 row-span-2 row-start-1">
                 <button type="button" onClick={handleCopyEmail} className={`${btnOutline} h-9 px-3 text-xs`}>
@@ -181,7 +191,7 @@ export default function ContactSection() {
               <dd className="mt-1 text-sm text-body">Timezone: IST (UTC+5:30) • Open to Remote & Hybrid</dd>
             </div>
             <div className="py-4">
-              <dt className="font-mono text-xs text-muted-foreground">Professional Profiles</dt>
+              <dt className="font-mono text-xs text-muted-foreground">Profiles</dt>
               <dd className="mt-1.5 flex gap-6">
                 {[['LinkedIn', OWNER.linkedin], ['GitHub', OWNER.github]].map(([name, href]) => (
                   <a key={name} href={href} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 rounded py-1 font-semibold text-ink transition-colors hover:text-primary ${focusRing}`}>
@@ -202,12 +212,12 @@ export default function ContactSection() {
                 <Check aria-hidden className="mx-auto mb-4 size-10 text-primary" />
                 <h3 className="mb-2 font-display text-2xl font-bold tracking-tight text-ink">Message sent</h3>
                 <p className="mx-auto mb-5 max-w-md text-sm text-body">
-                  Your message was sent successfully. Durgesh will respond within 24 hours.
+                  Thank you. I read every message and will reply by email.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-3">
                   <button type="button" onClick={handleCopyDraft} className={btnPrimary}>
                     <Copy aria-hidden className="size-4" />
-                    {draftCopied ? 'Copied to Clipboard!' : 'Copy Draft Backup'}
+                    {draftCopied ? 'Copied!' : 'Copy a backup'}
                   </button>
                   <button type="button" onClick={() => setStatus('idle')} className={btnOutline}>
                     Send Another Message
@@ -216,11 +226,6 @@ export default function ContactSection() {
               </div>
             ) : (
               <>
-                <div className="flex items-center justify-between border-b border-border pb-3 font-mono text-xs text-muted-foreground">
-                  <span>Direct Message Dispatch</span>
-                  <span className="text-primary">Edge API Active</span>
-                </div>
-
                 {/* Subject Selector */}
                 <div>
                   <span id="contact-subject-label" className={inputLabel}>What would you like to discuss?</span>
@@ -252,6 +257,7 @@ export default function ContactSection() {
                       name="name"
                       type="text"
                       required
+                      autoComplete="name"
                       placeholder="e.g. Alex Morgan"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -265,6 +271,7 @@ export default function ContactSection() {
                       name="email"
                       type="email"
                       required
+                      autoComplete="email"
                       placeholder="alex@company.com"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -304,7 +311,7 @@ export default function ContactSection() {
                   <div role="alert" aria-live="assertive" className="flex flex-col gap-2 rounded-[10px] border border-[var(--accent-critical-border)] p-3 text-sm text-[var(--accent-critical)]">
                     <p>{error}</p>
                     <button type="button" onClick={handleMailtoFallback} className={`self-start rounded font-semibold text-ink underline hover:text-primary ${focusRing}`}>
-                      Open Email Client
+                      Email me instead
                     </button>
                   </div>
                 )}
@@ -321,10 +328,10 @@ export default function ContactSection() {
                     type="button"
                     onClick={handleCopyDraft}
                     className={`${btnOutline} h-12`}
-                    title="Copy formatted message draft to paste into Gmail, Outlook, or LinkedIn"
+                    title="Copy your message, to paste into an email or LinkedIn"
                   >
                     <Copy aria-hidden className="size-4" />
-                    {draftCopied ? 'Draft Copied!' : 'Copy Draft to Clipboard'}
+                    {draftCopied ? 'Draft Copied!' : 'Copy text'}
                   </button>
                 </div>
               </>

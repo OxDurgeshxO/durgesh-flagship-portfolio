@@ -8,15 +8,15 @@ import RecruiterContact from "@/components/recruiter/RecruiterContact";
 import PageBackdrop from '@/components/redesign/PageBackdrop'
 
 export const metadata: Metadata = {
-  title: "Recruiter Fast-Track | Durgesh Dutt Sinha (AIML Engineer & Full-Stack Architect)",
+  title: "For recruiters | Durgesh Dutt Sinha, AI/ML Engineer",
   alternates: {
     canonical: "/recruiter",
   },
   description:
-    "Fast, high-density candidate overview for recruiters and engineering hiring managers. 0 WebGL, verified production architectures, and ATS resume download.",
+    "One page for recruiters: who Durgesh is, three projects with measured results, skills, education and a one-page résumé to download.",
   openGraph: {
     title: "Recruiter Fast-Track | Durgesh Dutt Sinha",
-    description: "Executive summary, technical stack, verified projects, and instant resume download.",
+    description: "Who Durgesh is, three projects with measured results, skills and a one-page résumé.",
   },
 };
 

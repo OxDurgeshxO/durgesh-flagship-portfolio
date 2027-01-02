@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { fetchGitHubRepos, GitHubRepo } from '@/lib/github'
 import Navbar from '@/components/sections/Navbar'
 import HeroV2 from '@/components/redesign/HeroV2'
 import { PortfolioShell } from '@/components/PortfolioShell'
@@ -23,15 +22,7 @@ export const metadata: Metadata = {
 
 const GROUND = 'relative z-10 bg-[var(--bg-primary)]'
 
-export default async function Home() {
-  let repos: GitHubRepo[] = []
-
-  try {
-    repos = await fetchGitHubRepos()
-  } catch {
-    console.warn('GitHub API unavailable - using fallback data')
-  }
-
+export default function Home() {
   return (
     <PortfolioShell>
       {/* Skip link now lives in app/layout.tsx so every route gets one. */}
@@ -48,12 +39,11 @@ export default async function Home() {
           <ProjectTour />
           <div className={GROUND}>
             <FeaturedProjectsSection />
+            <ProjectsSection />
           </div>
         </div>
 
         <div className={GROUND}>
-          <SignalLine />
-          <ProjectsSection repos={repos} />
           <SignalLine />
           <AboutSection />
           <SignalLine />

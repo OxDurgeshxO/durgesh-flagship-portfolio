@@ -12,11 +12,12 @@ import { PLAY_EVENT, choosePlay, hasChosenStop, siteWantsStill, systemWantsStill
 import WorldStill from '@/components/world/WorldStill'
 import { btnOutline, btnPrimary, focusRing } from './styles'
 
+// Each line is a result a visitor can check on the page below.
 const ROLES = [
-  'Building useful AI products & intelligent interfaces',
-  'Designing resilient full-stack architectures',
-  'Engineering realtime voice & vision pipelines',
-  'Training deep learning classification models',
+  'Churn model that explains every score: 0.870 ROC-AUC',
+  'Voice assistant that runs in your browser',
+  'Résumé checker for 16 tech roles',
+  'Image classifier: 89.3% test accuracy',
 ]
 
 // Transform-only entrance: content is never hidden (opacity stays 1), so axe and no-JS stay clean.
@@ -87,7 +88,7 @@ export default function HeroV2() {
       <div className="mx-auto w-full max-w-7xl">
         <div className="max-w-xl">
           <motion.div {...rise(0)} className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="font-mono text-xs tracking-wider text-primary">AI/ML Engineer · Production AI Systems</span>
+            <span className="font-mono text-xs tracking-wider text-primary">Open to AI/ML internships · Pune or remote</span>
             <button
               type="button"
               onClick={togglePerf}
@@ -124,8 +125,8 @@ export default function HeroV2() {
           </motion.p>
 
           <motion.p {...rise(3)} className="mt-3 max-w-lg text-pretty text-base leading-relaxed text-body">
-            I design and ship AI applications, ML systems and fast, accessible web experiences, from
-            TensorFlow models to realtime voice and vision agents.
+            MCA (AI &amp; Machine Learning) student in Pune, graduating in 2027. I train and test machine learning
+            models, then ship them as apps people can open, with Python, FastAPI, Streamlit and React.
           </motion.p>
 
           <motion.div {...rise(4)} className="mt-7 flex flex-wrap items-center gap-3">
@@ -146,7 +147,7 @@ export default function HeroV2() {
 
           <motion.nav {...rise(5)} aria-label="More ways to reach me" className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
             <Link href="/resume" onClick={() => trackEvent('theme_toggle', { action: 'view_resume_hero' })} className={quietLink}>
-              <FileText aria-hidden className="size-4" /> ATS HTML résumé
+              <FileText aria-hidden className="size-4" /> Read résumé online
             </Link>
             <a href="#contact" onClick={() => trackEvent('contact_click', { button: 'contact_me_hero' })} className={quietLink}>
               <Mail aria-hidden className="size-4" /> Contact

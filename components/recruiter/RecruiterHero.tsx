@@ -49,12 +49,12 @@ export default function RecruiterHero() {
       </motion.p>
 
       <motion.p {...rise(3)} className="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-body">
-        MCA (AIML) scholar at Sri Balaji University Pune building AI applications, machine learning projects and full-stack web apps.
+        Looking for an AI/ML internship. I train and test machine learning models and ship them as apps with Python, FastAPI, Streamlit and React.
       </motion.p>
 
       <motion.ul {...rise(4)} aria-label="Candidate details" className="mt-6 flex flex-wrap gap-2.5">
         <li className={chip}>
-          <Briefcase aria-hidden className="size-3.5 text-primary" /> Target: AIML Engineer • GenAI Developer • Full-Stack Architect
+          <Briefcase aria-hidden className="size-3.5 text-primary" /> Looking for: AI/ML intern, ML engineer intern, GenAI developer intern
         </li>
         <li className={chip}>
           <MapPin aria-hidden className="size-3.5 text-primary" /> Pune, Maharashtra, India (Open to Relocation &amp; Remote)
@@ -67,15 +67,15 @@ export default function RecruiterHero() {
       <motion.div {...rise(5)} className="mt-8 flex flex-wrap items-center gap-3">
         <a href="/resume.pdf" download="Durgesh_Dutt_Sinha_Resume.pdf" className={btnPrimary}>
           <Download aria-hidden className="size-4" />
-          Download PDF Resume (ATS Optimized)
+          Download résumé (PDF)
         </a>
         <button type="button" onClick={() => setPreviewOpen(true)} className={btnOutline} title="Open in-page PDF preview">
           <Eye aria-hidden className="size-4 text-primary" />
-          Quick Preview PDF
+          Preview PDF here
         </button>
         <Link href="/resume" className={btnOutline}>
           <FileText aria-hidden className="size-4 text-primary" />
-          View HTML Resume
+          Read résumé online
         </Link>
         <Link href="/performance" className={`${btnGhost} font-mono text-xs`}>
           <Gauge aria-hidden className="size-4" />
@@ -87,7 +87,7 @@ export default function RecruiterHero() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Verified ATS Resume Preview"
+          aria-label="Résumé preview"
           onClick={() => setPreviewOpen(false)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay-scrim)] p-4 backdrop-blur-md"
         >
@@ -98,7 +98,7 @@ export default function RecruiterHero() {
             <div className="mb-3 flex items-center justify-between border-b border-border pb-3">
               <div className="flex items-center gap-3 text-sm font-bold text-ink">
                 <FileText aria-hidden className="size-4 text-primary" />
-                <span>Verified ATS Resume Preview</span>
+                <span>Résumé preview</span>
                 <a
                   href="/resume.pdf"
                   target="_blank"

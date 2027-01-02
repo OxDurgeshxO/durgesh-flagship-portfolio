@@ -95,9 +95,13 @@ import {
 } from "react-icons/si";
 import {
   type BundledLanguage,
+  bundledLanguages,
+  bundledThemes,
   type CodeOptionsMultipleThemes,
-  codeToHtml,
+  createBundledHighlighter,
+  createSingletonShorthands,
 } from "shiki";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -260,6 +264,15 @@ const codeBlockClassName = cn(
   "[&_.line]:px-4",
   "[&_.line]:w-full",
   "[&_.line]:relative"
+);
+
+// Shiki's default engine is WebAssembly, which the Content-Security-Policy in public/_headers blocks.
+const { codeToHtml } = createSingletonShorthands(
+  createBundledHighlighter({
+    langs: bundledLanguages,
+    themes: bundledThemes,
+    engine: () => createJavaScriptRegexEngine({ forgiving: true }),
+  })
 );
 
 const highlight = (

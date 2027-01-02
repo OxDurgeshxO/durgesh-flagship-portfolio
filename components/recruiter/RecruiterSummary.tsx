@@ -2,20 +2,14 @@
 
 import React, { useState } from "react";
 import { Copy, Check, Sparkles } from "lucide-react";
-import { OWNER } from "@/lib/data";
-import { CASE_STUDIES } from "@/lib/case-studies";
+import { CASE_STUDIES, FLAGSHIP_ORDER } from "@/lib/case-studies";
+import { COPY_SUMMARY } from "@/lib/resume";
 import { copyToClipboard } from "@/lib/clipboard";
 import { card, focusRing, Reveal } from "@/components/redesign/ui";
 
-const CANDIDATE_SUMMARY = `Durgesh Dutt Sinha — AIML Engineer & Full-Stack Architect
-• Master of Computer Applications (AIML) at Sri Balaji University Pune (2025–2027) | BCA Graduate.
-• Fellowships: UNLOX® AI Program Fellow, Be10x AI Cohort Member.
-• Core Competencies: Autonomous AI Agents, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn (K-Means/GMM/DBSCAN), AWS Cloud Pipelines.
-• Featured Platforms:
-${["roleradar", "cnn-streamlit", "marketmatch-ai"]
-  .map((slug) => `  - ${CASE_STUDIES[slug].title}: ${CASE_STUDIES[slug].tagline}.`)
-  .join("\n")}
-• Contact: ${OWNER.email} | ${OWNER.github} | ${OWNER.linkedin}`;
+const CANDIDATE_SUMMARY = `${COPY_SUMMARY}
+Projects:
+${FLAGSHIP_ORDER.slice(0, 3).map((slug) => `- ${CASE_STUDIES[slug].title}: ${CASE_STUDIES[slug].tagline}.`).join("\n")}`;
 
 export default function RecruiterSummary() {
   const [copied, setCopied] = useState(false);
@@ -35,7 +29,7 @@ export default function RecruiterSummary() {
           <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <Sparkles aria-hidden className="size-4" />
           </span>
-          <h2 className="font-display text-lg font-bold tracking-tight text-ink">1-Click Candidate Summary for Hiring Teams</h2>
+          <h2 className="font-display text-lg font-bold tracking-tight text-ink">Short summary to copy</h2>
         </div>
         <button
           type="button"
