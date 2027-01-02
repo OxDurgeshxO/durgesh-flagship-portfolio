@@ -14,9 +14,10 @@ export function greeting(): string {
 }
 
 export const TIPS = [
+  'Bank Churn Studio compares five models and explains every score it gives.',
   'RoleRadar matches a résumé against 16 tech roles and shows the skills that are missing.',
   'FitTrack is a fitness app demo with a tested library that counts reps from body landmarks.',
-  'MarketMatch-AI uses K-Means and DBSCAN clustering for customer segmentation and retail insight.',
+  'MarketMatch-AI groups 4,000 synthetic customers with K-Means and finds lookalikes for the best ones.',
   'Durgesh is studying for an MCA in AI/ML at Sri Balaji University, Pune (2025–2027).',
   'Certified in AWS Machine Learning Foundations, and an UNLOX AI Fellow.',
   'Press Ctrl+K (or ⌘K) to search the whole portfolio.',
@@ -28,7 +29,7 @@ export const SECTION_TIPS: Record<string, string> = {
   hero: greeting(),
   about: 'Durgesh is an MCA (AI/ML) candidate focused on applied AI and deep learning.',
   experience: 'AI fellowship and cohort work on agents, deployment pipelines and full-stack prototypes.',
-  projects: 'Featured: RoleRadar, Jarvis and MarketMatch-AI. Each has a full case study.',
+  projects: 'Start with the Bank Churn Studio: it predicts who may leave and shows why. Each project has a case study.',
   education: 'MCA in AI/ML (2025–2027) and a BCA with 8.9 CGPA, plus AWS and UNLOX certifications.',
   'github-projects': 'These repositories sync live from GitHub.',
   contact: 'Ready to talk? Send a message here, or grab the résumé.',

@@ -29,10 +29,10 @@ interface FeaturedProject {
 
 // Only the filter names live here. The facts come from lib/case-studies.ts.
 const FILTER: Record<(typeof FLAGSHIP_ORDER)[number], string> = {
-  roleradar: "Full Stack",
+  "bank-churn": "Machine Learning",
   "jarvis-realtime-assistant": "Realtime AI",
   "marketmatch-ai": "Machine Learning",
-  "cnn-streamlit": "Computer Vision",
+  roleradar: "Full Stack",
   fittrack: "Full Stack",
 };
 
@@ -57,7 +57,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = FLAGSHIP_ORDER.map((slug) => {
   };
 });
 
-const CATEGORIES = ["All", "Full Stack", "Realtime AI", "Computer Vision", "Machine Learning"];
+const CATEGORIES = ["All", "Machine Learning", "Realtime AI", "Full Stack"];
 
 export default function FeaturedProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<FeaturedProject | null>(null);

@@ -1,7 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { CASE_STUDIES } from "@/lib/case-studies";
+import { CASE_STUDIES, FLAGSHIP_ORDER } from "@/lib/case-studies";
 import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
 import CaseStudySection from "@/components/case-study/CaseStudySection";
 import ArchitectureDiagram from "@/components/case-study/ArchitectureDiagram";
@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: Props) {
   const caseStudy = CASE_STUDIES[slug];
   if (!caseStudy) notFound();
 
-  const canonicalSlugs = ['roleradar', 'fittrack', 'marketmatch-ai', 'jarvis-realtime-assistant', 'cnn-streamlit'];
+  const canonicalSlugs: string[] = [...FLAGSHIP_ORDER, 'cnn-streamlit'];
   const currentKey = slug === 'fitness-platform' ? 'fittrack' : slug;
   const currentIdx = canonicalSlugs.indexOf(currentKey) >= 0 ? canonicalSlugs.indexOf(currentKey) : 0;
   const prevSlug = canonicalSlugs[(currentIdx - 1 + canonicalSlugs.length) % canonicalSlugs.length];

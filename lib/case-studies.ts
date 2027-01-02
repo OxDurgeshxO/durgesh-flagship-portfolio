@@ -12,7 +12,7 @@ export interface TechnicalTradeoff {
 }
 
 /** Drawing on the project's card: see components/world/art.ts */
-export type ArtKind = 'match' | 'voice' | 'cluster' | 'pixels' | 'joint';
+export type ArtKind = 'roc' | 'match' | 'voice' | 'cluster' | 'pixels' | 'joint';
 
 export interface CaseStudy {
   slug: string;
@@ -48,6 +48,98 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: Record<string, CaseStudy> = {
+  'bank-churn': {
+    slug: 'bank-churn',
+    card: { title: 'Bank Churn Studio', fact: '0.870 ROC-AUC on 2,000 test customers', art: 'roc' },
+    contribution: 'Trained and compared five models on the same split, saved the chosen one with its preprocessing as one pipeline, and built the Streamlit app with a reason for every score and a campaign simulator.',
+    title: 'Bank Churn Studio',
+    tagline: 'Churn Prediction with a Reason for Every Score',
+    category: 'Machine Learning',
+    badge: 'Live Demo',
+    role: 'Solo Developer',
+    timeline: 'August 2026 – Present',
+    githubUrl: 'https://github.com/OxDurgeshxO/bank-churn-prediction-studio',
+    demoUrl: 'https://bank-churn-prediction-studio-mrl8whyxpnhkyfvfwmtqwq.streamlit.app/',
+    accent: '#34d399',
+    overview:
+      'Estimates which bank customers may leave, shows what pushed each score up or down, and tests what a retention campaign could return. A learning project on a public dataset of 10,000 customers.',
+    problem:
+      'A bank can offer a customer a reason to stay, but only if it knows who is likely to leave. A score alone is hard to act on, so the person using it also needs to see why it is high.',
+    targetUsers: [
+      'Retention teams who need a reason next to every score',
+      'Students who want to see five models compared fairly on the same data',
+    ],
+    metrics: [
+      { label: 'Test ROC-AUC', value: '0.870', detail: 'Gradient Boosting, on 2,000 customers it never saw' },
+      { label: 'Accuracy', value: '87.05%', detail: 'Guessing that nobody leaves scores 79.65%' },
+      { label: 'Cross-validation', value: '0.862', detail: 'Average ROC-AUC over five folds' },
+      { label: 'Models compared', value: '5', detail: 'Same split and same preprocessing for each' },
+    ],
+    technologies: [
+      { name: 'Python', category: 'Language' },
+      { name: 'scikit-learn', category: 'Machine Learning' },
+      { name: 'XGBoost', category: 'Machine Learning' },
+      { name: 'SMOTE', category: 'Class Balancing, Compared' },
+      { name: 'SHAP', category: 'Explanations' },
+      { name: 'Streamlit', category: 'Web App' },
+      { name: 'GitHub Actions', category: 'CI' },
+    ],
+    architecture: {
+      summary:
+        'One training script compares five models and saves the chosen one together with its preprocessing. The Streamlit app loads that single file, scores a customer and explains the score.',
+      nodes: [
+        { name: 'Preprocessing', type: 'engine', description: 'Scales the numbers and one-hot encodes country and gender.' },
+        { name: 'Model comparison', type: 'engine', description: 'Gradient Boosting, XGBoost, two Random Forests and logistic regression, with five-fold cross-validation.' },
+        { name: 'Saved pipeline', type: 'storage', description: 'The chosen model and its preprocessing in one file, so the app cannot prepare data differently.' },
+        { name: 'SHAP explainer', type: 'engine', description: 'Charts the eight details that moved this score the most.' },
+        { name: 'Streamlit app', type: 'client', description: 'Single customer score, campaign simulator, data charts and results by group.' },
+      ],
+      dataFlowSteps: [
+        'The data is split once: 8,000 customers to train on and 2,000 to test on, with the same share of leavers in both.',
+        'Five models are trained and compared with five-fold cross-validation.',
+        'The chosen model and its preprocessing are saved together as one pipeline.',
+        'The app loads that pipeline, scores a customer and explains the score.',
+      ],
+      diagramAscii: '[10,000 customers] -> [Train 8,000 / Test 2,000] -> [Five models] -> [Saved pipeline] -> [App: score + SHAP reasons]',
+    },
+    tradeoffs: [
+      {
+        decision: 'Where to cut the score',
+        chosen: 'Flag a customer at 0.27 risk or more',
+        alternative: 'The default cut-off of 0.5',
+        rationale: 'It gave the best balance of precision and recall on held-out training data. The test customers were not used to choose it.',
+      },
+      {
+        decision: 'How to explain a score',
+        chosen: 'SHAP values for each customer',
+        alternative: 'One importance chart for the whole model',
+        rationale: 'Two customers with the same score can have different reasons for it.',
+      },
+    ],
+    failureHandling: [
+      'The campaign simulator counts only customers who were really going to leave, using the precision measured on the test set.',
+      'The demo sleeps when nobody uses it. A button on its page wakes it, which can take a minute.',
+    ],
+    securityPrivacy: [
+      'The data is a public practice dataset, not customers of a real bank.',
+      'The project is for learning and not for real decisions about people.',
+    ],
+    resultsAndImpact: [
+      '0.870 ROC-AUC and 87.05% accuracy on 2,000 test customers.',
+      'At the 0.27 cut-off it finds 68% of the customers who left, and 59% of the customers it flags did leave.',
+      'Gradient Boosting and XGBoost are level: the gap between them is smaller than the spread between folds.',
+    ],
+    limitations: [
+      'It wrongly flags women nearly twice as often as men, and finds only 1 in 5 leavers under 35.',
+      'The model was first picked for its test score, so 0.870 may be slightly optimistic.',
+      'Campaign cost, customer value and success rate are assumptions the user sets.',
+    ],
+    futureRoadmap: [
+      'Pick the model by cross-validation alone, then test it once.',
+      'Try a separate cut-off for each age group and compare the errors.',
+    ],
+  },
+
   roleradar: {
     slug: 'roleradar',
     card: { title: 'RoleRadar', fact: 'Résumé against 16 tech roles', art: 'match' },
@@ -538,7 +630,8 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
 };
 
 /** Display order of the flagship projects: 3D tour and project rows. */
-export const FLAGSHIP_ORDER = ['roleradar', 'jarvis-realtime-assistant', 'marketmatch-ai', 'cnn-streamlit', 'fittrack'] as const;
+// The 3D tour has room for five. The image classifier keeps its page, demo and search entry.
+export const FLAGSHIP_ORDER = ['bank-churn', 'jarvis-realtime-assistant', 'marketmatch-ai', 'roleradar', 'fittrack'] as const;
 
 /** Every project once. Cards, search, the recruiter page and structured data read this. */
 export const PROJECTS: CaseStudy[] = Object.values(CASE_STUDIES);
