@@ -391,8 +391,8 @@ export default function CommandPalette() {
       {
         id: "nav-github",
         category: "Navigation",
-        title: "Curated GitHub Repositories",
-        subtitle: "Jump to Top 5 GitHub Showcases",
+        title: "More projects",
+        subtitle: "Other projects and all code on GitHub",
         icon: Cpu,
         shortcut: "#github",
         aliases: ["repositories", "repos", "github section"],

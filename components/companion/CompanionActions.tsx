@@ -31,7 +31,7 @@ export const SECTION_TIPS: Record<string, string> = {
   experience: 'An AI fellowship, a web internship with a live 3D site, and an AI cohort.',
   projects: 'Start with the Bank Churn Studio: it predicts who may leave and shows why. Each project has a case study.',
   education: 'MCA in AI/ML (2025–2027) and a BCA with 8.9 CGPA, plus AWS and UNLOX certifications.',
-  'github-projects': 'These repositories sync live from GitHub.',
+  'github-projects': 'One more project here, and a link to all the code on GitHub.',
   contact: 'Ready to talk? Send a message here, or grab the résumé.',
 }
 

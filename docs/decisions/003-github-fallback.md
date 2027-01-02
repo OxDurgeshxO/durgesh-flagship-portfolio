@@ -1,5 +1,7 @@
 # ADR 003: Deterministic GitHub Telemetry Caching & Offline Fallback Architecture
 
+> Superseded, January 2027: the home page no longer asks the GitHub API for cards, so `lib/github.ts` is gone. `lib/github-health.ts` stays.
+
 ## Context
 The portfolio dynamically queries the GitHub REST API to showcase repository star counts, commit dates, and open issue counts on the homepage and `/github-health` dashboard. Unauthenticated GitHub API requests are strictly rate-limited to 60 requests/hour per IP address. Exceeding this limit would cause broken cards or error badges.
 

@@ -11,9 +11,9 @@ import { btnOutline, btnPrimary, card, chip, homeSection, iconBtn, pill, Section
 
 interface FeaturedProject {
   id: string;
-  title: string;
+  name: string;
+  tagline: string;
   category: string;
-  badge: string;
   role: string;
   description: string;
   challenge: string;
@@ -40,10 +40,10 @@ const FEATURED_PROJECTS: FeaturedProject[] = FLAGSHIP_ORDER.map((slug) => {
   const c = CASE_STUDIES[slug];
   return {
     id: slug,
-    title: `${c.title} — ${c.tagline}`,
+    name: c.card.title,
+    tagline: c.tagline,
     category: FILTER[slug],
     art: c.card.art,
-    badge: c.badge,
     role: c.role,
     description: c.overview,
     challenge: c.problem,
@@ -144,76 +144,83 @@ export default function FeaturedProjectsSection() {
               animate={{ y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35, delay: idx * 0.05 }}
-              className={`${card} grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10 lg:p-8`}
+              className={`${card} flex flex-col gap-5 p-5 sm:p-7 lg:grid lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10 lg:p-8`}
             >
-              <div>
-                <div className="rounded-[10px] border border-border bg-canvas p-2">
+              {/* On phones the two columns dissolve (contents), so the order is name, picture, text, buttons. */}
+              <div className="contents lg:block">
+                <div className="order-2 rounded-[10px] border border-border bg-canvas p-2">
                   <ProjectArt kind={proj.art} />
                 </div>
-                <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                <div className="order-4 grid grid-cols-2 gap-2 lg:mt-4">
                   {proj.demoUrl && (
                     <a
                       href={proj.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`${proj.name}: live demo (opens in a new tab)`}
                       onClick={() => trackEvent("project_view", { project_id: proj.id, url: proj.demoUrl! })}
-                      className={btnPrimary}
+                      className={`${btnPrimary} px-3`}
                     >
                       <ExternalLink aria-hidden className="size-4" />
-                      Live Demo
+                      Live demo
                     </a>
                   )}
+                  <Link href={`/work/${proj.id}`} aria-label={`${proj.name}: case study`} className={`${btnOutline} px-3`}>
+                    <BookOpen aria-hidden className="size-4" />
+                    Case study
+                  </Link>
                   <a
                     href={proj.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`${proj.name}: source code on GitHub (opens in a new tab)`}
                     onClick={() => trackEvent("github_click", { project_id: proj.id, url: proj.githubUrl })}
-                    className={btnOutline}
+                    className={`${btnOutline} px-3 max-sm:hidden`}
                   >
                     <Github aria-hidden className="size-4" />
-                    Source Code
+                    Source code
                   </a>
-                  <Link href={`/work/${proj.id}`} className={`${btnOutline} sm:col-span-2`}>
-                    <BookOpen aria-hidden className="size-4" />
-                    Read the case study
-                  </Link>
-                  <button type="button" onClick={() => setSelectedProject(proj)} className={`${btnOutline} sm:col-span-2`}>
+                  <button type="button" aria-label={`${proj.name}: quick summary`} onClick={() => setSelectedProject(proj)} className={`${btnOutline} px-3 max-sm:hidden`}>
                     <ScrollText aria-hidden className="size-4" />
                     Quick summary
                   </button>
                 </div>
               </div>
 
-              <div>
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-                  <span className="text-primary">{proj.badge}</span>
-                  <span className="text-muted-foreground">{proj.category}</span>
-                </p>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-balance text-ink md:text-3xl">{proj.title}</h3>
-                <p className="mt-2 font-mono text-xs text-muted-foreground">Role: {proj.role}</p>
-                <p className="mt-4 max-w-[65ch] text-pretty leading-relaxed text-body">{proj.description}</p>
+              <div className="contents lg:block">
+                <div className="order-1">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
+                    <span className="text-primary">{proj.category}</span>
+                    <span className="text-muted-foreground">{proj.role}</span>
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-balance text-ink md:text-3xl">{proj.name}</h3>
+                  <p className="mt-1 text-base text-body">{proj.tagline}</p>
+                </div>
+                <div className="order-3">
+                  <p className="max-w-[65ch] text-pretty leading-relaxed text-body max-sm:hidden lg:mt-4">{proj.description}</p>
 
-                <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
-                  {[
-                    ["Problem", proj.challenge, "text-body"],
-                    ["Result", proj.metrics, "font-mono text-xs leading-relaxed text-ink"],
-                    ["Limit", proj.limitation, "text-body"],
-                  ].map(([label, text, tone]) => (
-                    <div key={label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                      <dt className="flex items-center gap-1.5 font-mono text-xs leading-5 text-muted-foreground">
-                        {label === "Limit" && <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-[var(--accent-warm)]" />}
-                        {label}
-                      </dt>
-                      <dd className={tone}>{text}</dd>
-                    </div>
-                  ))}
-                </dl>
+                  <dl className="divide-y divide-border border-y border-border text-sm sm:mt-6">
+                    {[
+                      ["Problem", proj.challenge, "text-body", "max-sm:hidden"],
+                      ["Result", proj.metrics, "font-mono text-xs leading-relaxed text-ink", ""],
+                      ["Limit", proj.limitation, "text-body", ""],
+                    ].map(([label, text, tone, shown]) => (
+                      <div key={label} className={`grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4 ${shown}`}>
+                        <dt className="flex items-center gap-1.5 font-mono text-xs leading-5 text-muted-foreground">
+                          {label === "Limit" && <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-[var(--accent-warm)]" />}
+                          {label}
+                        </dt>
+                        <dd className={tone}>{text}</dd>
+                      </div>
+                    ))}
+                  </dl>
 
-                <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2">
-                  {proj.tags.map((tag) => (
-                    <li key={tag} className={chip}>{tag}</li>
-                  ))}
-                </ul>
+                  <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2 max-sm:hidden">
+                    {proj.tags.map((tag) => (
+                      <li key={tag} className={chip}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </motion.article>
           ))}
@@ -257,7 +264,7 @@ export default function FeaturedProjectsSection() {
               <div className="mb-8 pr-12">
                 <p className="mb-3 font-mono text-xs text-primary">Project summary</p>
                 <h3 id="modal-title" className="text-2xl sm:text-3xl mb-2 font-display font-bold tracking-tight text-ink">
-                  {selectedProject.title}
+                  {selectedProject.name}: {selectedProject.tagline}
                 </h3>
                 <p className="mb-1 font-mono text-xs text-body">
                   Role: {selectedProject.role}
