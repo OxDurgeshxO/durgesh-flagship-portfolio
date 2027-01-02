@@ -112,9 +112,9 @@ export default function FeaturedProjectsSection() {
     <section id="featured-projects" className={homeSection}>
       <SectionHeading
         large
-        kicker="Flagship Creations"
-        title="5 Featured Platforms"
-        sub="Curated full-stack AI applications, realtime voice systems, and machine learning pipelines engineered with verified architecture, observable metrics, and production discipline."
+        kicker="Selected work"
+        title="Projects"
+        sub="Each one shows what it does, what I measured and what it cannot do yet. Open the demo or read the code."
       />
 
       <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
@@ -129,7 +129,7 @@ export default function FeaturedProjectsSection() {
             }}
             className={`${pill(activeCategory === cat)} font-mono`}
           >
-            {cat === "All" ? "All Flagship Platforms" : cat}
+            {cat === "All" ? "All projects" : cat}
           </button>
         ))}
       </div>
@@ -175,12 +175,11 @@ export default function FeaturedProjectsSection() {
                   </a>
                   <Link href={`/work/${proj.id}`} className={`${btnOutline} sm:col-span-2`}>
                     <BookOpen aria-hidden className="size-4" />
-                    Architecture Deep Dive
-                    <span className="font-mono text-[11px] font-normal text-muted-foreground">/work</span>
+                    Read the case study
                   </Link>
                   <button type="button" onClick={() => setSelectedProject(proj)} className={`${btnOutline} sm:col-span-2`}>
                     <ScrollText aria-hidden className="size-4" />
-                    Quick Architecture Spec
+                    Quick summary
                   </button>
                 </div>
               </div>
@@ -196,13 +195,13 @@ export default function FeaturedProjectsSection() {
 
                 <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
                   {[
-                    ["Problem Solved", proj.challenge, "text-body"],
-                    ["Measurable Result", proj.metrics, "font-mono text-xs leading-relaxed text-ink"],
-                    ["Known Limitation", proj.limitation, "text-body"],
+                    ["Problem", proj.challenge, "text-body"],
+                    ["Result", proj.metrics, "font-mono text-xs leading-relaxed text-ink"],
+                    ["Limit", proj.limitation, "text-body"],
                   ].map(([label, text, tone]) => (
                     <div key={label} className="grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
                       <dt className="flex items-center gap-1.5 font-mono text-xs leading-5 text-muted-foreground">
-                        {label === "Known Limitation" && <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-[var(--accent-warm)]" />}
+                        {label === "Limit" && <AlertTriangle aria-hidden className="size-3.5 shrink-0 text-[var(--accent-warm)]" />}
                         {label}
                       </dt>
                       <dd className={tone}>{text}</dd>
@@ -256,7 +255,7 @@ export default function FeaturedProjectsSection() {
               </button>
 
               <div className="mb-8 pr-12">
-                <p className="mb-3 font-mono text-xs text-primary">Flagship Overview</p>
+                <p className="mb-3 font-mono text-xs text-primary">Project summary</p>
                 <h3 id="modal-title" className="text-2xl sm:text-3xl mb-2 font-display font-bold tracking-tight text-ink">
                   {selectedProject.title}
                 </h3>
@@ -283,7 +282,7 @@ export default function FeaturedProjectsSection() {
               <div className="mb-5 rounded-[10px] border border-border p-5">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary mb-3">
                   <Layers aria-hidden className="size-4" />
-                  System Architecture & Approach
+                  How it is built
                 </div>
                 <ul className="space-y-2">
                   {selectedProject.architecture.map((arch, i) => (
@@ -299,7 +298,7 @@ export default function FeaturedProjectsSection() {
               <div className="mb-5 rounded-[10px] border border-border p-5">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary mb-3">
                   <CheckCircle2 aria-hidden className="size-4" />
-                  Measurable Production Results
+                  Results
                 </div>
                 <ul className="space-y-2">
                   {selectedProject.impact.map((item, i) => (
@@ -347,7 +346,7 @@ export default function FeaturedProjectsSection() {
                     className={btnOutline}
                   >
                     <BookOpen className="size-3.5" />
-                    Full Architecture Route
+                    Full case study
                   </Link>
                   <a
                     href={selectedProject.githubUrl}

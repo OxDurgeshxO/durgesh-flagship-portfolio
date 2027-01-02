@@ -153,8 +153,8 @@ export default function CommandPalette() {
       {
         id: "download-pdf",
         category: "Quick Actions",
-        title: "Download Official Verified PDF Resume",
-        subtitle: "Verified PDF document with ATS-optimised formatting",
+        title: "Download résumé (PDF)",
+        subtitle: "One page, easy to read and print",
         icon: Download,
         shortcut: "PDF",
         aliases: ["download", "pdf", "download resume", "cv pdf"],
@@ -408,7 +408,7 @@ export default function CommandPalette() {
       {
         id: "nav-education",
         category: "Navigation",
-        title: "Academic Pedigree & Credentials",
+        title: "Education and certifications",
         subtitle: "MCA AIML at Sri Balaji University & AWS Credentials",
         icon: GraduationCap,
         shortcut: "#education",
@@ -693,7 +693,7 @@ export default function CommandPalette() {
                 <span>↵ Select</span>
               </div>
               <div className="flex items-center gap-1.5 text-primary">
-                <span>Neo-Tokyo HUD</span>
+                <span>Quick search</span>
                 <span>•</span>
                 <span>DDS Portfolio</span>
               </div>

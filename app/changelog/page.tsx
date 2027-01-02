@@ -6,7 +6,7 @@ import PageBackdrop from '@/components/redesign/PageBackdrop'
 import { PageHeader, Reveal, statCard, statLabel } from '@/components/redesign/ui'
 
 export const metadata: Metadata = {
-  title: 'Engineering Changelog | Durgesh Dutt Sinha (Portfolio Architecture)',
+  title: 'Changelog | Durgesh Dutt Sinha',
   alternates: {
     canonical: '/changelog',
   },

@@ -21,8 +21,8 @@ export default function RecruiterProjects() {
       <SectionHeading
         id="recruiter-projects"
         kicker="Selected work"
-        title="Top 3 Flagship Engineering Showcases"
-        sub="Selected platforms with full architecture specs, tradeoffs and limitations"
+        title="Three projects to start with"
+        sub="Each case study says how it was built, what was measured and where it falls short"
       />
 
       <div className="space-y-5">

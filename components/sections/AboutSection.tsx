@@ -1,4 +1,4 @@
-import { Blocks, Bot, Cloud, CodeXml, Github, Linkedin, Mail, Zap } from 'lucide-react'
+import { Blocks, Bot, BrainCircuit, CodeXml, Database, Github, Linkedin, Mail } from 'lucide-react'
 import { STATS } from '@/lib/stats'
 import { OWNER } from '@/lib/data'
 import { btnOutline, chip, homeSection, Reveal, SectionHeading } from '@/components/redesign/ui'
@@ -11,21 +11,21 @@ const STAT_ROWS = [
 ]
 
 const SKILLS = [
-  { label: 'AI Engineering', Icon: Bot },
-  { label: 'Prompt Engineering', Icon: Zap },
-  { label: 'System Architecture', Icon: Blocks },
-  { label: 'AWS ML', Icon: Cloud },
-  { label: 'Full-Stack Dev', Icon: CodeXml },
+  { label: 'Machine learning', Icon: BrainCircuit },
+  { label: 'LLM apps', Icon: Bot },
+  { label: 'Python & FastAPI', Icon: CodeXml },
+  { label: 'React & TypeScript', Icon: Blocks },
+  { label: 'SQL & Docker', Icon: Database },
 ]
 
 export default function AboutSection() {
   return (
     <section id="about" className={homeSection}>
-      <SectionHeading large kicker="Open to opportunities" title="About Me" />
+      <SectionHeading large kicker="Open to AI/ML internships" title="About Me" />
       <Reveal className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <p className="max-w-[62ch] text-pretty text-lg leading-relaxed text-body">
-            I am an AIML Engineer and Full-Stack Architect completing my Master of Computer Applications (AIML) at Sri Balaji University, Pune. As an AI Program Fellow at UNLOX® and Be10x AI Cohort Member, I build autonomous agents, computer vision projects and resilient full-stack platforms with failover architecture.
+            I am an MCA (AI &amp; Machine Learning) student at Sri Balaji University, Pune, graduating in 2027, and I am looking for an AI/ML internship. I like the whole path: cleaning the data, comparing models honestly, and building the app that lets someone use the result. I am also an AI Program Fellow at UNLOX® and a Be10x AI Cohort Member.
           </p>
           <ul aria-label="Skills" className="mt-8 flex flex-wrap gap-2">
             {SKILLS.map(({ label, Icon }) => (

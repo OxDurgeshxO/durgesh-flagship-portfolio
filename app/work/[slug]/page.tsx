@@ -32,14 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // fitness-platform is an alias of fittrack. Images come from scripts/generate-og-cards.mjs
   const ogImage = `/images/og/${slug === 'fitness-platform' ? 'fittrack' : slug}.png`;
   return {
-    title: `${caseStudy.title} — Deep Engineering Case Study | Durgesh Dutt Sinha`,
+    title: `${caseStudy.title} case study | Durgesh Dutt Sinha`,
     alternates: {
       // Duplicate-content guard: /work/fitness-platform is a byte-identical alias of /work/fittrack
       canonical: slug === 'fitness-platform' ? '/work/fittrack' : `/work/${slug}`,
     },
     description: caseStudy.overview,
     openGraph: {
-      title: `${caseStudy.title} — Engineering Case Study | Durgesh Dutt Sinha`,
+      title: `${caseStudy.title} case study | Durgesh Dutt Sinha`,
       description: caseStudy.overview,
       url: `https://durgesh-portfolio.pages.dev/work/${slug}`,
       siteName: 'Durgesh Dutt Sinha Flagship Portfolio',
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${caseStudy.title} — Technical Case Study`,
+      title: `${caseStudy.title} case study`,
       description: caseStudy.overview,
       images: [ogImage],
     },
@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: Props) {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "TechArticle",
-            headline: `${caseStudy.title} - Deep Technical Case Study`,
+            headline: `${caseStudy.title} case study`,
             description: caseStudy.overview,
             author: {
               "@type": "Person",
