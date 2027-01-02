@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:pr-44 min-[1640px]:pr-0 md:flex-row md:items-start md:justify-between">
         <div className="max-w-sm">
           <Link href="/" className="font-mono text-xl font-bold tracking-tight text-ink">DDS</Link>
-          <p className="mt-3 text-body">{OWNER.title}. Building useful AI products and intelligent interfaces from {OWNER.location.split(",")[0]}.</p>
+          <p className="mt-3 text-body">AI/ML engineer and MCA student in {OWNER.location.split(",")[0]}, graduating in 2027.</p>
           <div className="mt-5 flex gap-2">
             {SOCIALS.map(({ href, label, Icon, external }) => (
               <a

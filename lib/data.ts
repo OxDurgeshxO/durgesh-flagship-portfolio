@@ -1,6 +1,6 @@
 export const OWNER = {
   name: 'Durgesh Dutt Sinha',
-  title: 'AIML Engineer & Full-Stack Developer',
+  title: 'AI/ML Engineer | MCA (AI & Machine Learning) Student',
   email: process.env.NEXT_PUBLIC_EMAIL || 'durgeshdsinha@gmail.com',
   phone: process.env.NEXT_PUBLIC_PHONE || '', // set NEXT_PUBLIC_PHONE to show it; empty hides the number
   location: 'Pune, Maharashtra, India',

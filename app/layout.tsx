@@ -125,7 +125,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         '@type': 'Person',
         '@id': `${SITE_URL}/#person`,
         name: 'Durgesh Dutt Sinha',
-        jobTitle: 'AIML Engineer & Full-Stack Developer',
+        jobTitle: 'AI/ML Engineer',
         url: SITE_URL,
         image: `${SITE_URL}/og-image.png`,
         sameAs: [

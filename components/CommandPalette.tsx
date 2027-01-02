@@ -32,6 +32,7 @@ import { useRouter } from "next/navigation";
 import { copyToClipboard } from "@/lib/clipboard";
 import { OWNER } from "@/lib/data";
 import { PROJECTS } from "@/lib/case-studies";
+import { COPY_SUMMARY } from "@/lib/resume";
 import { trackEvent } from "@/lib/analytics";
 import { saveExperienceMode } from "@/lib/experience-mode";
 import { getSavedPerformanceMode, savePerformanceMode, PerformanceMode } from "@/lib/performance";
@@ -186,11 +187,7 @@ export default function CommandPalette() {
         shortcut: "COPY",
         aliases: ["copy", "summary", "candidate", "candidate summary", "bio"],
         perform: async () => {
-          const text = `${OWNER.name} - ${OWNER.title}
-MCA (AIML) at Sri Balaji University Pune (2025-2027) | UNLOX® AI Fellow | Be10x AI Cohort Member.
-Autonomous AI systems, Computer Vision (CNNs), Next.js 16, TypeScript, Drizzle ORM, Scikit-Learn.
-Email: ${OWNER.email} | GitHub: ${OWNER.github}`;
-          await copyToClipboard(text);
+          await copyToClipboard(COPY_SUMMARY);
           triggerToast("✓ Candidate summary copied to clipboard!");
         },
       },

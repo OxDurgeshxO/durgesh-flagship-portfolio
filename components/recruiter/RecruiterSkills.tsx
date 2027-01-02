@@ -5,22 +5,22 @@ import { card, Reveal, SectionHeading } from "@/components/redesign/ui";
 
 const SKILL_CATEGORIES = [
   {
-    name: "AI & Machine Learning Engineering",
-    skills: ["Autonomous AI Agents", "LLM Pipelines & Prompt Engineering", "Deep Learning & CNNs", "Scikit-Learn (K-Means, GMM, DBSCAN)", "MediaPipe Computer Vision", "TensorFlow/Keras"],
+    name: "AI & machine learning",
+    skills: ["PyTorch", "scikit-learn", "XGBoost", "TensorFlow/Keras", "SHAP", "K-Means, GMM, DBSCAN", "CNNs", "Pandas & NumPy", "Gemini API", "AI agents & prompting"],
   },
   {
-    name: "Full-Stack & Systems Architecture",
-    skills: ["Next.js 16 / 15 (App Router)", "React 19 / 18", "TypeScript 5.x", "Drizzle ORM & Prisma", "PostgreSQL (Neon)", "FastAPI & WebSockets", "Tailwind CSS"],
+    name: "Web & backend",
+    skills: ["Python", "TypeScript", "React", "Next.js", "FastAPI", "WebSockets", "Streamlit", "Drizzle ORM", "PostgreSQL (Neon)", "Tailwind CSS"],
   },
   {
-    name: "Cloud, DevOps & Tooling",
-    skills: ["AWS Cloud Foundations", "Cloudflare Workers & Pages", "Docker & DevContainers", "Git / GitHub Actions CI", "REST & WebSocket APIs", "Vite & Turbopack"],
+    name: "Cloud & tools",
+    skills: ["Git", "GitHub Actions (CI)", "Docker", "pytest", "Cloudflare Workers & Pages", "Vercel", "AWS Educate ML Foundations"],
   },
 ];
 
 const FELLOWSHIPS = [
-  { name: "UNLOX® AI Program Fellow", sub: "Autonomous systems & end-to-end industry deployment pipelines" },
-  { name: "Be10x AI Cohort Member", sub: "LLM agents, prompt chaining, and workflow optimization" },
+  { name: "UNLOX® AI Program Fellow", sub: "AI deployment pipelines and agent workflows, under technical mentorship" },
+  { name: "Be10x AI Cohort Member", sub: "Prompt chaining workflows and full-stack AI prototypes" },
 ];
 
 const cardHead = "mb-4 flex items-center gap-2 border-b border-border pb-3";
@@ -29,7 +29,7 @@ const cardTitle = "font-mono text-xs font-bold uppercase tracking-wider text-ink
 export default function RecruiterSkills() {
   return (
     <section aria-labelledby="recruiter-skills" className="mb-16">
-      <SectionHeading id="recruiter-skills" kicker="Stack" title="Technical Skills & Academic Foundation" />
+      <SectionHeading id="recruiter-skills" kicker="Stack" title="Skills and education" />
 
       <div className="mb-5 grid grid-cols-1 gap-5 md:grid-cols-3">
         {SKILL_CATEGORIES.map((cat, i) => (
