@@ -39,7 +39,7 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
   const [perfMode, setPerfMode] = useState<PerformanceMode>("immersive");
   const [isDesktop, setIsDesktop] = useState(false);
 
-  // The 3D robot is desktop-only; phones get the lightweight guide and never load WebGL.
+  // The robot guide is for wider screens. On a phone it would sit on top of the text.
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 640px)");
     const sync = () => setIsDesktop(mq.matches);
@@ -70,9 +70,9 @@ export function PortfolioShell({ children }: { children: React.ReactNode }) {
       {/* Background with zero pointer event interference */}
       <Background />
 
-      {/* Robot guide: 3D on desktop; lightweight on phones, in low-bandwidth mode, or if WebGL fails */}
-      {mounted && (
-        isDesktop && !isLowBandwidth ? (
+      {/* Robot guide: 3D on desktop; lightweight in low-bandwidth mode or if WebGL fails. Phones have the menu instead. */}
+      {mounted && isDesktop && (
+        !isLowBandwidth ? (
           <SafeCompanionBoundary fallback={<CompanionLite />}>
             <RoamingCompanion3D />
           </SafeCompanionBoundary>
