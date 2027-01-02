@@ -62,6 +62,17 @@ test.describe('Robot guide', () => {
     await expect(bubble).toBeHidden({ timeout: 2_000 });
   });
 
+  test('desktop: no greeting when the visitor scrolls before the robot loads', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'the 3D robot is desktop-only');
+    await page.addInitScript(() => sessionStorage.removeItem('cyberbot_greeted'));
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 2, behavior: 'instant' }));
+
+    const robot = page.getByRole('button', { name: 'Robot guide', exact: true });
+    await expect(robot).toBeVisible({ timeout: 15_000 });
+    await expect(robot).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('mobile: nothing floats over the text, and the menu opens the accessibility panel', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'phones only');
     await page.goto('/');
